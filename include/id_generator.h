@@ -2,7 +2,8 @@
 #define ID_GENERATOR_H
 #include<string>
 using namespace std;
-int getNextMedicineID(string path);
+void setFirstId(string filename);
+int getNextMedicineID(string filename);
 
-void updateNextMedicineID(int id,string path);
+void updateNextMedicineID(int id,string filename);
 #endif 

@@ -1,12 +1,14 @@
 #ifndef MEDICINE_H
 #define MEDICINE_H
+#include "id_generator.h"
+#include "file_header.h"
+#include "add_medicine.h"
 #include <iostream>
 #include <string>
 using namespace std;
 
 class Medicine {
     private:
-        static int nextID ;
         int medicineID;  // Primary Key
         string medicineName; // Secondary Search Key
         string category;
@@ -59,23 +61,24 @@ void setBatchNumber(string);
 void setDosageForm(string);
 void setRequiresPrescription(bool);
 void setStatus(string);
-// Getters
-int getMedicineID();
-string getMedicineName();
-string getCategory();
-double getPrice();
-int getQuantity();
-string getExpiryDate();
-int getSupplierID();
-int getReorderLevel();
-int getTotalSold();
-string getBatchNumber();
-string getDosageForm();
-bool getRequiresPrescription();
-string getStatus();
-// Utilities
-void display();
 
+// Getters
+int getMedicineID()const;
+string getMedicineName()const;
+string getCategory()const;
+double getPrice()const;
+int getQuantity()const;
+string getExpiryDate()const;
+int getSupplierID()const;
+int getReorderLevel()const;
+int getTotalSold()const;
+string getBatchNumber()const;
+string getDosageForm()const;
+bool getRequiresPrescription()const;
+string getStatus()const;
+// Utilities
+void display()const;
+void setMedicineData();
 };
 
 #endif

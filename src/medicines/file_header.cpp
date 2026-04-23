@@ -15,7 +15,8 @@ void writeHeader(fstream &file,Header h){
     file.close();
 }
 void initializeFile(string filename){
-    fstream file(filename,ios::out|ios::binary);
+    fstream file("../../data/"+filename,ios::out|ios::binary|ios::trunc);
+    cout<<"fileheader"<<endl;
     Header h;
     h.offset = -1;
     h.size = 0;

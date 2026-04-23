@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build and Run",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "main.cpp",
+        "src/medicines/add_medicine.cpp",
+        "src/medicines/file_header.cpp",
+        "src/medicines/id_generator.cpp",
+        "src/medicines/medicines.cpp",
+        "-o",
+        "output/main.exe"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

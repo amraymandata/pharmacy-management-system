@@ -1,7 +1,7 @@
 #include <iostream>
 #include "../../include/medicine.h"
-#include "../../include/id_generator.h"
 using namespace std;
+Medicine::Medicine(){}
 Medicine::Medicine(
 int id,
 string name,
@@ -80,79 +80,124 @@ void Medicine :: setStatus(string st){
 } ;
 
 // Getters
-int Medicine::getMedicineID()
+int Medicine::getMedicineID()const
 {
     return medicineID;
 }
 
 
-string Medicine::getMedicineName()
+string Medicine::getMedicineName()const
 {
     return medicineName;
 }
 
 
-string Medicine::getCategory()
+string Medicine::getCategory()const
 {
     return category;
 }
 
 
-double Medicine::getPrice()
+double Medicine::getPrice()const
 {
     return price;
 }
 
 
-int Medicine::getQuantity()
+int Medicine::getQuantity()const
 {
     return quantity;
 }
 
 
-string Medicine::getExpiryDate()
+string Medicine::getExpiryDate()const
 {
     return expiryDate;
 }
 
 
-int Medicine::getSupplierID()
+int Medicine::getSupplierID()const
 {
     return supplierID;
 }
 
 
-int Medicine::getReorderLevel()
+int Medicine::getReorderLevel()const
 {
     return reorderLevel;
 }
 
 
-int Medicine::getTotalSold()
+int Medicine::getTotalSold()const
 {
     return totalSold;
 }
 
 
-string Medicine::getBatchNumber()
+string Medicine::getBatchNumber()const
 {
     return batchNumber;
 }
 
 
-string Medicine::getDosageForm()
+string Medicine::getDosageForm()const
 {
     return dosageForm;
 }
 
 
-bool Medicine::getRequiresPrescription()
+bool Medicine::getRequiresPrescription()const
 {
     return requiresPrescription;
 }
 
 
-string Medicine::getStatus()
+string Medicine::getStatus()const
 {
     return status;
 }
+void Medicine::display()const{
+    cout<<medicineID<<"|"<<
+         medicineName<<"|"<<
+         category<<"|"<<
+         price<<"|"<<
+         quantity<<"|"<<
+         expiryDate<<"|"<<
+         supplierID<<"|"<<
+         reorderLevel<<"|"<<
+         totalSold<<"|"<<
+         batchNumber<<"|"<<
+         dosageForm<<"|"<<
+         (requiresPrescription)? "Yes":"No";cout<<"|"<<
+         status<<"|"<<endl;
+}
+void Medicine::setMedicineData(){
+    int supplierid;
+    cout <<"medicineID"<<": ";
+    cin >>medicineID;
+    cout <<"medicineName"<<": ";
+    cin >>medicineName;
+    cout <<"category"<<": ";
+    cin>>category;
+    cout <<"price"<<": "; 
+    cin>>price;
+    cout <<"quantity"<<": ";
+    cin>>quantity;
+    cout <<"expiryDate"<<": ";
+    cin>>expiryDate;
+    cout <<"supplierID"<<": ";
+    cin>>supplierid;
+    //check supplierid is exit?
+    cout <<"reorderLevel"<<": ";
+    cin>>reorderLevel;
+    cout <<"totalSold"<<": ";
+    cin>>totalSold;
+    cout <<"batchNumber"<<": ";
+    cin>>batchNumber;
+    cout <<"dosageForm"<<": ";
+    cin>>dosageForm;
+    cout <<"requiresPrescription" <<": ";
+    cin>>requiresPrescription;
+    cout <<"status"<<": ";
+    cin>>status;
+    }
