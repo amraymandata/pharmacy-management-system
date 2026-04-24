@@ -1,57 +1,144 @@
 #include <iostream>
 #include <fstream>
 #include <cstring>
-#include "../../include/medicine.h"
+#include "../../include/pharmacy_system.h"
 using namespace std;
 Medicine::Medicine(){}
 
 // Setters
-void Medicine ::setMedicineID(){
+void Medicine ::setMedicineID(fstream &file){
     string path = "../../data/medicines_nextID.txt";
-    medicineID = getNextMedicineID(path) ;
-    updateNextMedicineID (medicineID, path);
+    medicineID = getNextMedicineID(file) ;
+    updateNextMedicineID (medicineID, file);
     
 };
 
-// void Medicine :: setMedicineName(string name){
-//     medicineName = name;
-    
-// };
-// void Medicine ::  setCategory(string cat){
-//     category = cat;
-// };
-// void Medicine :: setPrice(double p){
-//     price = p;
+void Medicine::setMedicineName(
+const char name[]
+)
+{
+    int i;
+    for(
+       i=0;
+       name[i]!='\0'
+       && i<sizeof(medicineName)-1;
+       i++
+    )
+    {
+        medicineName[i]=name[i];
+    }
 
-// } ;
-// void Medicine :: setQuantity(int QYT){
-//     quantity = QYT;
-// } ;
-// void Medicine :: setExpiryDate(string ExDate){
-//     expiryDate = ExDate;
-// } ;
-// void Medicine :: setSupplierID(int supplierid){
-//     supplierID = supplierid;
-// } ;
-// void Medicine :: setReorderLevel(int reorder){
-//     reorderLevel =reorder;
-// } ;
-// void Medicine :: setTotalSold(int totals){
-//     totalSold = totals;
-// } ;
-// void Medicine :: setBatchNumber(string batch){
-//     batchNumber = batch;
-// } ;
-// void Medicine :: setDosageForm(string Dosageform){
-//     dosageForm = Dosageform;
-// } ;
-// void Medicine :: setRequiresPrescription(bool Require){
-//     requiresPrescription = Require;
-// } ;
-// void Medicine :: setStatus(string st){
-//     status = st;
-// } ;
+    medicineName[i]='\0';
+}
+void Medicine::setCategory(
+const char cat[]
+)
+{
+    int i;
 
+    for(
+       i=0;
+       cat[i]!='\0'
+       && i<sizeof(category)-1;
+       i++
+    )
+    {
+        category[i]=cat[i];
+    }
+
+    category[i]='\0';
+}
+void Medicine :: setPrice(double p){
+    price = p;
+
+} ;
+void Medicine :: setQuantity(int QYT){
+    quantity = QYT;
+} ;
+void Medicine::setExpiryDate(
+const char exp[]
+)
+{
+    int i;
+
+    for(
+       i=0;
+       exp[i]!='\0'
+       && i<sizeof(expiryDate)-1;
+       i++
+    )
+    {
+        expiryDate[i]=exp[i];
+    }
+
+    expiryDate[i]='\0';
+}
+void Medicine :: setSupplierID(int supplierid){
+    supplierID = supplierid;
+} ;
+void Medicine :: setReorderLevel(int reorder){
+    reorderLevel =reorder;
+} ;
+void Medicine :: setTotalSold(int totals){
+    totalSold = totals;
+} ;
+void Medicine::setBatchNumber(
+const char batch[]
+)
+{
+    int i;
+
+    for(
+       i=0;
+       batch[i]!='\0'
+       && i<sizeof(batchNumber)-1;
+       i++
+    )
+    {
+        batchNumber[i]=batch[i];
+    }
+
+    batchNumber[i]='\0';
+}
+void Medicine::setDosageForm(
+const char dose[]
+)
+{
+    int i;
+
+    for(
+       i=0;
+       dose[i]!='\0'
+       && i<sizeof(dosageForm)-1;
+       i++
+    )
+    {
+        dosageForm[i]=dose[i];
+    }
+
+    dosageForm[i]='\0';
+}
+void Medicine :: setRequiresPrescription(bool Require){
+    requiresPrescription = Require;
+} ;
+void Medicine::setStatus(
+const char st[]
+)
+{
+    int i;
+
+    for(
+       i=0;
+       st[i]!='\0'
+       && i<sizeof(status)-1;
+       i++
+    )
+    {
+        status[i]=st[i];
+    }
+
+    status[i]='\0';
+}
 // Getters
 int Medicine::getMedicineID()const
 {
@@ -141,14 +228,14 @@ void Medicine::display()const{
          totalSold<<"|"<<
          batchNumber<<"|"<<
          dosageForm<<"|"<<
-         (requiresPrescription)? "Yes":"No";cout<<"|"<<
+         (requiresPrescription ? "Yes" : "No")<<"|"<<
          status<<"|"<<endl;
 }
-void Medicine::setMedicineData(fstream file)
+void Medicine::setMedicineData(fstream &file)
 {
-    medicineID =getNextMedicineID(file);
+    setMedicineID(file);
+    cout<<"Enter the new medicine:"<<endl;
     cin.ignore();
-
     cout<<"medicineName: ";
     cin.getline(medicineName,50);
 
@@ -243,4 +330,60 @@ void Medicine::write(fstream& file)
     );
 
     file.write(status,strlen(status)+1);
+}
+bool Medicine::read(fstream& file)
+{
+    if(isDeleted(file))
+    {
+        char mark;
+        Header h;
+
+        file.read(&mark,1);
+
+        file.read(
+           (char*)&h,
+           sizeof(Header)
+        );
+
+        return read(file);
+    }
+
+    if(!file.read(
+       (char*)&medicineID,
+       sizeof(medicineID)
+    ))
+       return false;
+
+
+    file.getline(medicineName,50,'\0');
+    file.getline(category,30,'\0');
+
+    file.read((char*)&price,sizeof(price));
+    file.read((char*)&quantity,sizeof(quantity));
+
+    file.getline(expiryDate,20,'\0');
+
+    file.read((char*)&supplierID,sizeof(supplierID));
+    file.read((char*)&reorderLevel,sizeof(reorderLevel));
+    file.read((char*)&totalSold,sizeof(totalSold));
+
+    file.getline(batchNumber,30,'\0');
+    file.getline(dosageForm,20,'\0');
+
+    file.read(
+      (char*)&requiresPrescription,
+      sizeof(requiresPrescription)
+    );
+
+    file.getline(status,20,'\0');
+
+    return true;
+}
+bool isDeleted(fstream& file)
+{
+    char mark;
+
+    file.read(&mark,1);
+    file.seekg(-1,ios::cur);
+    return (mark=='*');
 }

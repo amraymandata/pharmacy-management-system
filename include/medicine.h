@@ -1,10 +1,8 @@
 #ifndef MEDICINE_H
 #define MEDICINE_H
-#include "id_generator.h"
-#include "file_header.h"
-#include "add_medicine.h"
-#include "avail_operations.h"
+
 #include <iostream>
+#include <fstream>
 #include <string>
 using namespace std;
 
@@ -54,19 +52,19 @@ string stat
 
 // Setters
 
-void setMedicineID();
-void setMedicineName(string);
-void setCategory(string);
+void setMedicineID(fstream &file);
+void setMedicineName(const char []);
+void setCategory(const char []);
 void setPrice(double);
 void setQuantity(int);
-void setExpiryDate(string);
+void setExpiryDate(const char []);
 void setSupplierID(int);
 void setReorderLevel(int);
 void setTotalSold(int);
-void setBatchNumber(string);
-void setDosageForm(string);
+void setBatchNumber(const char []);
+void setDosageForm(const char []);
 void setRequiresPrescription(bool);
-void setStatus(string);
+void setStatus(const char []);
 
 // Getters
 int getMedicineID()const;
@@ -84,8 +82,10 @@ bool getRequiresPrescription()const;
 string getStatus()const;
 // Utilities
 void display()const;
-void setMedicineData(fstream file);
+void setMedicineData(fstream& file);
 void write(fstream& file);
+bool read(fstream& file);
 int recordSize();
+bool isDeleted(fstream& file);
 };
 #endif

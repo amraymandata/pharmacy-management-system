@@ -1,10 +1,10 @@
 #ifndef ADD_MEDICINE_H
 #define ADD_MEDICINE_H
 
-
 #include <fstream>
-#include "medicine.h"
 using namespace std;
-void insertMedicine(fstream &file);
-
+void searchMedicine(fstream &filemed ,int &recordoffset ,int &recordsize);
+void insertMedicine(fstream &filemed,fstream &fileid);
+void deleteMedicine(fstream& file,int recordOffset,int recordSize
+);
 #endif

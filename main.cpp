@@ -1,14 +1,20 @@
 #include<iostream>
 #include<string>
-#include "include/medicine.h"
-#include "include/id_generator.h"
-#include "include/file_header.h"
+#include<fstream>
+#include "include/pharmacy_system.h"
 using namespace std;
 
 int main(){
-string file1 ="medicine.dat";
-string file2 ="medicineNextId.dat";
-initializeFile(file1);
-setFirstId(file2);
-cout<<"hello"<<endl;
+    fstream filemed("data/medicine.dat",ios::in|ios::out|ios::binary);
+    fstream fileid("data/medicineNextId.dat",ios::in|ios::out|ios::binary);
+    Medicine m,m2,m3;
+    // insertMedicine(filemed,fileid);
+    filemed.seekg(sizeof(Header),ios::beg);
+    while(m.read(filemed))
+    {   
+        if(!m.isDeleted(filemed)){
+        m.display();
+
+    }
+    }
 }

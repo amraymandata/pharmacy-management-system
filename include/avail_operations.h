@@ -2,9 +2,10 @@
 #define AVAIL_OPERATIONS_H
 
 #include <fstream>
-#include "medicine.h"
-
+#include <string>
 using namespace std;
+
+class Medicine;  // forward declaration
 
 
 int firstFit(fstream& file,int neededSize);
