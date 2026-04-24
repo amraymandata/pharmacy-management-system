@@ -1,99 +1,237 @@
 #include <fstream>
 #include <iostream>
 #include "../../include/pharmacy_system.h"
+
 using namespace std;
 
-int firstFit(fstream& file, int neededSize){
-    Header cur = readHeader(file);
-    while(cur.offset != -1)
+
+
+
+/*
+Header contains ONLY top offset
+-1 => empty avail list
+*/
+int firstFit(fstream& file, int neededSize)
+{
+    int header = readHeader(file);
+
+    if(header == -1)
+        return -1;
+
+    int currentOffset = header;
+
+    DeletedNode cur;
+
+    while(currentOffset != -1)
     {
-        if(cur.size >= neededSize){
-            return cur.offset;
-        }
-        file.seekg(cur.offset + sizeof(int), ios::beg);
-        file.read((char*)&cur, sizeof(Header));
+        /*
+        deleted record format:
+        [*][DeletedNode]
+        so skip deletion mark
+        */
+        file.seekg(
+            currentOffset + sizeof(char),
+            ios::beg
+        );
+
+        file.read((char*)&cur,sizeof(DeletedNode));
+
+        if(cur.size >= neededSize)
+            return currentOffset;
+        currentOffset = cur.nextOffset;
     }
+
     return -1;
 }
 
 
-void add_available(fstream& file, Medicine med){
+
+void add_available(fstream& file,Medicine med)
+{
     int size = med.recordSize();
-    int firstfit = firstFit(file, size);
-    if(firstfit != -1){
-        removeFromAvailList(file, firstfit);
-        file.seekp(firstfit, ios::beg);
+
+    int fitOffset =
+        firstFit(file,size);
+
+
+    if(fitOffset != -1)
+    {
+        removeFromAvailList(file,fitOffset);
+
+        file.seekp(fitOffset,ios::beg);
+
         med.write(file);
     }
-    else{
-        file.seekp(0, ios::end);
+    else
+    {
+        file.seekp(
+            0,
+            ios::end
+        );
+
         med.write(file);
     }
 }
 
+void viewAvailList(string filename)
+{
+    fstream file(
+        "data/" + filename,
+        ios::in | ios::binary
+    );
 
-// show deleted spaces chain
-void viewAvailList(string filename){
-    fstream file("data/" + filename, ios::in | ios::binary);
-    if(!file.is_open()){
-        cout << "Cannot open file: " << filename << endl;
+    if(!file.is_open())
+    {
+        cout<<"Cannot open file\n";
         return;
     }
-    Header cur = readHeader(file);
-    cout << "=== Avail List ===" << endl;
-    int nodeNum = 1;
-    while(cur.offset != -1){
-        cout << "Node " << nodeNum++ << ": offset=" << cur.offset << ", size=" << cur.size << endl;
-        file.seekg(cur.offset + sizeof(int), ios::beg);
-        file.read((char*)&cur, sizeof(Header));
+
+
+    int currentOffset=
+        readHeader(file);
+
+
+    cout<<"=== Avail List ===\n";
+
+    int nodeNum=1;
+
+    while(currentOffset!=-1)
+    {
+        DeletedNode node;
+
+        file.seekg(
+            currentOffset+sizeof(char),
+            ios::beg
+        );
+
+        file.read(
+            (char*)&node,
+            sizeof(DeletedNode)
+        );
+
+
+        cout
+        <<"Node "<<nodeNum++
+        <<" offset="
+        <<currentOffset
+        <<" size="
+        <<node.size
+        <<endl;
+
+
+        currentOffset=
+            node.nextOffset;
     }
-    if(nodeNum == 1){
-        cout << "(empty)" << endl;
-    }
+
+
+    if(nodeNum==1)
+        cout<<"(empty)\n";
+
     file.close();
 }
 
 
-// remove used node from avail list
-void removeFromAvailList(fstream& file, int targetOffset)
+
+void removeFromAvailList(
+fstream& file,
+int targetOffset
+)
 {
-    Header head = readHeader(file);
+    int header=
+        readHeader(file);
 
-    if(head.offset == targetOffset)
+
+    /*
+    if deleting top node
+    */
+    if(header==targetOffset)
     {
-       file.seekg(targetOffset + sizeof(int), ios::beg);
+        DeletedNode topNode;
 
-       Header next;
-       file.read((char*)&next, sizeof(Header));
+        file.seekg(
+            targetOffset+sizeof(char),
+            ios::beg
+        );
 
-       writeHeader(file, next);
-       return;
+        file.read(
+            (char*)&topNode,
+            sizeof(DeletedNode)
+        );
+
+        /*
+        header becomes next node
+        */
+        writeHeader(
+            file,
+            topNode.nextOffset
+        );
+
+        return;
     }
 
-    int prevOffset = head.offset;
 
-    while(prevOffset != -1)
+
+    int prevOffset=header;
+
+    while(prevOffset!=-1)
     {
-        file.seekg(prevOffset + sizeof(int), ios::beg);
+        DeletedNode prevNode;
 
-        Header prevNode;
-        file.read((char*)&prevNode, sizeof(Header));
+        file.seekg(
+            prevOffset+sizeof(char),
+            ios::beg
+        );
 
-        if(prevNode.offset == targetOffset)
+        file.read(
+            (char*)&prevNode,
+            sizeof(DeletedNode)
+        );
+
+
+        if(prevNode.nextOffset==targetOffset)
         {
-            Header targetNode;
+            DeletedNode targetNode;
 
-            file.seekg(targetOffset + sizeof(int), ios::beg);
-            file.read((char*)&targetNode, sizeof(Header));
+            file.seekg(
+                targetOffset+sizeof(char),
+                ios::beg
+            );
 
-            prevNode.offset = targetNode.offset;
+            file.read(
+                (char*)&targetNode,
+                sizeof(DeletedNode)
+            );
 
-            file.seekp(prevOffset + sizeof(int), ios::beg);
-            file.write((char*)&prevNode, sizeof(Header));
+
+            /*
+            bypass target node
+            */
+            prevNode.nextOffset=
+                targetNode.nextOffset;
+
+
+            file.seekp(
+                prevOffset+sizeof(char),
+                ios::beg
+            );
+
+            file.write(
+                (char*)&prevNode,
+                sizeof(DeletedNode)
+            );
 
             return;
         }
 
-        prevOffset = prevNode.offset;
+        prevOffset=
+            prevNode.nextOffset;
     }
+}
+bool isRecordDeleted(fstream& file)
+{
+    char mark;
+
+    file.read(&mark,1);
+    file.seekg(-1,ios::cur);
+    return (mark=='*');
 }

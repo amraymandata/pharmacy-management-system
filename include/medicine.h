@@ -81,11 +81,35 @@ string getDosageForm()const;
 bool getRequiresPrescription()const;
 string getStatus()const;
 // Utilities
+/*
+Displays medicine record data on screen.
+Used for printing/search results.
+*/
 void display()const;
+/*
+Reads medicine data from user input
+(and may generate/set Medicine ID).
+*/
 void setMedicineData(fstream& file);
+/*
+Serializes and writes the medicine record
+to the binary file.
+*/
 void write(fstream& file);
+/*
+Reads one medicine record from the binary file.
+Returns false if end of file is reached.
+*/
 bool read(fstream& file);
+/*
+Returns the total stored size of the record
+used for variable-length storage and First Fit.
+*/
 int recordSize();
+/*
+Checks whether the current record is marked
+as deleted in the file.
+*/
 bool isDeleted(fstream& file);
 };
 #endif

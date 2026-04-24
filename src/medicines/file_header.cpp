@@ -3,23 +3,22 @@
 #include "../../include/file_header.h"
 using namespace std;
 
-Header readHeader(fstream &file){
-    Header h;
+int readHeader(fstream &file){
+    int h;
     file.seekg(0, ios::beg);
     file.read((char*)&h, sizeof(h));
     return h;
 }
 
-void writeHeader(fstream &file, Header h){
+void writeHeader(fstream &file, int h){
     file.seekp(0, ios::beg);
     file.write((char*)&h, sizeof(h));
 }
 
 void initializeFile(string filename){
     fstream file("data/" + filename, ios::out | ios::binary | ios::trunc);
-    Header h;
-    h.offset = -1;
-    h.size = 0;
+    int h;
+    h = -1;
     file.seekp(0, ios::beg);
     file.write((char*)&h, sizeof(h));
     file.close();

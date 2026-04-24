@@ -4,11 +4,20 @@
 #include <fstream>
 #include <string>
 using namespace std;
-struct Header{
-    int offset;
-    int size;
-};
-Header readHeader(fstream &file);
-void writeHeader(fstream &file,Header h);
+/*
+Reads the header from the beginning of the file
+and returns the top offset of the Avail List.
+*/
+int readHeader(fstream &file);
+/*
+Updates/writes a new header value
+(top deleted record offset) at the beginning
+of the file.
+*/
+void writeHeader(fstream &file,int h);
+/*
+Creates a new file and initializes its header
+with -1 to indicate an empty Avail List.
+*/
 void  initializeFile(string filename);
 #endif   

@@ -231,9 +231,9 @@ void Medicine::display()const{
          (requiresPrescription ? "Yes" : "No")<<"|"<<
          status<<"|"<<endl;
 }
-void Medicine::setMedicineData(fstream &file)
+void Medicine::setMedicineData(fstream &fileIdMedicine)
 {
-    setMedicineID(file);
+    setMedicineID(fileIdMedicine);
     cout<<"Enter the new medicine:"<<endl;
     cin.ignore();
     cout<<"medicineName: ";
@@ -333,16 +333,16 @@ void Medicine::write(fstream& file)
 }
 bool Medicine::read(fstream& file)
 {
-    if(isDeleted(file))
+    if(isRecordDeleted(file))
     {
         char mark;
-        Header h;
+        int h;
 
         file.read(&mark,1);
 
         file.read(
            (char*)&h,
-           sizeof(Header)
+           sizeof(int)
         );
 
         return read(file);
@@ -378,12 +378,4 @@ bool Medicine::read(fstream& file)
     file.getline(status,20,'\0');
 
     return true;
-}
-bool isDeleted(fstream& file)
-{
-    char mark;
-
-    file.read(&mark,1);
-    file.seekg(-1,ios::cur);
-    return (mark=='*');
 }
