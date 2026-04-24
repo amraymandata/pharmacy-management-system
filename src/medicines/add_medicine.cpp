@@ -1,8 +1,10 @@
 #include <iostream>
+#include <fstream>
 #include "../../include/medicine.h"
 using namespace std;
-void insertMedicine(){
+void insertMedicine(fstream &file){
     Medicine m;
-    m.setMedicineData();
+    m.setMedicineData(file);
+    add_available(file,m);
     
 }

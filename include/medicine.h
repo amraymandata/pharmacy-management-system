@@ -3,25 +3,31 @@
 #include "id_generator.h"
 #include "file_header.h"
 #include "add_medicine.h"
+#include "avail_operations.h"
 #include <iostream>
 #include <string>
 using namespace std;
 
 class Medicine {
     private:
-        int medicineID;  // Primary Key
-        string medicineName; // Secondary Search Key
-        string category;
-        double price;
-        int quantity;
-        string expiryDate;
-        int supplierID;
-        int reorderLevel;
-        int totalSold;
-        string batchNumber;
-        string dosageForm;
-        bool requiresPrescription;
-        string status;
+    int medicineID;
+
+    char medicineName[50];
+    char category[30];
+    double price;
+    int quantity;
+
+    char expiryDate[15];
+    int supplierID;
+    int reorderLevel;
+    int totalSold;
+
+    char batchNumber[30];
+    char dosageForm[20];
+
+    bool requiresPrescription;
+
+    char status[20];
     public:
 
     // Default Constructor
@@ -78,7 +84,8 @@ bool getRequiresPrescription()const;
 string getStatus()const;
 // Utilities
 void display()const;
-void setMedicineData();
+void setMedicineData(fstream file);
+void write(fstream& file);
+int recordSize();
 };
-
 #endif

@@ -6,8 +6,8 @@
 using namespace std;
 
 int main(){
-string file1 ="medicine";
-string file2 ="medicineNextId";
+string file1 ="medicine.dat";
+string file2 ="medicineNextId.dat";
 initializeFile(file1);
 setFirstId(file2);
 cout<<"hello"<<endl;
