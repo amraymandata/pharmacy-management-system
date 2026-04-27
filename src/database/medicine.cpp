@@ -6,8 +6,9 @@ using namespace std;
 
 
 void Medicine:: input() {
-        cout << "Enter Medicine ID: "; cin >> MedicineID;
-        cin.ignore();
+    fstream file("medicine.dat", ios::in | ios::out | ios::binary);
+
+      MedicineID= getNextID(file);
         cout << "Enter Medicine Name: "; getline(cin, MedicineName);
         cout << "Enter Category: "; getline(cin, Category);
         cout << "Enter Price: "; cin >> Price;
@@ -29,6 +30,7 @@ void Medicine:: input() {
         out.write((char*)&Price, sizeof(Price));
         out.write((char*)&Quantity, sizeof(Quantity));
         writeString(out, ExpiryDate);
+        out.put('$');
     }
 
     void Medicine:: Read(ifstream& in) {
@@ -38,6 +40,8 @@ void Medicine:: input() {
         in.read((char*)&Price, sizeof(Price));
         in.read((char*)&Quantity, sizeof(Quantity));
         ExpiryDate = readString(in);
+        char delimiter;
+in.get(delimiter)
     }
 
     int Medicine:: recordSize() {
