@@ -24,7 +24,11 @@ string readString(ifstream& in) {
 }
 
     void Customer :: input() {
-        cout << "Enter Customer ID: "; cin >> CustomerID;
+
+ fstream file("customer.dat", ios::in | ios::out | ios::binary);
+
+      CustomerID= getNextID(file);
+
         cin.ignore();
         cout << "Enter Customer Name: "; getline(cin, CustomerName);
         cout << "Enter Phone: "; getline(cin, Phone);

@@ -6,8 +6,9 @@ using namespace std;
 
 
 void Medicine:: input() {
-        cout << "Enter Medicine ID: "; cin >> MedicineID;
-        cin.ignore();
+    fstream file("medicine.dat", ios::in | ios::out | ios::binary);
+
+      MedicineID= getNextID(file);
         cout << "Enter Medicine Name: "; getline(cin, MedicineName);
         cout << "Enter Category: "; getline(cin, Category);
         cout << "Enter Price: "; cin >> Price;

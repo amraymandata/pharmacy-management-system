@@ -6,7 +6,8 @@ using namespace std;
 
 
     void Sales :: input() {
-        cout << "Enter Sale ID: "; cin >> SaleID;
+        fstream file("sales.dat", ios::in | ios::out | ios::binary);
+        SaleID = getNextID(file);
         cout << "Enter Medicine ID: "; cin >> MedicineID;
         cin.ignore();
         cout << "Enter Medicine Name: "; getline(cin, MedicineName);
