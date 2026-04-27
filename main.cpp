@@ -1,7 +1,7 @@
 #include<iostream>
 #include<string>
 #include<fstream>
-#include "include/pharmacy_system.h"
+
 using namespace std;
 
 int main(){
