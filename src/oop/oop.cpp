@@ -3,9 +3,7 @@
 #include <string>
 using namespace std;
 
- string MED_FILE = "medicine.txt";
- string CUST_FILE = "customer.txt";
- string SALE_FILE = "sales.txt";
+ 
 
 void writeString(ofstream& out, const string& str) {
     int len = (int)str.size();
