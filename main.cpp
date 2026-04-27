@@ -4,5 +4,5 @@
 using namespace std;
 int main(){
     FileManager t;
-    
+    return 0;
 }
