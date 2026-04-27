@@ -11,15 +11,13 @@ void setFirstId(string filename){
     file.close();
 }
 
-int getNextMedicineID(fstream &file){
-    int id;
-    file.seekg(0, ios::beg);
+int getNextID(fstream &file){
+    int id ,nextID;
+    file.seekg(sizeof(int), ios::beg);
     file.read((char*)&id, sizeof(id));
+    int nextID = id + 1;
+    file.seekp(sizeof(int), ios::beg);
+    file.write((char*)&nextID, sizeof(nextID));
     return id;
 }
 
-void updateNextMedicineID(int id, fstream &file){
-    int nextID = id + 1;
-    file.seekp(0, ios::beg);
-    file.write((char*)&nextID, sizeof(nextID));
-}
