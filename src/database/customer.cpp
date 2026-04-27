@@ -48,6 +48,8 @@ string readString(ifstream& in) {
         writeString(out, Phone);
         writeString(out, Address);
         out.write((char*)&Balance, sizeof(Balance));
+                out.put('$');
+
     }
 
     void Customer :: Read(ifstream& in) {
@@ -56,7 +58,12 @@ string readString(ifstream& in) {
         Phone = readString(in);
         Address = readString(in);
         in.read((char*)&Balance, sizeof(Balance));
+
+ char delimiter;
+in.get(delimiter);
+
     }
+    
 
     int Customer :: recordSize() {
         return sizeof(CustomerID) + sizeof(int) + CustomerName.size() + sizeof(int) + Phone.size() + sizeof(int) + Address.size() + sizeof(Balance);

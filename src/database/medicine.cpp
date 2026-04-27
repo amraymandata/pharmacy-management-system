@@ -30,6 +30,7 @@ void Medicine:: input() {
         out.write((char*)&Price, sizeof(Price));
         out.write((char*)&Quantity, sizeof(Quantity));
         writeString(out, ExpiryDate);
+        out.put('$');
     }
 
     void Medicine:: Read(ifstream& in) {
@@ -39,6 +40,8 @@ void Medicine:: input() {
         in.read((char*)&Price, sizeof(Price));
         in.read((char*)&Quantity, sizeof(Quantity));
         ExpiryDate = readString(in);
+        char delimiter;
+in.get(delimiter)
     }
 
     int Medicine:: recordSize() {
