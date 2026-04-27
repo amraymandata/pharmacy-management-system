@@ -12,8 +12,6 @@ void writeString(ofstream& out, const string& str) ;
 
 string readString(ifstream& in);
 
-
-
 class Medicine {
 private:
     int MedicineID ;
@@ -34,6 +32,7 @@ public:
 
     int recordSize() ;
     int getPrimaryKey() ;
+
     string getSecondaryKey() ;
 };
 
@@ -48,11 +47,7 @@ private:
 public:
     void input() ;
 
-    void display() {
-        cout << "ID: " << CustomerID << "\nName: " << CustomerName
-            << "\nPhone: " << Phone << "\nAddress: " << Address
-            << "\nBalance: " << Balance << "\n\n";
-    }
+    void display();
 
     void Write(ofstream& out) ;
 
