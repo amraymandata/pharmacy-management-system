@@ -5,11 +5,12 @@
 using namespace std;
 
 void searchMedicinebyid(fstream &filemed,int &recordoffset,int &recordsize,int id){
-    //recordoffset = searchIndexbyiD
+    //recordoffset = searchIndexbyID
     Medicine m;
     filemed.seekg(recordoffset,ios::beg);
     m.read(filemed);
     recordsize= m.recordSize();
+    cout <<"DONE"<<endl;
 }
 
 void searchMedicinebyname(fstream &filemed,int &recordoffset,int &recordsize,const char name[]){
