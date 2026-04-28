@@ -2,6 +2,7 @@
 #define FILEMANGER_H
 #include <fstream>
 using namespace std;
+template<class T>
 class FileManager{
 public:
     void deleteByID(int id, fstream& file);

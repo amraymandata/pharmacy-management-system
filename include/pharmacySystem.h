@@ -4,6 +4,4 @@
 #include "database.h"
 #include "idGenerator.h"
 
-
-
 #endif 

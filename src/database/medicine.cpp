@@ -41,7 +41,7 @@ void Medicine:: input() {
         in.read((char*)&Quantity, sizeof(Quantity));
         ExpiryDate = readString(in);
         char delimiter;
-in.get(delimiter)
+in.get(delimiter);
     }
 
     int Medicine:: recordSize() {

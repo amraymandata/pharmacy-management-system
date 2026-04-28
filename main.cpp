@@ -3,6 +3,10 @@
 #include <iostream>
 using namespace std;
 int main(){
-    FileManager t;
-    return 0;
+    FileManager<int> t;
+
+
+
+    
+    
 }
