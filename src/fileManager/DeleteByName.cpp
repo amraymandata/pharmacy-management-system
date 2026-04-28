@@ -1,8 +1,5 @@
 #include <iostream>
 #include <fstream>
-#include "fileManager.h"
-#include "DeleteById.h"
-#include "SecondaryIndex.h"
 using namespace std;
 
 /*      هحتاج الدلة دي من تقريبا من احمد جالد

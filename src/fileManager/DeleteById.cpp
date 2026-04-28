@@ -1,6 +1,5 @@
 #include <iostream>
 #include <fstream>
-#include "fileManager.h"
 using namespace std;
 /*     الحته دي تقريبا المفروض من شغل احمد    */
 struct Index
@@ -90,3 +89,4 @@ void deleteByID(int ID, fstream &file)
 
     DeleteFromPrimaryIndex(ID);
 }
+
