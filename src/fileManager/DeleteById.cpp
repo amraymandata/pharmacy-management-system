@@ -76,7 +76,6 @@ void deleteByID(int ID, fstream &file)
     file.read((char *)&header, sizeof(header));
 
     int recSize = getRecordSize(file, offset);
-
     file.seekp(offset, ios::beg);
 
     char mark = '*';
