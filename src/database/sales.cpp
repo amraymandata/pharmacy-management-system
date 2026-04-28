@@ -4,10 +4,8 @@
 #include <string>
 using namespace std;
 
-
     void Sales :: input() {
-        fstream file("sales.dat", ios::in | ios::out | ios::binary);
-        SaleID = getNextID(file);
+         cout << "Enter Sale ID: "; cin >> SaleID;
         cout << "Enter Medicine ID: "; cin >> MedicineID;
         cin.ignore();
         cout << "Enter Medicine Name: "; getline(cin, MedicineName);
@@ -38,7 +36,6 @@ using namespace std;
         out.write((char*)&UnitPrice, sizeof(UnitPrice));
         out.write((char*)&TotalPrice, sizeof(TotalPrice));
         writeString(out, SaleDate);
-        out.put('$');
     }
 
     void Sales :: Read(ifstream& in) {
@@ -50,9 +47,6 @@ using namespace std;
         in.read((char*)&UnitPrice, sizeof(UnitPrice));
         in.read((char*)&TotalPrice, sizeof(TotalPrice));
         SaleDate = readString(in);
-                char delimiter;
-in.get(delimiter);
-
 
     }
 

@@ -25,10 +25,7 @@ string readString(ifstream& in) {
 
     void Customer :: input() {
 
- fstream file("customer.dat", ios::in | ios::out | ios::binary);
-
-      CustomerID= getNextID(file);
-
+  cout << "Enter Customer ID: "; cin >> CustomerID;
         cin.ignore();
         cout << "Enter Customer Name: "; getline(cin, CustomerName);
         cout << "Enter Phone: "; getline(cin, Phone);
@@ -48,7 +45,6 @@ string readString(ifstream& in) {
         writeString(out, Phone);
         writeString(out, Address);
         out.write((char*)&Balance, sizeof(Balance));
-                out.put('$');
 
     }
 
@@ -58,9 +54,6 @@ string readString(ifstream& in) {
         Phone = readString(in);
         Address = readString(in);
         in.read((char*)&Balance, sizeof(Balance));
-
- char delimiter;
-in.get(delimiter);
 
     }
     
