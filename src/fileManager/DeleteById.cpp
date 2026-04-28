@@ -1,6 +1,6 @@
 #include <iostream>
 #include <fstream>
-#include "fileManager.h"
+#include "../../include/pharmacySystem.h"
 using namespace std;
 
 /*     الحته دي تقريبا المفروض من شغل احمد    */
@@ -12,7 +12,8 @@ struct Index {
 Index indexArr[100];
 int sizeArr;
          /*   amr khaled  */
-int getRecordSize(fstream &file, int offset)
+template<class T>
+int FileManager<T>::getRecordSize(fstream &file, int offset)
 {
     file.seekg(offset, ios::beg);
 
@@ -30,8 +31,7 @@ int getRecordSize(fstream &file, int offset)
 }
 
       /*  ahmed khaled   */
-
-int getOffset(int id)
+int  getOffset(int id)
 {
     for (int i = 0; i < sizeArr; i++)
     {
@@ -42,8 +42,8 @@ int getOffset(int id)
     }
     return -1; 
 }
-
-void FileManager::deleteByID(int ID, fstream &file)
+template<class T>
+void FileManager<T>::deleteByID(int ID, fstream &file)
 {
 
     int offset = getOffset(ID);
