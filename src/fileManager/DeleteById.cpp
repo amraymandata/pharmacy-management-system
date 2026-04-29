@@ -1,66 +1,56 @@
 #include <iostream>
 #include <fstream>
+#include "../../include/pharmacySystem.h"
 using namespace std;
-/*     الحته دي تقريبا المفروض من شغل احمد    */
-struct Index
-{
-    int id;
-    int offset;
-};
-
-Index indexArr[100];
-int sizeArr;
 /*  ahmed khaled   */
 
-int GetOffset(int id)
-{
-    for (int i = 0; i < sizeArr; i++)
-    {
-        if (indexArr[i].id == id)
-        {
-            return indexArr[i].offset;
-        }
-    }
-    return -1;
-}
+int GetOffset(int id){}
 void SavePrimaryIndex()
 {
-    fstream file("primary.txt", ios::out | ios::binary);
-    file.write((char *)&sizeArr, sizeof(sizeArr));
-    for (int i = 0; i < sizeArr; i++)
-    {
-        file.write((char *)&indexArr[i], sizeof(Index));
-    }
+    //      ده المفروض شغل احمد
 
-    file.close();
+    // fstream file("primary.txt", ios::out | ios::binary);
+    // file.write((char *)&sizeArr, sizeof(sizeArr));
+    // for (int i = 0; i < sizeArr; i++)
+    // {
+    //     file.write((char *)&indexArr[i], sizeof(Index));
+    // }
+    // file.close();
 }
+
 void DeleteFromPrimaryIndex(int id)
 {
-    int pos = -1;
-    for (int i = 0; i < sizeArr; i++)
-    {
-        if (indexArr[i].id == id)
-        {
-            pos = i;
-            break;
-        }
-    }
-    if (pos == -1)
-        return;
-    for (int i = pos; i < sizeArr - 1; i++)
-    {
-        indexArr[i] = indexArr[i + 1];
-    }
 
-    sizeArr--;
+    /*   انا هنا شغال كأنه هيعمل لود ف ارييه*/
+    //      ده المفروض شغل احمد
+    /* int pos = -1;
+     for (int i = 0; i < sizeArr; i++)
+     {
+         if (indexArr[i].id == id)
+         {
+             pos = i;
+             break;
+         }
+     }
+     if (pos == -1)
+         return;
+     for (int i = pos; i < sizeArr - 1; i++)
+     {
+         indexArr[i] = indexArr[i + 1];
+     }
 
-    SavePrimaryIndex();
+     sizeArr--;
+     SavePrimaryIndex();
+
+
+
+     */
 }
 
 /*    this funcion updites the primary file after deleation   */
 
-
-void deleteByID(int ID, fstream &file)
+template <class T>
+void FileManager<T>::deleteByID(int ID, fstream &file)
 {
 
     int offset = GetOffset(ID);
@@ -75,7 +65,7 @@ void deleteByID(int ID, fstream &file)
     file.seekg(0, ios::beg);
     file.read((char *)&header, sizeof(header));
 
-    int recSize = getRecordSize(file, offset);
+    int recSize = f.getRecordSize(file, offset);
     file.seekp(offset, ios::beg);
 
     char mark = '*';
@@ -88,4 +78,3 @@ void deleteByID(int ID, fstream &file)
 
     DeleteFromPrimaryIndex(ID);
 }
-

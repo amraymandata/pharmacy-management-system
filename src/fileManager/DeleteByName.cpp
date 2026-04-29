@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include"../../include/pharmacySystem.h"
 using namespace std;
 
 /*      هحتاج الدلة دي من تقريبا من احمد جالد
@@ -7,36 +8,37 @@ using namespace std;
         array of id
 */
 // int GetIDByName(string name) {}
-
-void deleteAllByName(string name, fstream &file)
+template<class T>
+void FileManager<T>:: deleteByName(string name, fstream &file)
 {
 
-    int lengthOfarr; // وده الطول المبدأي بتاعه
-    int arr[100];    //     ده ارريه مبدأ لحد ما احمد يعمل الفنكشن
-    if (lengthOfarr == 0)
+     int ids[100];
+    int count = GetIDsByName(name.c_str(), ids);  
+    if (count == 0)
     {
-        cout << "Name not found\n";
+        cout << " this name not found\n";
         return;
     }
-    for (int i = 0; i < lengthOfarr; i++)
+    for (int i = 0; i < count; i++)
     {
-        deleteByID(arr[i], file);
+        deleteByID(ids[i], file);
     }
-    SaveSecondaryIndex();
+    // SaveSecondaryIndex();
 }
 
 /*    this funcion updites the secondary file after deleation   */
+//     المفروض شغل احمد خالد
 
-void SaveSecondaryIndex()
-{
+// void SaveSecondaryIndex()
+// {
 
-    fstream file("secondary.txt", ios::out | ios::binary);
+//     fstream file("secondary.txt", ios::out | ios::binary);
 
-    file.write((char *)&secSize, sizeof(secSize));
-    for (int i = 0; i < secSize; i++)
-    {
-        file.write((char *)&secIndexArr[i], sizeof(SecIndex));
-    }
+//     file.write((char *)&secSize, sizeof(secSize));
+//     for (int i = 0; i < secSize; i++)
+//     {
+//         file.write((char *)&secIndexArr[i], sizeof(SecIndex));
+//     }
 
-    file.close();
-}
+//     file.close();
+// }
