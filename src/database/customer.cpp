@@ -28,30 +28,13 @@ string readString(ifstream &in)
 void Customer ::input()
 {
 
-<<<<<<< HEAD
-    fstream file("customer.dat", ios::in | ios::out | ios::binary);
-
-    CustomerID = getNextID(file);
-
-    cin.ignore();
-    cout << "Enter Customer Name: ";
-    getline(cin, CustomerName);
-    cout << "Enter Phone: ";
-    getline(cin, Phone);
-    cout << "Enter Address: ";
-    getline(cin, Address);
-    cout << "Enter Balance: ";
-    cin >> Balance;
-}
-=======
-  cout << "Enter Customer ID: "; cin >> CustomerID;
+      cout << "Enter Customer ID: "; cin >> CustomerID;
         cin.ignore();
         cout << "Enter Customer Name: "; getline(cin, CustomerName);
         cout << "Enter Phone: "; getline(cin, Phone);
         cout << "Enter Address: "; getline(cin, Address);
         cout << "Enter Balance: "; cin >> Balance;
-    }
->>>>>>> Amr-khaled-OOP
+}
 
 void Customer ::display()
 {
@@ -60,53 +43,61 @@ void Customer ::display()
          << "\nBalance: " << Balance << "\n\n";
 }
 
-<<<<<<< HEAD
-void Customer ::Write(ofstream &out)
-{
-    out.write((char *)&CustomerID, sizeof(CustomerID));
-    writeString(out, CustomerName);
-    writeString(out, Phone);
-    writeString(out, Address);
-    out.write((char *)&Balance, sizeof(Balance));
-    out.put('$');
-}
-=======
     void Customer :: Write(ofstream& out) {
         out.write((char*)&CustomerID, sizeof(CustomerID));
         writeString(out, CustomerName);
         writeString(out, Phone);
         writeString(out, Address);
         out.write((char*)&Balance, sizeof(Balance));
->>>>>>> Amr-khaled-OOP
-
-void Customer ::Read(ifstream &in)
-{
-    in.read((char *)&CustomerID, sizeof(CustomerID));
-    CustomerName = readString(in);
-    Phone = readString(in);
-    Address = readString(in);
-    in.read((char *)&Balance, sizeof(Balance));
-
-    char delimiter;
-    in.get(delimiter);
-}
-
-<<<<<<< HEAD
-int Customer ::recordSize()
-{
-    return sizeof(CustomerID) + sizeof(int) + CustomerName.size() + sizeof(int) + Phone.size() + sizeof(int) + Address.size() + sizeof(Balance);
-}
-
-int Customer ::getPrimaryKey() { return CustomerID; }
-string Customer ::getSecondaryKey() { return CustomerName; }
-=======
     }
     
+void Customer ::Read(ifstream &in)
+{
+  in.read((char*)&CustomerID, sizeof(CustomerID));
+        CustomerName = readString(in);
+        Phone = readString(in);
+        Address = readString(in);
+        in.read((char*)&Balance, sizeof(Balance));
+}
 
-    int Customer :: recordSize() {
-        return sizeof(CustomerID) + sizeof(int) + CustomerName.size() + sizeof(int) + Phone.size() + sizeof(int) + Address.size() + sizeof(Balance);
-    }
+
+    
+    
+
+int Customer::recordSize(const string& fileName, int offset) {
+    ifstream in(fileName, ios::binary);
+    if (!in) return -1;
+
+    in.seekg(offset);
+
+    int total = 0, len;
+
+    // CustomerID
+    in.seekg(sizeof(int), ios::cur);
+    total += sizeof(int);
+
+    // CustomerName
+    in.read((char*)&len, sizeof(int));
+    in.seekg(len, ios::cur);
+    total += sizeof(int) + len;
+
+    // Phone
+    in.read((char*)&len, sizeof(int));
+    in.seekg(len, ios::cur);
+    total += sizeof(int) + len;
+
+    // Address
+    in.read((char*)&len, sizeof(int));
+    in.seekg(len, ios::cur);
+    total += sizeof(int) + len;
+
+    // Balance
+    in.seekg(sizeof(double), ios::cur);
+    total += sizeof(double);
+
+    return total;
+}
+
 
     int Customer :: getPrimaryKey() { return CustomerID; }
     string Customer :: getSecondaryKey() { return CustomerName; }
->>>>>>> Amr-khaled-OOP
