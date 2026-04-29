@@ -38,12 +38,7 @@ void Medicine:: input() {
         in.read((char*)&Price, sizeof(Price));
         in.read((char*)&Quantity, sizeof(Quantity));
         ExpiryDate = readString(in);
-<<<<<<< HEAD
-        char delimiter;
-in.get(delimiter);
-=======
-
->>>>>>> Amr-khaled-OOP
+    
     }
 
     int Medicine:: recordSize() {
