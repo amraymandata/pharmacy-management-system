@@ -2,12 +2,12 @@
 #include <fstream>
 #include "../../include/pharmacySystem.h"
 using namespace std;
-int GetIDsByName(const char name[], int ids[]);      
+int GetIDsByName(const string name, int ids[]);      
 template <class T>
 void FileManager<T>::updateByName(string name, const T &newObj, fstream &file)
 {
     int ids[100];
-    int count = GetIDsByName(name.c_str(), ids);
+    int count = GetIDsByName(name, ids);
 
     if (count == 0)
     {

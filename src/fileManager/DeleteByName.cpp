@@ -7,13 +7,13 @@ using namespace std;
         الدالة دي المفروض ترجعلي
         array of id
 */
-// int GetIDByName(string name) {}
+ int GetIDsByName(string name , int ids[]);
 template<class T>
 void FileManager<T>:: deleteByName(string name, fstream &file)
 {
 
      int ids[100];
-    int count = GetIDsByName(name.c_str(), ids);  
+    int count = GetIDsByName(name, ids);  
     if (count == 0)
     {
         cout << " this name not found\n";
