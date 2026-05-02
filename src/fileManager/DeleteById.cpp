@@ -65,7 +65,7 @@ void FileManager<T>::deleteByID(int ID, fstream &file)
     file.seekg(0, ios::beg);
     file.read((char *)&header, sizeof(header));
 
-    int recSize = T().recordSize(file, offset);
+    int recSize = recordSize(file, offset);
     file.seekp(offset, ios::beg);
 
     char mark = '*';

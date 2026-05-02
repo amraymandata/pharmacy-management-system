@@ -50,9 +50,52 @@ using namespace std;
 
     }
 
-    int  Sales ::recordSize() {
-        return sizeof(SaleID) + sizeof(MedicineID) + sizeof(int) + MedicineName.size() + sizeof(int) + CustomerName.size() + sizeof(Quantity) + sizeof(UnitPrice) + sizeof(TotalPrice) + sizeof(int) + SaleDate.size();
-    }
+
+int Sales::recordSize(const string& fileName, int offset) {
+    ifstream in(fileName, ios::binary);
+    if (!in) return -1;
+
+    in.seekg(offset);
+
+    int total = 0, len;
+
+    // SaleID
+    in.seekg(sizeof(int), ios::cur);
+    total += sizeof(int);
+
+    // MedicineID
+    in.seekg(sizeof(int), ios::cur);
+    total += sizeof(int);
+
+    // MedicineName
+    in.read((char*)&len, sizeof(int));
+    in.seekg(len, ios::cur);
+    total += sizeof(int) + len;
+
+    // CustomerName
+    in.read((char*)&len, sizeof(int));
+    in.seekg(len, ios::cur);
+    total += sizeof(int) + len;
+
+    // Quantity
+    in.seekg(sizeof(int), ios::cur);
+    total += sizeof(int);
+
+    // UnitPrice
+    in.seekg(sizeof(double), ios::cur);
+    total += sizeof(double);
+
+    // TotalPrice
+    in.seekg(sizeof(double), ios::cur);
+    total += sizeof(double);
+
+    // SaleDate
+    in.read((char*)&len, sizeof(int));
+    in.seekg(len, ios::cur);
+    total += sizeof(int) + len;
+
+    return total;
+}
 
     int  Sales ::getPrimaryKey() { return SaleID; }
     string  Sales :: getSecondaryKey() { return CustomerName; }
