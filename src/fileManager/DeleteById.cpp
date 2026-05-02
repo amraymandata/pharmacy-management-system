@@ -74,6 +74,6 @@ void FileManager<T>::deleteByID(int ID, fstream &file , char fileChar)
     file.seekp(0, ios::beg);
     file.write((char *)&offset, sizeof(offset));
 
-    DeleteFromPrimaryIndex(ID ,  fileChar  );
+    DeleteFromPrimaryIndex(ID , fileChar);
     
 }
