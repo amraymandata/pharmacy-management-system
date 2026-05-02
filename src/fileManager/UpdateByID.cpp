@@ -4,9 +4,9 @@
 using namespace std;
 int GetOffset(int id); //  دي المفروض انا مستنيها من احمد خالد ... انا عملتلها  تعريف بس
 template <class T>
-void FileManager<T>::updateByID(int id, const T &newObj, fstream &file)
+void FileManager<T>::updateByID(int id, const T &newObj, fstream &file , char fileChar)
 {
-    int offset = GetOffset(id);
+    int offset = GetOffset(id ,fileChar);
 
     if (offset == -1)
     {
@@ -23,7 +23,7 @@ void FileManager<T>::updateByID(int id, const T &newObj, fstream &file)
     }
     else
     {
-        deleteByID(id, file);
+        deleteByID(id, file , fileChar);
         file.seekp(0, ios::end);
         newObj.WriteRecord(file);
     }

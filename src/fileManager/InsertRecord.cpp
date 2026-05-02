@@ -5,7 +5,7 @@
 void AddToPrimaryIndex(int id, int offset);
 void AddToSecondaryIndex(char name[], int id);
 template <typename T>
-void FileManager<T>::insertRecord(const T &record, fstream &file)
+void FileManager<T>::insertRecord(const T &record, fstream &file  , char fileChar)
 {
     int header;
 
@@ -43,8 +43,8 @@ void FileManager<T>::insertRecord(const T &record, fstream &file)
             }
             int id = record.getPrimaryKey();
             int name = record.getSecondaryKey();
-            AddToPrimaryIndex(id, curr);
-            AddToSecondaryIndex(name, id);
+            AddToPrimaryIndex(id, curr ,fileChar);
+            AddToSecondaryIndex(name, id , fileChar);
             return;
         }
 
@@ -55,6 +55,6 @@ void FileManager<T>::insertRecord(const T &record, fstream &file)
     record.write(file);
     int id = record.getPrimaryKey();
     int name = record.getSecondaryKey();
-    AddToPrimaryIndex(id, offset);
-    AddToSecondaryIndex(name, id);
+    AddToPrimaryIndex(id, offset , fileChar);
+    AddToSecondaryIndex(name, id , fileChar);
 }
