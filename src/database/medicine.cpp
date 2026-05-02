@@ -80,6 +80,9 @@ int Medicine::recordSize(const string& fileName, int offset) {
 
     return total;
 }
+  int Medicine::recordSize() {
+        return sizeof(MedicineID) + sizeof(int) + MedicineName.size() + sizeof(int) + Category.size() + sizeof(Price) + sizeof(Quantity) + sizeof(int) + ExpiryDate.size();
+    }
 
     int Medicine::getPrimaryKey() { return MedicineID; }
     string Medicine:: getSecondaryKey() { return MedicineName; }

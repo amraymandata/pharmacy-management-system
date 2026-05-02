@@ -31,6 +31,10 @@ public:
     void Read(ifstream& in) ;
 
 static int recordSize(const string& fileName, int offset);
+
+  int recordSize();
+
+
     int getPrimaryKey() ;
 
     string getSecondaryKey() ;
@@ -53,7 +57,10 @@ public:
 
     void Read(ifstream& in) ;
 
-static int recordSize(const string& fileName, int offset);    int getPrimaryKey(); 
+static int recordSize(const string& fileName, int offset);   
+
+int recordSize();
+int getPrimaryKey(); 
     string getSecondaryKey() ;
 
 };
@@ -79,6 +86,8 @@ public:
 static int recordSize(const string& fileName, int offset);
     int getPrimaryKey();
     string getSecondaryKey();
+
+    int recordSize();
 };
 
 
