@@ -1,7 +1,6 @@
 #include <iostream>
 #include <fstream>
 #include "../../include/pharmacySystem.h"
-#include "F:\file org\pharmacy-management-system\file.cpp"
 using namespace std;
 int GetOffset(int id);
 template <class T>
