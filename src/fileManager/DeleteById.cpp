@@ -1,10 +1,9 @@
 #include <iostream>
 #include <fstream>
 #include "../../include/pharmacySystem.h"
+#include "F:\file org\pharmacy-management-system\file.cpp"
 using namespace std;
-/*  ahmed khaled   */
-
-int GetOffset(int id){}
+int GetOffset(int id);
 void SavePrimaryIndex()
 {
     //      ده المفروض شغل احمد
@@ -50,7 +49,7 @@ void DeleteFromPrimaryIndex(int id)
 /*    this funcion updites the primary file after deleation   */
 
 template <class T>
-void FileManager<T>::deleteByID(int ID, fstream &file)
+void FileManager<T>::deleteByID(int ID, fstream &file , char fileChar)
 {
 
     int offset = GetOffset(ID);
@@ -60,12 +59,11 @@ void FileManager<T>::deleteByID(int ID, fstream &file)
         cout << "ID not found\n";
         return;
     }
-
     int header;
     file.seekg(0, ios::beg);
     file.read((char *)&header, sizeof(header));
 
-    int recSize = f.getRecordSize(file, offset);
+    int recSize = recordSize(file, offset);
     file.seekp(offset, ios::beg);
 
     char mark = '*';
@@ -76,5 +74,6 @@ void FileManager<T>::deleteByID(int ID, fstream &file)
     file.seekp(0, ios::beg);
     file.write((char *)&offset, sizeof(offset));
 
-    DeleteFromPrimaryIndex(ID);
+    DeleteFromPrimaryIndex(ID ,  fileChar  );
+    
 }

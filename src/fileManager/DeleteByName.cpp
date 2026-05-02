@@ -1,19 +1,17 @@
 #include <iostream>
+#include <vector>
 #include <fstream>
-#include"../../include/pharmacySystem.h"
+#include "../../include/pharmacySystem.h"
+
 using namespace std;
 
-/*      هحتاج الدلة دي من تقريبا من احمد جالد
-        الدالة دي المفروض ترجعلي
-        array of id
-*/
- int GetIDsByName(string name , int ids[]);
-template<class T>
-void FileManager<T>:: deleteByName(string name, fstream &file)
+vector<int> ids;
+void GetIDsByName(string name, vector<int> &ids);
+template <class T>
+void FileManager<T>::deleteByName(string name, fstream &file , char fileChar)
 {
-
-     int ids[100];
-    int count = GetIDsByName(name, ids);  
+    GetIDsByName(name, ids , fileChar);
+    int count = ids.size();
     if (count == 0)
     {
         cout << " this name not found\n";
@@ -21,24 +19,8 @@ void FileManager<T>:: deleteByName(string name, fstream &file)
     }
     for (int i = 0; i < count; i++)
     {
-        deleteByID(ids[i], file);
+        deleteByID(ids[i], file,  char);
     }
-    // SaveSecondaryIndex();
+    // ahmed khaled
+    DeleteFromSecodndaryIndex(name ,fileChar);
 }
-
-/*    this funcion updites the secondary file after deleation   */
-//     المفروض شغل احمد خالد
-
-// void SaveSecondaryIndex()
-// {
-
-//     fstream file("secondary.txt", ios::out | ios::binary);
-
-//     file.write((char *)&secSize, sizeof(secSize));
-//     for (int i = 0; i < secSize; i++)
-//     {
-//         file.write((char *)&secIndexArr[i], sizeof(SecIndex));
-//     }
-
-//     file.close();
-// }

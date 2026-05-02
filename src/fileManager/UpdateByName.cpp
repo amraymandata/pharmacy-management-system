@@ -1,14 +1,14 @@
 #include <iostream>
+#include <vector>
 #include <fstream>
 #include "../../include/pharmacySystem.h"
 using namespace std;
-int GetIDsByName(const string name, int ids[]);      
+vector<int> ids;
 template <class T>
-void FileManager<T>::updateByName(string name, const T &newObj, fstream &file)
+void FileManager<T>::updateByName(string name, const T &newObj, fstream &file, char fileChar)
 {
-    int ids[100];
-    int count = GetIDsByName(name, ids);
 
+    GetIDsByName(name, ids, fileChar);
     if (count == 0)
     {
         cout << " this name not found\n";
@@ -17,6 +17,6 @@ void FileManager<T>::updateByName(string name, const T &newObj, fstream &file)
 
     for (int i = 0; i < count; i++)
     {
-        updateByID(ids[i], newObj, file);
+        updateByID(ids[i], newObj, file, fileChar);
     }
 }
