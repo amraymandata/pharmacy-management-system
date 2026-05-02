@@ -96,7 +96,9 @@ int Sales::recordSize(const string& fileName, int offset) {
 
     return total;
 }
-
+ int Sales::recordSize() {
+        return sizeof(SaleID) + sizeof(MedicineID) + sizeof(int) + MedicineName.size() + sizeof(int) + CustomerName.size() + sizeof(Quantity) + sizeof(UnitPrice) + sizeof(TotalPrice) + sizeof(int) + SaleDate.size();
+    }
     int  Sales ::getPrimaryKey() { return SaleID; }
     string  Sales :: getSecondaryKey() { return CustomerName; }
 

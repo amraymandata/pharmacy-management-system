@@ -94,6 +94,8 @@ int Customer::recordSize(const string& fileName, int offset) {
     return total;
 }
 
-
+int Customer::recordSize() {
+        return sizeof(CustomerID) + sizeof(int) + CustomerName.size() + sizeof(int) + Phone.size() + sizeof(int) + Address.size() + sizeof(Balance);
+    }
     int Customer :: getPrimaryKey() { return CustomerID; }
     string Customer :: getSecondaryKey() { return CustomerName; }
