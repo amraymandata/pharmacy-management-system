@@ -9,18 +9,24 @@ using namespace std;
 map<int, long> primaryIndex; 
 
 int main() {
-    FileManager<Medicine> FM; 
-
+    FileManager FM; 
+int C;
     fstream file("medicine.dat", ios::in | ios::out | ios::app | ios::binary);
-
+    cout<<"welcome to pharmacy management system\n";
+    cout<<"enter 1 to For medicine management\n";
+    cout<<"enter 2 to For customer management\n";
+    cin>>C;
     if (file.is_open()) {
-        int choice;
+        switch(C){
+            case 1:
+    int choice;
         do {
             cout<<"-------------------------------\n";
             cout << "\n--- Pharmacy Management System ---\n";
             cout << "1. Add Medicine\n";
             cout << "2. Search Medicine by ID\n";
             cout << "3. Delete Medicine\n";
+            cout<<  "4.update medicine\n";
             cout << "0. Exit\n";
             cout<<"-------------------------------\n";
             cout << "Enter choice: ";
@@ -76,9 +82,19 @@ int main() {
                 }
             }
         } while (choice != 0);
-
+                
+         break;
+            case 2:
+                    cout<<"customer management :\n";
+            
+                    
+                break;
+            default:
+                cout<<"invalid choice\n";
+        }
+        
         file.close();
-    } else {
+     } else {
         cout << "Error opening file!\n";
         return 1;
     }
