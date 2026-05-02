@@ -6,24 +6,27 @@
 #include<algorithm>
 using namespace std;
 
-struct Customer {
-	int id;
-	char name[30];
-	char address[50];
+
+struct PrimaryIndex {
+	int id , offset;
+	
+	bool operator <(const PrimaryIndex& pi){
+		return id < pi.id;
+	}
 };
 
 
-struct Sales {
-	int salesId;
-	int customerId;
-	float amount;
-};
 
- 
-struct Medicine {
-	int medicineId;
-	char name[30];
-	float price;
+struct SecondaryIndex {
+	char name[50];
+	int id; 
+
+
+	bool operator <(const SecondaryIndex& si){
+		if (strcmp(name, si.name) == 0)
+			return id < si.id;
+		return strcmp(name, si.name) < 0;
+	}
 };
 
 
@@ -37,27 +40,7 @@ vector<SecondaryIndex> salesSecondaryIndex;
 vector<PrimaryIndex> medicinePrimaryIndex;
 vector<SecondaryIndex> medicineSecondaryIndex;
 
-struct PrimaryIndex {
-	int id , offset;
-	
-	bool operator <(const PrimaryIndex& pi){
-		return id < pi.id;
-	}
-};
 
-
-
-struct SecondaryIndex {
-	char name[14];
-	int id; 
-
-
-	bool operator <(const SecondaryIndex& si){
-		if (strcmp(name, si.name) == 0)
-			return id < si.id;
-		return strcmp(name, si.name) < 0;
-	}
-};
 
 void saveAllIndexes() {
 	
@@ -88,6 +71,9 @@ void saveAllIndexes() {
 
 	cout << "all are saved .\n";
 }
+
+
+
 
 
 
@@ -124,23 +110,16 @@ void loadAllIndexes() {
 	cout << "all are loaded.\n";
 }
 
-void addNewCustomer(fstream& ioFile, Customer& c) {
-	ioFile.seekp(0, ios::end);
-	int offset = (int)ioFile.tellp();
-
+void addToprimary(fstream& ioFile, char c,int id,int offset) {
+switch (c)
+{
+	case 'S':
+	{
+		salesPrimaryIndex.push_back({id,offset});
 	
-	PrimaryIndex pi = { c.id, offset };
-	customerPrimaryIndex.push_back(pi);
-	sort(customerPrimaryIndex.begin(), customerPrimaryIndex.end());
 
-
-	SecondaryIndex si;
-	strcpy(si.name, c.name);
-	si.id = c.id;
-	customerSecondaryIndex.push_back(si);
-	sort(customerSecondaryIndex.begin(), customerSecondaryIndex.end());
-
-	ioFile.write((char*)&c, sizeof(c));
+	}break;
+}
 }
 
 
