@@ -144,7 +144,7 @@ void addNewCustomer(fstream& ioFile, Customer& c) {
 }
 
 
-int searchCustomerById(int id) {
+int searchCustomerById(int id , ) {
 	int low = 0, high = customerPrimaryIndex.size() - 1;
 	while (low <= high) {
 		int mid = (low + high) / 2;
@@ -156,11 +156,10 @@ int searchCustomerById(int id) {
 }
 
 
-void searchCustomerByName(fstream& ioFile void addNewCustomer(fstream& ioFile, Customer& c) {
+void searchCustomerByName(fstream& ioFile void addNewCustomer(fstream& ioFile, Customer& c)) {
 	ioFile.seekp(0, ios::end);
 	int offset = (int)ioFile.tellp();
 
-	
 	PrimaryIndex pi = { c.id, offset };
 	customerPrimaryIndex.push_back(pi);
 	sort(customerPrimaryIndex.begin(), customerPrimaryIndex.end());

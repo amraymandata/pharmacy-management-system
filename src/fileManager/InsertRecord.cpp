@@ -1,8 +1,9 @@
 #include <iostream>
 #include <fstream>
 #include "../../include/pharmacySystem.h"
-void AddToPrimaryIndex(int id, int offset)  ;
-void AddToSecondaryIndex(char name[], int id)  ;
+
+void AddToPrimaryIndex(int id, int offset);
+void AddToSecondaryIndex(char name[], int id);
 template <typename T>
 void FileManager<T>::insertRecord(const T &record, fstream &file)
 {
@@ -10,7 +11,8 @@ void FileManager<T>::insertRecord(const T &record, fstream &file)
 
     file.seekg(0, ios::beg);
     file.read((char *)&header, sizeof(header));
-    int newSize = GetObjectSize(record);
+    int newSize = record.recordSize();
+
     int prev = -1;
     int curr = header;
 
@@ -27,8 +29,8 @@ void FileManager<T>::insertRecord(const T &record, fstream &file)
 
         if (size >= newSize)
         {
-            WriteRecord(file, curr, record);
-
+            file.seekg(curr, ios::beg);
+            record.write(file);
             if (prev == -1)
             {
                 file.seekp(0, ios::beg);

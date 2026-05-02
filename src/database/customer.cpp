@@ -60,24 +60,12 @@ void Customer ::display()
          << "\nBalance: " << Balance << "\n\n";
 }
 
-<<<<<<< HEAD
-void Customer ::Write(ofstream &out)
-{
-    out.write((char *)&CustomerID, sizeof(CustomerID));
-    writeString(out, CustomerName);
-    writeString(out, Phone);
-    writeString(out, Address);
-    out.write((char *)&Balance, sizeof(Balance));
-    out.put('$');
-}
-=======
     void Customer :: Write(ofstream& out) {
         out.write((char*)&CustomerID, sizeof(CustomerID));
         writeString(out, CustomerName);
         writeString(out, Phone);
         writeString(out, Address);
         out.write((char*)&Balance, sizeof(Balance));
->>>>>>> Amr-khaled-OOP
 
 void Customer ::Read(ifstream &in)
 {
@@ -91,15 +79,6 @@ void Customer ::Read(ifstream &in)
     in.get(delimiter);
 }
 
-<<<<<<< HEAD
-int Customer ::recordSize()
-{
-    return sizeof(CustomerID) + sizeof(int) + CustomerName.size() + sizeof(int) + Phone.size() + sizeof(int) + Address.size() + sizeof(Balance);
-}
-
-int Customer ::getPrimaryKey() { return CustomerID; }
-string Customer ::getSecondaryKey() { return CustomerName; }
-=======
     }
     
 
@@ -109,4 +88,3 @@ string Customer ::getSecondaryKey() { return CustomerName; }
 
     int Customer :: getPrimaryKey() { return CustomerID; }
     string Customer :: getSecondaryKey() { return CustomerName; }
->>>>>>> Amr-khaled-OOP
