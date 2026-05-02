@@ -21,6 +21,4 @@ void FileManager<T>::deleteByName(string name, fstream &file , char fileChar)
     {
         deleteByID(ids[i], file,  char);
     }
-    // ahmed khaled
-    DeleteFromSecodndaryIndex(name ,fileChar);
 }
