@@ -88,6 +88,7 @@ static int recordSize(const string& fileName, int offset);
     string getSecondaryKey();
 
     int recordSize();
+    void setQuantity(int q);
 };
 
 
