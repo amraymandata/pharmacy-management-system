@@ -29,7 +29,7 @@ void FileManager<T>::insertRecord(const T &record, fstream &file)
 
         if (size >= newSize)
         {
-            file.seekg(curr, ios::beg);
+            file.seekp(curr, ios::beg);
             record.write(file);
             if (prev == -1)
             {
@@ -52,8 +52,7 @@ void FileManager<T>::insertRecord(const T &record, fstream &file)
         curr = next;
     }
     file.seekp(0, ios::end);
-    int offset = file.tellp();
-    WriteRecord(file, offset, record);
+    record.write(file);
     int id = record.getPrimaryKey();
     int name = record.getSecondaryKey();
     AddToPrimaryIndex(id, offset);

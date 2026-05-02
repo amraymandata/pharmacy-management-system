@@ -4,13 +4,6 @@
 using namespace std;
 int GetOffset(int id); //  دي المفروض انا مستنيها من احمد خالد ... انا عملتلها  تعريف بس
 template <class T>
-void WriteRecord(fstream &file, int offset, const T &newObj); // دي المفروض انا مستنيها من احمد ... انا عملتلها  تعريف بس
-template <class T>
-void AddRecord(const T &newObj, fstream &file);  //دي المفروض انا مستنيها من عمرو خالد ... انا عملتلها  تعريف بس 
-int GetRecordSize(fstream &file, int offset); // دي المفروض انا مستنيها من عمرو خالد ... انا عملتلها  تعريف بس
-template <class T>
-int GetObjectSize(T obj); // دي المفروض انا مستنيها من عمرو خالد ... انا عملتلها  تعريف بس
-template <class T>
 void FileManager<T>::updateByID(int id, const T &newObj, fstream &file)
 {
     int offset = GetOffset(id);
@@ -20,17 +13,18 @@ void FileManager<T>::updateByID(int id, const T &newObj, fstream &file)
         cout << "ID not found\n";
         return;
     }
-
-    int oldSize = GetRecordSize(file, offset);
-    int newSize = GetObjectSize(newObj);
+    int oldSize = recordSize(file, offset);
+    int newSize = newObj.recordSize();
 
     if (newSize <= oldSize)
     {
-        WriteRecord(file, offset, newObj);
+        file.seekp(offset, ios::beg);
+        newObj.WriteRecord(file);
     }
     else
     {
         deleteByID(id, file);
-        AddRecord(newObj, file);
+        file.seekp(0, ios::end);
+        newObj.WriteRecord(file);
     }
 }

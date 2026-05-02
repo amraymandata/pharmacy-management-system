@@ -60,9 +60,6 @@ void Customer ::Read(ifstream &in)
 }
 
 
-    
-    
-
 int Customer::recordSize(const string& fileName, int offset) {
     ifstream in(fileName, ios::binary);
     if (!in) return -1;
