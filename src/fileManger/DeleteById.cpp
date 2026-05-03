@@ -3,7 +3,7 @@
 #include "fileManager.h"
 using namespace std;
 
-/*     الحته دي تقريبا المفروض من شغل احمد    */
+/*     الحته دي تقريبا المفروض من شغل احمد  */
 struct Index {
     int id;
     int offset;

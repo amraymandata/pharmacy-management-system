@@ -10,7 +10,7 @@ void DeleteByID(int id, char fileChar)
     {
         case 'S':
         {
-            // binary search in primary by id
+
             int low = 0, high = salesPrimaryIndex.size() - 1;
             while(low <= high)
             {
@@ -26,7 +26,7 @@ void DeleteByID(int id, char fileChar)
                     high = mid - 1;
             }
 
-            // linear search in secondary by id
+           
             for(int i = 0; i < salesSecondaryIndex.size(); i++)
             {
                 if(salesSecondaryIndex[i].id == id)

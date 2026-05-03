@@ -13,12 +13,12 @@ void DeleteByName(char name[], char fileChar)
                 int cmp = strcmp(salesSecondaryIndex[mid].name, name);
                 if(cmp == 0)
                 {
-                    // مسح الـ mid
+                    
                     int id = salesSecondaryIndex[mid].id;
                     DeleteFromPrimaryIndex(id, fileChar);
                     salesSecondaryIndex.erase(salesSecondaryIndex.begin() + mid);
 
-                    // نفضل نمسح اللى قبله لو نفس الاسم
+                    
                     while(mid - 1 >= 0 && strcmp(salesSecondaryIndex[mid - 1].name, name) == 0)
                     {
                         mid--;
@@ -27,7 +27,7 @@ void DeleteByName(char name[], char fileChar)
                         salesSecondaryIndex.erase(salesSecondaryIndex.begin() + mid);
                     }
 
-                    // نفضل نمسح اللى بعده لو نفس الاسم
+                   
                     while(mid < salesSecondaryIndex.size() && strcmp(salesSecondaryIndex[mid].name, name) == 0)
                     {
                         int id = salesSecondaryIndex[mid].id;
