@@ -54,7 +54,7 @@ void FileManager<T>::insertRecord(const T &record, fstream &file  , char fileCha
     file.seekp(0, ios::end);
     record.write(file);
     int id = record.getPrimaryKey();
-    int name = record.getSecondaryKey();
+    char  name[50] = record.getSecondaryKey();
     int offset  = file.tellp();
     AddToPrimaryIndex(id, offset , fileChar);
     AddToSecondaryIndex(name, id , fileChar);
