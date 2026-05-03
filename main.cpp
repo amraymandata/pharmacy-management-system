@@ -7,41 +7,41 @@
 
 using namespace std;
 
-typedef map<int, int> PrimaryMap; 
-typedef multimap<string, int> SecondaryMap;
+// typedef map<int, int> PrimaryMap; 
+// typedef multimap<string, int> SecondaryMap;
+
+
+// template <typename T>
+// void loadData(fstream& file, PrimaryMap& primary, SecondaryMap& secondary) {
+//     if (!file.is_open()) return;
+//     primary.clear();
+//     secondary.clear();
+//     file.clear();
+//     file.seekg(sizeof(int), ios::beg); 
+
+//     while (true) {
+//         int offset = file.tellg();
+//         char mark;
+//         if (!file.read(&mark, 1)) break; 
+
+//         int nextFree, bodySize;
+//         file.read((char*)&nextFree, sizeof(int));
+//         file.read((char*)&bodySize, sizeof(int));
+
+//         if (mark == 'A') { 
+//             T record;
+//             record.Read((ifstream&)file); 
+//             primary[record.getPrimaryKey()] = offset;
+//             secondary.insert({record.getSecondaryKey(), record.getPrimaryKey()});
+//         } else {
+//             file.seekg(bodySize, ios::cur); 
+//         }
+//     }
+// }
 
 
 template <typename T>
-void loadData(fstream& file, PrimaryMap& primary, SecondaryMap& secondary) {
-    if (!file.is_open()) return;
-    primary.clear();
-    secondary.clear();
-    file.clear();
-    file.seekg(sizeof(int), ios::beg); 
-
-    while (true) {
-        int offset = file.tellg();
-        char mark;
-        if (!file.read(&mark, 1)) break; 
-
-        int nextFree, bodySize;
-        file.read((char*)&nextFree, sizeof(int));
-        file.read((char*)&bodySize, sizeof(int));
-
-        if (mark == 'A') { 
-            T record;
-            record.Read((ifstream&)file); 
-            primary[record.getPrimaryKey()] = offset;
-            secondary.insert({record.getSecondaryKey(), record.getPrimaryKey()});
-        } else {
-            file.seekg(bodySize, ios::cur); 
-        }
-    }
-}
-
-
-template <typename T>
-void entityMenu(fstream& file, PrimaryMap& primary, SecondaryMap& secondary, string title, FileManager<T>& fm) {
+void entityMenu(fstream& file, char fileChar, string title, FileManager<T>& fm) {
     int choice;
     do {
         cout << "\n--- " << title << " Management ---\n";
@@ -50,20 +50,14 @@ void entityMenu(fstream& file, PrimaryMap& primary, SecondaryMap& secondary, str
 
         if (choice == 1) { 
             T record; record.input();
-           
-            fm.insertRecord(record, file, title[0]);
-            int offset = file.tellp() - record.recordSize();
-            primary[record.getPrimaryKey()] = offset;
-            secondary.insert({record.getSecondaryKey(), record.getPrimaryKey()});
-            cout << "Record added (Primary Key: " << record.getPrimaryKey() << ")\n";
+            fm.insertRecord(record, file, fileChar); //
+            cout << "Record Added.\n";
         } 
         else if (choice == 2) { 
             int id; cout << "Enter ID: "; cin >> id;
-            if (primary.count(id)) {
-                file.clear();
-                file.seekg(primary[id] + 9, ios::beg); 
-                T m; m.Read((ifstream&)file); m.display();
-            } else cout << "Not Found!\n";
+            int offset;
+          if(searchByID(id, offset, fileChar));
+            else cout << "Not Found!\n";
         }
         else if (choice == 3) { 
             string name; cout << "Enter Name: "; cin >> name;
@@ -131,7 +125,7 @@ void entityMenu(fstream& file, PrimaryMap& primary, SecondaryMap& secondary, str
 
 
 int main() {
-   
+   loadAllIndexes();
     fstream medFile("medicine.dat", ios::in | ios::out | ios::binary);
     fstream custFile("customer.dat", ios::in | ios::out | ios::binary);
     fstream salesFile("sales.dat", ios::in | ios::out | ios::binary);
@@ -141,21 +135,21 @@ int main() {
     FileManager<Customer> FCust;
     FileManager<Sales> FSales;
 
-    PrimaryMap medPrimary, custPrimary, salesPrimary;
-    SecondaryMap medSecondary, custSecondary, salesSecondary;
+    // PrimaryMap medPrimary, custPrimary, salesPrimary;
+    // SecondaryMap medSecondary, custSecondary, salesSecondary;
 
 
-    loadData<Medicine>(medFile, medPrimary, medSecondary);
-    loadData<Customer>(custFile, custPrimary, custSecondary);
-    loadData<Sales>(salesFile, salesPrimary, salesSecondary);
+    // loadData<Medicine>(medFile, medPrimary, medSecondary);
+    // loadData<Customer>(custFile, custPrimary, custSecondary);
+    // loadData<Sales>(salesFile, salesPrimary, salesSecondary);
 
     int mChoice;
     do {
         cout << "\n1. Administration | 2. Sales Operations | 0. Exit\nChoice: "; cin >> mChoice;
         if (mChoice == 1) {
             int sub; cout << "1. Medicines | 2. Customers: "; cin >> sub;
-            if (sub == 1) entityMenu<Medicine>(medFile, medPrimary, medSecondary, "Medicine", FMed);
-            else if (sub == 2) entityMenu<Customer>(custFile, custPrimary, custSecondary, "Customer", FCust);
+            if (sub == 1) entityMenu<Medicine>(medFile, 'M', "Medicine", FMed);
+            else if (sub == 2) entityMenu<Customer>(custFile, 'C', "Customer", FCust);
         }
         else if (mChoice == 2) {
             int sChoice;
@@ -205,5 +199,6 @@ int main() {
     medFile.close();
     custFile.close();
     salesFile.close();
+    saveAllIndexes();
     return 0;
 }
