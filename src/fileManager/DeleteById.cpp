@@ -7,7 +7,7 @@ template <class T>
 void FileManager<T>::deleteByID(int ID, fstream &file , char fileChar)
 {
 
-    int offset = GetOffset(ID);
+    int offset = GetOffset(ID , fileChar);
 
     if (offset == -1)
     {
