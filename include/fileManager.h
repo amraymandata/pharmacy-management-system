@@ -13,7 +13,7 @@ public:
     void insertRecord(const T &record, fstream &file, char fileChar);
     int getRecordSize(fstream &file, int offset);
     bool searchByID(int id, int &offset , char fileChar) ;
-    bool searchByName(char name[50] , int ids[] , char fileChar );
+    bool searchByName(char name[] , vector<int>&ids , char fileChar)
 };
 
 #endif
