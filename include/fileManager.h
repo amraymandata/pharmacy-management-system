@@ -12,8 +12,8 @@ public:
     void updateByName(string name, const T &newObj, fstream &file, char fileChar);
     void insertRecord(const T &record, fstream &file, char fileChar);
     int getRecordSize(fstream &file, int offset);
-    bool searchByID(int id, int &offset) ;
-    bool searchByName(string name , int ids[] );
+    bool searchByID(int id, int &offset , char fileChar) ;
+    bool searchByName(string name , int ids[] , char fileChar );
 };
 
 #endif

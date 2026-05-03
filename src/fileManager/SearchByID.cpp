@@ -3,7 +3,8 @@
 #include "../../include/pharmacySystem.h"
 using namespace std;
 template <class T>
-bool FileManager<T>::searchByID(fstream file, int id, int &offset)
+bool FileManager<T>::searchByID(int id, int &offset , char fileChar)
 {
-    
+
+
 }

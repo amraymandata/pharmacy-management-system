@@ -2,9 +2,7 @@
 #include <vector>
 #include <fstream>
 #include "../../include/pharmacySystem.h"
-
 using namespace std;
-
 vector<int> ids;
 void GetIDsByName(string name, vector<int> &ids);
 template <class T>
