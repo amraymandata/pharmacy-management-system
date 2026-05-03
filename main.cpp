@@ -4,42 +4,22 @@
 #include "include/pharmacy_system.h"
 using namespace std;
 
-int main(){
-    fstream filemed("data/medicine.dat",ios::in|ios::out|ios::binary);
-    fstream fileid("data/medicineNextId.dat",ios::in|ios::out|ios::binary);
-    Medicine m,m2,m3;
-    // insertMedicine(filemed,fileid);
-    filemed.seekg(sizeof(Header),ios::beg);
-    int targetId,offset,size,count =0;
-    cout<<"TargetId: ";
-    cin>>targetId;
-    cout<<"================================before=======================\n";
+int main() {
 
-    while(m.read(filemed))
-    {   
-        if(!m.isDeleted(filemed)){
-        m.display();
-        
-           
-    }
-    if(count ==targetId){
-        size = m.recordSize();
+int header=-1,id=0;
 
-    }
-    if(count == targetId-1){
-        offset =filemed.tellg();
-    }
-     count++;
-    }
-    deleteMedicine(filemed,offset,size);
+ofstream med("data/medicine.dat",ios::binary);
+med.write((char*)&header,sizeof(header));
+med.write((char*)&id,sizeof(id));
 
-cout<<"================================after=======================\n";
+ofstream sales("data/sales.dat",ios::binary);
+sales.write((char*)&header,sizeof(header));
+sales.write((char*)&id,sizeof(id));
 
-    while(m.read(filemed))
-    {   
-        if(!m.isDeleted(filemed)){
-        m.display();
-
-    }
-    }
+ofstream customer("data/customer.dat",ios::binary);
+customer.write((char*)&header,sizeof(header));
+customer.write((char*)&id,sizeof(id));
+med.close();
+sales.close();
+customer.close();
 }
