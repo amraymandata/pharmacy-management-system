@@ -6,7 +6,7 @@ using namespace std;
 
 
 void Medicine:: input() {
-        cout << "Enter Medicine ID: "; cin >> MedicineID;
+     cout << "Enter Medicine ID: "; cin >> MedicineID;
         cin.ignore();
         cout << "Enter Medicine Name: "; getline(cin, MedicineName);
         cout << "Enter Category: "; getline(cin, Category);
@@ -38,9 +38,49 @@ void Medicine:: input() {
         in.read((char*)&Price, sizeof(Price));
         in.read((char*)&Quantity, sizeof(Quantity));
         ExpiryDate = readString(in);
+    
     }
 
-    int Medicine:: recordSize() {
+
+
+int Medicine::recordSize(const string& fileName, int offset) {
+    ifstream in(fileName, ios::binary);
+    if (!in) return -1;
+
+    in.seekg(offset);
+
+    int total = 0, len;
+
+    // MedicineID
+    in.seekg(sizeof(int), ios::cur);
+    total += sizeof(int);
+
+    // MedicineName
+    in.read((char*)&len, sizeof(int));
+    in.seekg(len, ios::cur);
+    total += sizeof(int) + len;
+
+    // Category
+    in.read((char*)&len, sizeof(int));
+    in.seekg(len, ios::cur);
+    total += sizeof(int) + len;
+
+    // Price
+    in.seekg(sizeof(double), ios::cur);
+    total += sizeof(double);
+
+    // Quantity
+    in.seekg(sizeof(int), ios::cur);
+    total += sizeof(int);
+
+    // ExpiryDate
+    in.read((char*)&len, sizeof(int));
+    in.seekg(len, ios::cur);
+    total += sizeof(int) + len;
+
+    return total;
+}
+  int Medicine::recordSize() {
         return sizeof(MedicineID) + sizeof(int) + MedicineName.size() + sizeof(int) + Category.size() + sizeof(Price) + sizeof(Quantity) + sizeof(int) + ExpiryDate.size();
     }
 
