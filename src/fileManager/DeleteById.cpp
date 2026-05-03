@@ -30,5 +30,5 @@ void FileManager<T>::deleteByID(int ID, fstream &file , char fileChar)
     file.write((char *)&offset, sizeof(offset));
 
    index.DeleteFromPrimaryIndex(ID ,  fileChar  );
-   index.DeleteFromSecondaryIndex(ID , fileChar) ;
+   index.DeleteFromSecondaryIndex(ID , ileChar);
 }

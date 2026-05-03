@@ -4,7 +4,7 @@
 
 using namespace std;
 
-void DeleteByID(int id, char fileChar)
+void DeleteFromPrimaryandSecondary(int id, char fileChar)
 {
     switch(fileChar)
     {
