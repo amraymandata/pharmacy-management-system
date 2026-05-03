@@ -4,9 +4,8 @@
 #include "../../include/pharmacySystem.h"
 using namespace std;
 vector<int> ids;
-void GetIDsByName(string name, vector<int> &ids);
 template <class T>
-void FileManager<T>::deleteByName(string name, fstream &file , char fileChar)
+void FileManager<T>::deleteByName(char name[50], fstream &file , char fileChar)
 {
     GetIDsByName(name, ids , fileChar);
     int count = ids.size();

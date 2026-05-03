@@ -55,6 +55,7 @@ void FileManager<T>::insertRecord(const T &record, fstream &file  , char fileCha
     record.write(file);
     int id = record.getPrimaryKey();
     int name = record.getSecondaryKey();
+    int offset  = file.tellp();
     AddToPrimaryIndex(id, offset , fileChar);
     AddToSecondaryIndex(name, id , fileChar);
 }

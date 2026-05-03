@@ -2,11 +2,10 @@
 #include <fstream>
 #include "../../include/pharmacySystem.h"
 using namespace std;
-int GetOffset(int id); //  دي المفروض انا مستنيها من احمد خالد ... انا عملتلها  تعريف بس
 template <class T>
-void FileManager<T>::updateByID(int id, const T &newObj, fstream &file , char fileChar)
+void FileManager<T>::updateByID(int id, const T &newObj, fstream &file, char fileChar)
 {
-    int offset = GetOffset(id ,fileChar);
+    int offset = GetOffset(id, fileChar);
 
     if (offset == -1)
     {
@@ -19,12 +18,16 @@ void FileManager<T>::updateByID(int id, const T &newObj, fstream &file , char fi
     if (newSize <= oldSize)
     {
         file.seekp(offset, ios::beg);
-        newObj.WriteRecord(file);
+        newObj.write(file);
     }
     else
     {
-        deleteByID(id, file , fileChar);
+        deleteByID(id, file, fileChar);
         file.seekp(0, ios::end);
-        newObj.WriteRecord(file);
+        newObj.write(file);
+        offset = file.tellp();
+        int name = record.getSecondaryKey();
+        AddToPrimaryIndex(id, offset, fileChar);
+        AddToSecondaryIndex(name, id, fileChar);
     }
 }
