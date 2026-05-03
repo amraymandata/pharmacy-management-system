@@ -1,34 +1,3 @@
-#include <iostream>
-#include <fstream>
-#include "../../include/pharmacySystem.h"
-using namespace std;
-int GetOffset(int id);
-template <class T>
-void FileManager<T>::deleteByID(int ID, fstream &file , char fileChar)
-{
+#include "../../include/fileManager.h"
 
-    int offset = GetOffset(ID);
-
-    if (offset == -1)
-    {
-        cout << "ID not found\n";
-        return;
-    }
-    int header;
-    file.seekg(0, ios::beg);
-    file.read((char *)&header, sizeof(header));
-
-    int recSize = recordSize(file, offset);
-    file.seekp(offset, ios::beg);
-
-    char mark = '*';
-    file.write(&mark, sizeof(mark));
-    file.write((char *)&header, sizeof(header));   // link
-    file.write((char *)&recSize, sizeof(recSize)); // size
-
-    file.seekp(0, ios::beg);
-    file.write((char *)&offset, sizeof(offset));
-
-   index.DeleteFromPrimaryIndex(ID ,  fileChar  );
-   index.DeleteFromSecondaryIndex(ID , fileChar) ;
-}
+// FileManager is a template, so its implementation lives in fileManager.h.

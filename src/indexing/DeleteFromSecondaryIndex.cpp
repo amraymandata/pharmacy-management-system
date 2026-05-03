@@ -1,120 +1,61 @@
 #include "../../include/index.h"
 
-void DeleteByName(char name[], char fileChar)
+static void deleteSecondaryByName(vector<SecondaryIndex>& index, const char name[])
 {
-    switch(fileChar)
+    index.erase(
+        remove_if(index.begin(), index.end(), [name](const SecondaryIndex& entry) {
+            return strcmp(entry.name, name) == 0;
+        }),
+        index.end());
+}
+
+static void deleteSecondaryByID(vector<SecondaryIndex>& index, int id)
+{
+    index.erase(
+        remove_if(index.begin(), index.end(), [id](const SecondaryIndex& entry) {
+            return entry.id == id;
+        }),
+        index.end());
+}
+
+void DeleteFromSecondaryIndex(const char name[], FileType fileType)
+{
+    switch(fileType)
     {
-        case 'S':
+        case FileType::Sales:
         {
-            int low = 0, high = salesSecondaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                int cmp = strcmp(salesSecondaryIndex[mid].name, name);
-                if(cmp == 0)
-                {
-                    // مسح الـ mid
-                    int id = salesSecondaryIndex[mid].id;
-                    DeleteFromPrimaryIndex(id, fileChar);
-                    salesSecondaryIndex.erase(salesSecondaryIndex.begin() + mid);
-
-                    // نفضل نمسح اللى قبله لو نفس الاسم
-                    while(mid - 1 >= 0 && strcmp(salesSecondaryIndex[mid - 1].name, name) == 0)
-                    {
-                        mid--;
-                        int id = salesSecondaryIndex[mid].id;
-                        DeleteFromPrimaryIndex(id, fileChar);
-                        salesSecondaryIndex.erase(salesSecondaryIndex.begin() + mid);
-                    }
-
-                    // نفضل نمسح اللى بعده لو نفس الاسم
-                    while(mid < salesSecondaryIndex.size() && strcmp(salesSecondaryIndex[mid].name, name) == 0)
-                    {
-                        int id = salesSecondaryIndex[mid].id;
-                        DeleteFromPrimaryIndex(id, fileChar);
-                        salesSecondaryIndex.erase(salesSecondaryIndex.begin() + mid);
-                    }
-                    break;
-                }
-                else if(cmp < 0)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
+            deleteSecondaryByName(salesSecondaryIndex, name);
         } break;
 
-        case 'C':
+        case FileType::Customer:
         {
-            int low = 0, high = customerSecondaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                int cmp = strcmp(customerSecondaryIndex[mid].name, name);
-                if(cmp == 0)
-                {
-                    int id = customerSecondaryIndex[mid].id;
-                    DeleteFromPrimaryIndex(id, fileChar);
-                    customerSecondaryIndex.erase(customerSecondaryIndex.begin() + mid);
-
-                    while(mid - 1 >= 0 && strcmp(customerSecondaryIndex[mid - 1].name, name) == 0)
-                    {
-                        mid--;
-                        int id = customerSecondaryIndex[mid].id;
-                        DeleteFromPrimaryIndex(id, fileChar);
-                        customerSecondaryIndex.erase(customerSecondaryIndex.begin() + mid);
-                    }
-
-                    while(mid < customerSecondaryIndex.size() && strcmp(customerSecondaryIndex[mid].name, name) == 0)
-                    {
-                        int id = customerSecondaryIndex[mid].id;
-                        DeleteFromPrimaryIndex(id, fileChar);
-                        customerSecondaryIndex.erase(customerSecondaryIndex.begin() + mid);
-                    }
-                    break;
-                }
-                else if(cmp < 0)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
+            deleteSecondaryByName(customerSecondaryIndex, name);
         } break;
 
-        case 'M':
+        case FileType::Medicine:
         {
-            int low = 0, high = medicineSecondaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                int cmp = strcmp(medicineSecondaryIndex[mid].name, name);
-                if(cmp == 0)
-                {
-                    int id = medicineSecondaryIndex[mid].id;
-                    DeleteFromPrimaryIndex(id, fileChar);
-                    medicineSecondaryIndex.erase(medicineSecondaryIndex.begin() + mid);
-
-                    while(mid - 1 >= 0 && strcmp(medicineSecondaryIndex[mid - 1].name, name) == 0)
-                    {
-                        mid--;
-                        int id = medicineSecondaryIndex[mid].id;
-                        DeleteFromPrimaryIndex(id, fileChar);
-                        medicineSecondaryIndex.erase(medicineSecondaryIndex.begin() + mid);
-                    }
-
-                    while(mid < medicineSecondaryIndex.size() && strcmp(medicineSecondaryIndex[mid].name, name) == 0)
-                    {
-                        int id = medicineSecondaryIndex[mid].id;
-                        DeleteFromPrimaryIndex(id, fileChar);
-                        medicineSecondaryIndex.erase(medicineSecondaryIndex.begin() + mid);
-                    }
-                    break;
-                }
-                else if(cmp < 0)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
+            deleteSecondaryByName(medicineSecondaryIndex, name);
         } break;
 
+        default:
+            cout << "error!\n";
+            break;
+    }
+}
+
+void DeleteFromSecondaryIndexByID(int id, FileType fileType)
+{
+    switch(fileType)
+    {
+        case FileType::Sales:
+            deleteSecondaryByID(salesSecondaryIndex, id);
+            break;
+        case FileType::Customer:
+            deleteSecondaryByID(customerSecondaryIndex, id);
+            break;
+        case FileType::Medicine:
+            deleteSecondaryByID(medicineSecondaryIndex, id);
+            break;
         default:
             cout << "error!\n";
             break;

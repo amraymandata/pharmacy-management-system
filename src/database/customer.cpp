@@ -3,25 +3,35 @@
 #include <fstream>
 #include <string>
 using namespace std;
-void writeString(ofstream &out, const string &str)
+void writeString(ostream &out, const string &str)
 {
     int len = (int)str.size();
     out.write((char *)&len, sizeof(len));
-    out.write(&str[0], len);
+    if (len > 0)
+        out.write(str.data(), len);
 }
 
-string readString(ifstream &in)
+string readString(istream &in)
 {
-    int len;
+    int len = 0;
     in.read((char *)&len, sizeof(len));
+    if (!in || len < 0)
+        return "";
 
-    char *content = new char[len + 1];
-    in.read(content, len);
-    content[len] = '\0';
-
-    string str(content);
-    delete[] content;
+    string str(len, '\0');
+    if (len > 0)
+        in.read(&str[0], len);
     return str;
+}
+
+Customer::Customer()
+    : CustomerID(0), Balance(0)
+{
+}
+
+Customer::Customer(int id, const string& name, const string& phone, const string& address, double balance)
+    : CustomerID(id), CustomerName(name), Phone(phone), Address(address), Balance(balance)
+{
 }
 
 void Customer ::input()
@@ -42,7 +52,7 @@ void Customer ::display()
          << "\nBalance: " << Balance << "\n\n";
 }
 
-    void Customer :: Write(ofstream& out) {
+    void Customer :: Write(ostream& out) const {
         out.write((char*)&CustomerID, sizeof(CustomerID));
         writeString(out, CustomerName);
         writeString(out, Phone);
@@ -50,7 +60,7 @@ void Customer ::display()
         out.write((char*)&Balance, sizeof(Balance));
     }
     
-void Customer ::Read(ifstream &in)
+void Customer ::Read(istream &in)
 {
   in.read((char*)&CustomerID, sizeof(CustomerID));
         CustomerName = readString(in);
@@ -94,8 +104,8 @@ int Customer::recordSize(const string& fileName, int offset) {
     return total;
 }
 
-int Customer::recordSize() {
+int Customer::recordSize() const {
         return sizeof(CustomerID) + sizeof(int) + CustomerName.size() + sizeof(int) + Phone.size() + sizeof(int) + Address.size() + sizeof(Balance);
     }
-    int Customer :: getPrimaryKey() { return CustomerID; }
-    string Customer :: getSecondaryKey() { return CustomerName; }
+    int Customer :: getPrimaryKey() const { return CustomerID; }
+    string Customer :: getSecondaryKey() const { return CustomerName; }

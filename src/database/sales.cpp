@@ -4,6 +4,23 @@
 #include <string>
 using namespace std;
 
+Sales::Sales()
+    : SaleID(0), MedicineID(0), Quantity(0), UnitPrice(0), TotalPrice(0)
+{
+}
+
+Sales::Sales(int saleID, int medicineID, const string& medicineName, const string& customerName, int quantity, double unitPrice, const string& saleDate)
+    : SaleID(saleID),
+      MedicineID(medicineID),
+      MedicineName(medicineName),
+      CustomerName(customerName),
+      Quantity(quantity),
+      UnitPrice(unitPrice),
+      TotalPrice(quantity * unitPrice),
+      SaleDate(saleDate)
+{
+}
+
     void Sales :: input() {
          cout << "Enter Sale ID: "; cin >> SaleID;
         cout << "Enter Medicine ID: "; cin >> MedicineID;
@@ -28,7 +45,7 @@ using namespace std;
     }
     
 
-    void Sales :: Write(ofstream& out) {
+    void Sales :: Write(ostream& out) const {
         out.write((char*)&SaleID, sizeof(SaleID));
         out.write((char*)&MedicineID, sizeof(MedicineID));
         writeString(out, MedicineName);
@@ -39,7 +56,7 @@ using namespace std;
         writeString(out, SaleDate);
     }
 
-    void Sales :: Read(ifstream& in) {
+    void Sales :: Read(istream& in) {
         in.read((char*)&SaleID, sizeof(SaleID));
         in.read((char*)&MedicineID, sizeof(MedicineID));
         MedicineName = readString(in);
@@ -97,9 +114,9 @@ int Sales::recordSize(const string& fileName, int offset) {
 
     return total;
 }
- int Sales::recordSize() {
+ int Sales::recordSize() const {
         return sizeof(SaleID) + sizeof(MedicineID) + sizeof(int) + MedicineName.size() + sizeof(int) + CustomerName.size() + sizeof(Quantity) + sizeof(UnitPrice) + sizeof(TotalPrice) + sizeof(int) + SaleDate.size();
     }
-    int  Sales ::getPrimaryKey() { return SaleID; }
-    string  Sales :: getSecondaryKey() { return CustomerName; }
+    int  Sales ::getPrimaryKey() const { return SaleID; }
+    string  Sales :: getSecondaryKey() const { return CustomerName; }
 

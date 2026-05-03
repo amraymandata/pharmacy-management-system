@@ -3,14 +3,16 @@
 
 #include <iostream>
 #include <fstream>
+#include <istream>
+#include <ostream>
 #include <string>
 using namespace std;
 
 
 
-void writeString(ofstream& out, const string& str) ;
+void writeString(ostream& out, const string& str) ;
 
-string readString(ifstream& in);
+string readString(istream& in);
 
 class Medicine {
 private:
@@ -22,22 +24,25 @@ private:
     string ExpiryDate;
 
 public:
+    Medicine();
+    Medicine(int id, const string& name, const string& category, double price, int quantity, const string& expiryDate);
+
     void input() ;
 
     void display() ;
 
-    void Write(ofstream& out) ;
+    void Write(ostream& out) const ;
 
-    void Read(ifstream& in) ;
+    void Read(istream& in) ;
 
 static int recordSize(const string& fileName, int offset);
 
-  int recordSize();
+  int recordSize() const;
 
 
-    int getPrimaryKey() ;
+    int getPrimaryKey() const;
 
-    string getSecondaryKey() ;
+    string getSecondaryKey() const;
 };
 
 class Customer {
@@ -49,19 +54,22 @@ private:
     double Balance ;
 
 public:
+    Customer();
+    Customer(int id, const string& name, const string& phone, const string& address, double balance);
+
     void input() ;
 
     void display();
 
-    void Write(ofstream& out) ;
+    void Write(ostream& out) const ;
 
-    void Read(ifstream& in) ;
+    void Read(istream& in) ;
 
 static int recordSize(const string& fileName, int offset);   
 
-int recordSize();
-int getPrimaryKey(); 
-    string getSecondaryKey() ;
+int recordSize() const;
+int getPrimaryKey() const; 
+    string getSecondaryKey() const;
 
 };
 
@@ -77,17 +85,20 @@ private:
     string SaleDate;
 
 public:
+    Sales();
+    Sales(int saleID, int medicineID, const string& medicineName, const string& customerName, int quantity, double unitPrice, const string& saleDate);
+
     void input() ;
     void display();
-    void Write(ofstream& out);
+    void Write(ostream& out) const;
 
-    void Read(ifstream& in) ;
+    void Read(istream& in) ;
 
 static int recordSize(const string& fileName, int offset);
-    int getPrimaryKey();
-    string getSecondaryKey();
+    int getPrimaryKey() const;
+    string getSecondaryKey() const;
 
-    int recordSize();
+    int recordSize() const;
 };
 
 

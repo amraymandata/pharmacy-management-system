@@ -4,6 +4,15 @@
 #include <string>
 using namespace std;
 
+Medicine::Medicine()
+    : MedicineID(0), Price(0), Quantity(0)
+{
+}
+
+Medicine::Medicine(int id, const string& name, const string& category, double price, int quantity, const string& expiryDate)
+    : MedicineID(id), MedicineName(name), Category(category), Price(price), Quantity(quantity), ExpiryDate(expiryDate)
+{
+}
 
 void Medicine:: input() {
      cout << "Enter Medicine ID: "; cin >> MedicineID;
@@ -22,7 +31,7 @@ void Medicine:: input() {
             << "\nQuantity: " << Quantity << "\nExpiry: " << ExpiryDate << "\n\n";
     }
 
-    void Medicine:: Write(ofstream& out) {
+    void Medicine:: Write(ostream& out) const {
         out.write((char*)&MedicineID, sizeof(MedicineID));
         writeString(out, MedicineName);
         writeString(out, Category);
@@ -31,7 +40,7 @@ void Medicine:: input() {
         writeString(out, ExpiryDate);
     }
 
-    void Medicine:: Read(ifstream& in) {
+    void Medicine:: Read(istream& in) {
         in.read((char*)&MedicineID, sizeof(MedicineID));
         MedicineName = readString(in);
         Category = readString(in);
@@ -80,12 +89,12 @@ int Medicine::recordSize(const string& fileName, int offset) {
 
     return total;
 }
-  int Medicine::recordSize() {
+  int Medicine::recordSize() const {
         return sizeof(MedicineID) + sizeof(int) + MedicineName.size() + sizeof(int) + Category.size() + sizeof(Price) + sizeof(Quantity) + sizeof(int) + ExpiryDate.size();
     }
 
-    int Medicine::getPrimaryKey() { return MedicineID; }
-    string Medicine:: getSecondaryKey() { return MedicineName; }
+    int Medicine::getPrimaryKey() const { return MedicineID; }
+    string Medicine:: getSecondaryKey() const { return MedicineName; }
 
 
 

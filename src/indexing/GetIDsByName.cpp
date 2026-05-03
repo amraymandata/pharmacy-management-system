@@ -1,112 +1,56 @@
 #include "../../include/index.h"
 
-void GetIDsByName(char name[], vector<int>& ids, char fileChar)
+static void findIDsByName(const vector<SecondaryIndex>& index, const char name[], vector<int>& ids)
 {
-    switch(fileChar)
+    int low = 0;
+    int high = static_cast<int>(index.size()) - 1;
+    while(low <= high)
     {
-        case 'S':
+        int mid = low + (high - low) / 2;
+        int cmp = strcmp(index[mid].name, name);
+        if(cmp == 0)
         {
-            int low = 0, high = salesSecondaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                int cmp = strcmp(salesSecondaryIndex[mid].name, name);
-                if(cmp == 0)
-                {
-                    ids.push_back(salesSecondaryIndex[mid].id);
+            int first = mid;
+            while(first > 0 && strcmp(index[first - 1].name, name) == 0)
+                --first;
 
-                    // نروح لفوق لو فيه تكرار
-                    int temp = mid - 1;
-                    while(temp >= 0 && strcmp(salesSecondaryIndex[temp].name, name) == 0)
-                    {
-                        ids.push_back(salesSecondaryIndex[temp].id);
-                        temp--;
-                    }
+            for (int i = first; i < static_cast<int>(index.size()) && strcmp(index[i].name, name) == 0; ++i)
+                ids.push_back(index[i].id);
+            return;
+        }
+        if(cmp < 0)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+}
 
-                    // نروح لتحت لو فيه تكرار
-                    temp = mid + 1;
-                    while(temp < salesSecondaryIndex.size() && strcmp(salesSecondaryIndex[temp].name, name) == 0)
-                    {
-                        ids.push_back(salesSecondaryIndex[temp].id);
-                        temp++;
-                    }
-                    break;
-                }
-                else if(cmp < 0)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
+void GetIDsByName(const char name[], vector<int>& ids, FileType fileType)
+{
+    switch(fileType)
+    {
+        case FileType::Sales:
+        {
+            findIDsByName(salesSecondaryIndex, name, ids);
         } break;
 
-        case 'C':
+        case FileType::Customer:
         {
-            int low = 0, high = customerSecondaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                int cmp = strcmp(customerSecondaryIndex[mid].name, name);
-                if(cmp == 0)
-                {
-                    ids.push_back(customerSecondaryIndex[mid].id);
-
-                    int temp = mid - 1;
-                    while(temp >= 0 && strcmp(customerSecondaryIndex[temp].name, name) == 0)
-                    {
-                        ids.push_back(customerSecondaryIndex[temp].id);
-                        temp--;
-                    }
-
-                    temp = mid + 1;
-                    while(temp < customerSecondaryIndex.size() && strcmp(customerSecondaryIndex[temp].name, name) == 0)
-                    {
-                        ids.push_back(customerSecondaryIndex[temp].id);
-                        temp++;
-                    }
-                    break;
-                }
-                else if(cmp < 0)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
+            findIDsByName(customerSecondaryIndex, name, ids);
         } break;
 
-        case 'M':
+        case FileType::Medicine:
         {
-            int low = 0, high = medicineSecondaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                int cmp = strcmp(medicineSecondaryIndex[mid].name, name);
-                if(cmp == 0)
-                {
-                    ids.push_back(medicineSecondaryIndex[mid].id);
-
-                    int temp = mid - 1;
-                    while(temp >= 0 && strcmp(medicineSecondaryIndex[temp].name, name) == 0)
-                    {
-                        ids.push_back(medicineSecondaryIndex[temp].id);
-                        temp--;
-                    }
-
-                    temp = mid + 1;
-                    while(temp < medicineSecondaryIndex.size() && strcmp(medicineSecondaryIndex[temp].name, name) == 0)
-                    {
-                        ids.push_back(medicineSecondaryIndex[temp].id);
-                        temp++;
-                    }
-                    break;
-                }
-                else if(cmp < 0)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
+            findIDsByName(medicineSecondaryIndex, name, ids);
         } break;
 
         default:
             cout << "error!\n";
             break;
     }
+}
+
+void GetIDsByName(const string& name, vector<int>& ids, FileType fileType)
+{
+    GetIDsByName(name.c_str(), ids, fileType);
 }

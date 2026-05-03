@@ -12,19 +12,28 @@
 #include<algorithm>
 using namespace std;
 
-    void DeleteFromPrimaryIndex(int ID , char fileChar  );
-    void DeleteFromSecondaryIndex(char name[] ,char fileChar) ;
-	void GetIDsByName(char name[], vector<int>& ids, char fileChar);
-	void AddToSecondaryIndex(char name[], int id, char fileChar);
-	void AddToPrimaryIndex(int id, int offset, char fileChar);
-	int GetOffset(int id, char fileChar);
+enum class FileType {
+	Medicine,
+	Customer,
+	Sales
+};
+
+    void DeleteFromPrimaryIndex(int id, FileType fileType);
+    void DeleteFromSecondaryIndex(const char name[], FileType fileType);
+    void DeleteFromSecondaryIndexByID(int id, FileType fileType);
+	void GetIDsByName(const char name[], vector<int>& ids, FileType fileType);
+	void GetIDsByName(const string& name, vector<int>& ids, FileType fileType);
+	void AddToSecondaryIndex(const char name[], int id, FileType fileType);
+	void AddToSecondaryIndex(const string& name, int id, FileType fileType);
+	void AddToPrimaryIndex(int id, int offset, FileType fileType);
+	int GetOffset(int id, FileType fileType);
 	
 
 
 struct PrimaryIndex {
 	int id , offset;
 	
-	bool operator <(const PrimaryIndex& pi){
+	bool operator <(const PrimaryIndex& pi) const {
 		return id < pi.id;
 	}
 };
@@ -36,7 +45,7 @@ struct SecondaryIndex {
 	int id; 
 
 
-	bool operator <(const SecondaryIndex& si){
+	bool operator <(const SecondaryIndex& si) const {
 		if (strcmp(name, si.name) == 0)
 			return id < si.id;
 		return strcmp(name, si.name) < 0;
@@ -44,15 +53,15 @@ struct SecondaryIndex {
 };
 
 
-vector<PrimaryIndex> customerPrimaryIndex;
-vector<SecondaryIndex> customerSecondaryIndex;
+extern vector<PrimaryIndex> customerPrimaryIndex;
+extern vector<SecondaryIndex> customerSecondaryIndex;
 
-vector<PrimaryIndex> salesPrimaryIndex;
-vector<SecondaryIndex> salesSecondaryIndex;
+extern vector<PrimaryIndex> salesPrimaryIndex;
+extern vector<SecondaryIndex> salesSecondaryIndex;
 
 
-vector<PrimaryIndex> medicinePrimaryIndex;
-vector<SecondaryIndex> medicineSecondaryIndex;
+extern vector<PrimaryIndex> medicinePrimaryIndex;
+extern vector<SecondaryIndex> medicineSecondaryIndex;
 
 
 
@@ -63,4 +72,4 @@ void saveAllIndexes();
 
 void loadAllIndexes();
 
-#endif INDEX_H
+#endif

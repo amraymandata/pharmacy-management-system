@@ -1,41 +1,37 @@
 #include "../../include/index.h"
 
 
-void AddToPrimaryIndex(int id, int offset, char fileChar)
+void AddToPrimaryIndex(int id, int offset, FileType fileType)
 {
-    switch(fileChar)
+    auto addOrUpdate = [id, offset](vector<PrimaryIndex>& index) {
+        for (auto& entry : index)
+        {
+            if (entry.id == id)
+            {
+                entry.offset = offset;
+                sort(index.begin(), index.end());
+                return;
+            }
+        }
+        index.push_back({id, offset});
+        sort(index.begin(), index.end());
+    };
+
+    switch(fileType)
     {
-        case 'S':
+        case FileType::Sales:
         {
-            PrimaryIndex newEntry;
-            newEntry.id = id;
-            newEntry.offset = offset;
-            salesPrimaryIndex.push_back(newEntry);
-            sort(salesPrimaryIndex.begin(), salesPrimaryIndex.end(), [](PrimaryIndex a, PrimaryIndex b) {
-                return a.id < b.id;
-            });
+            addOrUpdate(salesPrimaryIndex);
         } break;
 
-        case 'C':
+        case FileType::Customer:
         {
-            PrimaryIndex newEntry;
-            newEntry.id = id;
-            newEntry.offset = offset;
-            customerPrimaryIndex.push_back(newEntry);
-            sort(customerPrimaryIndex.begin(), customerPrimaryIndex.end(), [](PrimaryIndex a, PrimaryIndex b) {
-                return a.id < b.id;
-            });
+            addOrUpdate(customerPrimaryIndex);
         } break;
 
-        case 'M':
+        case FileType::Medicine:
         {
-            PrimaryIndex newEntry;
-            newEntry.id = id;
-            newEntry.offset = offset;
-            medicinePrimaryIndex.push_back(newEntry);
-            sort(medicinePrimaryIndex.begin(), medicinePrimaryIndex.end(), [](PrimaryIndex a, PrimaryIndex b) {
-                return a.id < b.id;
-            });
+            addOrUpdate(medicinePrimaryIndex);
         } break;
 
         default:

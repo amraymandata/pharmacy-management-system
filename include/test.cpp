@@ -1,6 +1,3 @@
-#include<iostream>
-using namespace std ;
-int main()
+void runIncludeSmokeTest()
 {
-    cout << "amr";
 }

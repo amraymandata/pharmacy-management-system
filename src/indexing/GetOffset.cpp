@@ -1,52 +1,38 @@
 #include "../../include/index.h"
 
-int GetOffset(int id, char fileChar)
+int GetOffset(int id, FileType fileType)
 {
-    switch(fileChar)
+    auto findOffset = [id](const vector<PrimaryIndex>& index) {
+        int low = 0;
+        int high = static_cast<int>(index.size()) - 1;
+        while(low <= high)
+        {
+            int mid = low + (high - low) / 2;
+            if(index[mid].id == id)
+                return index[mid].offset;
+            if(index[mid].id < id)
+                low = mid + 1;
+            else
+                high = mid - 1;
+        }
+        return -1;
+    };
+
+    switch(fileType)
     {
-        case 'S':
+        case FileType::Sales:
         {
-            int low = 0, high = salesPrimaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                if(salesPrimaryIndex[mid].id == id)
-                    return salesPrimaryIndex[mid].offset;
-                else if(salesPrimaryIndex[mid].id < id)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
+            return findOffset(salesPrimaryIndex);
         } break;
 
-        case 'C':
+        case FileType::Customer:
         {
-            int low = 0, high = customerPrimaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                if(customerPrimaryIndex[mid].id == id)
-                    return customerPrimaryIndex[mid].offset;
-                else if(customerPrimaryIndex[mid].id < id)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
+            return findOffset(customerPrimaryIndex);
         } break;
 
-        case 'M':
+        case FileType::Medicine:
         {
-            int low = 0, high = medicinePrimaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                if(medicinePrimaryIndex[mid].id == id)
-                    return medicinePrimaryIndex[mid].offset;
-                else if(medicinePrimaryIndex[mid].id < id)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
+            return findOffset(medicinePrimaryIndex);
         } break;
 
         default:
@@ -54,5 +40,5 @@ int GetOffset(int id, char fileChar)
             break;
     }
 
-    return -1; // not found
+    return -1;
 }

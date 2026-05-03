@@ -1,45 +1,51 @@
 #include "../../include/index.h"
 
 
-void AddToSecondaryIndex(char name[], int id, char fileChar)
+static void copyName(char destination[50], const char source[])
 {
-    switch(fileChar)
+    strncpy(destination, source, 49);
+    destination[49] = '\0';
+}
+
+static void addSecondary(vector<SecondaryIndex>& index, const char name[], int id)
+{
+    for (const auto& entry : index)
+        if (entry.id == id && strcmp(entry.name, name) == 0)
+            return;
+
+    SecondaryIndex newEntry{};
+    copyName(newEntry.name, name);
+    newEntry.id = id;
+    index.push_back(newEntry);
+    sort(index.begin(), index.end());
+}
+
+void AddToSecondaryIndex(const char name[], int id, FileType fileType)
+{
+    switch(fileType)
     {
-        case 'S':
+        case FileType::Sales:
         {
-            SecondaryIndex newEntry;
-            strcpy(newEntry.name, name);
-            newEntry.id = id;
-            salesSecondaryIndex.push_back(newEntry);
-            sort(salesSecondaryIndex.begin(), salesSecondaryIndex.end(), [](SecondaryIndex a, SecondaryIndex b) {
-                return strcmp(a.name, b.name) < 0;
-            });
+            addSecondary(salesSecondaryIndex, name, id);
         } break;
 
-        case 'C':
+        case FileType::Customer:
         {
-            SecondaryIndex newEntry;
-            strcpy(newEntry.name, name);
-            newEntry.id = id;
-            customerSecondaryIndex.push_back(newEntry);
-            sort(customerSecondaryIndex.begin(), customerSecondaryIndex.end(), [](SecondaryIndex a, SecondaryIndex b) {
-                return strcmp(a.name, b.name) < 0;
-            });
+            addSecondary(customerSecondaryIndex, name, id);
         } break;
 
-        case 'M':
+        case FileType::Medicine:
         {
-            SecondaryIndex newEntry;
-            strcpy(newEntry.name, name);
-            newEntry.id = id;
-            medicineSecondaryIndex.push_back(newEntry);
-            sort(medicineSecondaryIndex.begin(), medicineSecondaryIndex.end(), [](SecondaryIndex a, SecondaryIndex b) {
-                return strcmp(a.name, b.name) < 0;
-            });
+            addSecondary(medicineSecondaryIndex, name, id);
         } break;
 
         default:
             cout << "error!\n";
             break;
     }
+}
+
+void AddToSecondaryIndex(const string& name, int id, FileType fileType)
+{
+    AddToSecondaryIndex(name.c_str(), id, fileType);
 }

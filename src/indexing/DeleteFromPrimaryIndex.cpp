@@ -4,91 +4,30 @@
 
 using namespace std;
 
-void DeleteByID(int id, char fileChar)
+static void deletePrimary(vector<PrimaryIndex>& index, int id)
 {
-    switch(fileChar)
+    auto it = lower_bound(index.begin(), index.end(), PrimaryIndex{id, 0});
+    if (it != index.end() && it->id == id)
+        index.erase(it);
+}
+
+void DeleteFromPrimaryIndex(int id, FileType fileType)
+{
+    switch(fileType)
     {
-        case 'S':
+        case FileType::Sales:
         {
-            // binary search in primary by id
-            int low = 0, high = salesPrimaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                if(salesPrimaryIndex[mid].id == id)
-                {
-                    salesPrimaryIndex.erase(salesPrimaryIndex.begin() + mid);
-                    break;
-                }
-                else if(salesPrimaryIndex[mid].id < id)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
-
-            // linear search in secondary by id
-            for(int i = 0; i < salesSecondaryIndex.size(); i++)
-            {
-                if(salesSecondaryIndex[i].id == id)
-                {
-                    salesSecondaryIndex.erase(salesSecondaryIndex.begin() + i);
-                    break;
-                }
-            }
+            deletePrimary(salesPrimaryIndex, id);
         } break;
 
-        case 'C':
+        case FileType::Customer:
         {
-            int low = 0, high = customerPrimaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                if(customerPrimaryIndex[mid].id == id)
-                {
-                    customerPrimaryIndex.erase(customerPrimaryIndex.begin() + mid);
-                    break;
-                }
-                else if(customerPrimaryIndex[mid].id < id)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
-
-            for(int i = 0; i < customerSecondaryIndex.size(); i++)
-            {
-                if(customerSecondaryIndex[i].id == id)
-                {
-                    customerSecondaryIndex.erase(customerSecondaryIndex.begin() + i);
-                    break;
-                }
-            }
+            deletePrimary(customerPrimaryIndex, id);
         } break;
 
-        case 'M':
+        case FileType::Medicine:
         {
-            int low = 0, high = medicinePrimaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                if(medicinePrimaryIndex[mid].id == id)
-                {
-                    medicinePrimaryIndex.erase(medicinePrimaryIndex.begin() + mid);
-                    break;
-                }
-                else if(medicinePrimaryIndex[mid].id < id)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
-
-            for(int i = 0; i < medicineSecondaryIndex.size(); i++)
-            {
-                if(medicineSecondaryIndex[i].id == id)
-                {
-                    medicineSecondaryIndex.erase(medicineSecondaryIndex.begin() + i);
-                    break;
-                }
-            }
+            deletePrimary(medicinePrimaryIndex, id);
         } break;
 
         default:
