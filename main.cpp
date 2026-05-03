@@ -170,6 +170,7 @@ int main() {
         salesFile.open("sales.dat", ios::out | ios::binary);
         salesFile.write((char*)&header, sizeof(int));
     }
+    
     FileManager<Medicine> FMed;
     FileManager<Customer> FCust;
     FileManager<Sales> FSales;

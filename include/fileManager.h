@@ -1,6 +1,7 @@
 #ifndef FILEMANGER_H
 #define FILEMANGER_H
 #include <fstream>
+#include <vector>
 using namespace std;
 template <class T>
 class FileManager
