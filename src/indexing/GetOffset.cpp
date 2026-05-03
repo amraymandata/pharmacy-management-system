@@ -1,6 +1,6 @@
 #include "../../include/index.h"
 
-int SearchByID(int id, char fileChar)
+int GetOffset(int id, char fileChar)
 {
     switch(fileChar)
     {

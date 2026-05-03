@@ -1,6 +1,6 @@
 #include "../../include/index.h"
 
-void SearchByName(char name[], vector<int>& ids, char fileChar)
+void GetIDsByName(char name[], vector<int>& ids, char fileChar)
 {
     switch(fileChar)
     {
