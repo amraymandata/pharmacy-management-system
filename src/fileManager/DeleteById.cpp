@@ -4,10 +4,10 @@
 using namespace std;
 int GetOffset(int id);
 template <class T>
-void FileManager<T>::deleteByID(int ID, fstream &file , char fileChar)
+void FileManager<T>::deleteByID(int ID, fstream &file, char fileChar)
 {
 
-    int offset = GetOffset(ID , fileChar);
+    int offset = GetOffset(ID, fileChar);
 
     if (offset == -1)
     {
@@ -29,6 +29,5 @@ void FileManager<T>::deleteByID(int ID, fstream &file , char fileChar)
     file.seekp(0, ios::beg);
     file.write((char *)&offset, sizeof(offset));
 
-   index.DeleteFromPrimaryIndex(ID ,  fileChar  );
-   index.DeleteFromSecondaryIndex(ID , fileChar) ;
+    DeleteFromPrimaryIndex(ID, fileChar);
 }
