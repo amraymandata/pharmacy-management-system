@@ -13,7 +13,12 @@
 using namespace std;
 
     void DeleteFromPrimaryIndex(int ID , char fileChar  );
-    void DeleteFromSecondaryIndex(int ID ,char fileChar) ;
+    void DeleteFromSecondaryIndex(char name[] ,char fileChar) ;
+	void GetIDsByName(char name[], vector<int>& ids, char fileChar);
+	void AddToSecondaryIndex(char name[], int id, char fileChar);
+	void AddToPrimaryIndex(int id, int offset, char fileChar);
+	int GetOffset(int id, char fileChar);
+	
 
 
 struct PrimaryIndex {
