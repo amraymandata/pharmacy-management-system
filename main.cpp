@@ -7,21 +7,12 @@
 
 using namespace std;
 
-<<<<<<< HEAD
 typedef map<int, int> PrimaryMap; 
 typedef multimap<string, int> SecondaryMap;
 
 
 template <typename T>
 void loadData(fstream& file, PrimaryMap& primary, SecondaryMap& secondary) {
-=======
-typedef map<int, int> PrimaryIndex; 
-typedef multimap<string, int> SecondaryIndex;
-
-
-template <typename T>
-void loadData(fstream& file, PrimaryIndex& primary, SecondaryIndex& secondary) {
->>>>>>> origin/ziad-gomaa-main
     if (!file.is_open()) return;
     primary.clear();
     secondary.clear();
@@ -50,17 +41,21 @@ void loadData(fstream& file, PrimaryIndex& primary, SecondaryIndex& secondary) {
 
 
 template <typename T>
-void entityMenu(fstream& file, PrimaryIndex& primary, SecondaryIndex& secondary, string title) {
+void entityMenu(fstream& file, PrimaryMap& primary, SecondaryMap& secondary, string title, FileManager<T>& fm) {
     int choice;
     do {
         cout << "\n--- " << title << " Management ---\n";
-        cout << "1. Add | 2. Search (ID) | 3. Search (Name) | 4. Delete | 6. Display All | 0. Back\n";
+        cout << "1. Add | 2. Search (ID) | 3. Search (Name) | 4. Delete | 5. Display All | 6. Display Top 5 | 0. Back\n";
         cout << "Choice: "; cin >> choice;
 
         if (choice == 1) { 
             T record; record.input();
            
-            cout << "Record added to memory (Primary Key: " << record.getPrimaryKey() << ")\n";
+            fm.insertRecord(record, file, title[0]);
+            int offset = file.tellp() - record.recordSize();
+            primary[record.getPrimaryKey()] = offset;
+            secondary.insert({record.getSecondaryKey(), record.getPrimaryKey()});
+            cout << "Record added (Primary Key: " << record.getPrimaryKey() << ")\n";
         } 
         else if (choice == 2) { 
             int id; cout << "Enter ID: "; cin >> id;
@@ -70,12 +65,66 @@ void entityMenu(fstream& file, PrimaryIndex& primary, SecondaryIndex& secondary,
                 T m; m.Read((ifstream&)file); m.display();
             } else cout << "Not Found!\n";
         }
-        else if (choice == 6) { 
-            for (map<int, int>::iterator it = primary.begin(); it != primary.end(); ++it) {
+        else if (choice == 3) { 
+            string name; cout << "Enter Name: "; cin >> name;
+            auto range = secondary.equal_range(name);
+            bool found = false;
+            for (auto it = range.first; it != range.second; ++it) {
+                int id = it->second;
+                if (primary.count(id)) {
+                    file.clear();
+                    file.seekg(primary[id] + 9, ios::beg);
+                    T m; m.Read((ifstream&)file); m.display();
+                    found = true;
+                }
+            }
+            if (!found) cout << "Not Found!\n";
+        }
+        else if (choice == 4) {
+            int id; cout << "Enter ID to delete: "; cin >> id;
+            if (primary.count(id)) {
                 file.clear();
-                file.seekg(it->second + 9, ios::beg);
+                file.seekg(primary[id] + 9, ios::beg);
+                T record; record.Read((ifstream&)file);
+                string name = record.getSecondaryKey();
+                fm.deleteByID(id, file, title[0]);
+                primary.erase(id);
+                auto it = secondary.lower_bound(name);
+                while (it != secondary.end() && it->first == name) {
+                    if (it->second == id) {
+                        secondary.erase(it);
+                        break;
+                    }
+                    ++it;
+                }
+                cout << "Deleted\n";
+            } else cout << "Not found\n";
+        }
+        else if (choice == 5) {
+            for (auto const& pair : primary) {
+                int id = pair.first;
+                int offset = pair.second;
+                file.clear();
+                file.seekg(offset + 9, ios::beg);
                 T m; m.Read((ifstream&)file); m.display();
             }
+        }
+        else if (choice == 6) {
+            cout << "\n--- Displaying Top 5 Records (Sorted by ID) ---\n";
+            int count = 0;
+            for (auto const& pair : primary) {
+                if (count >= 5) break;
+                int id = pair.first;
+                int offset = pair.second;
+                file.clear();
+                file.seekg(offset + 9, ios::beg);
+                T record;
+                record.Read((ifstream&)file);
+                cout << count + 1 << ". ";
+                record.display();
+                count++;
+            }
+            if (count == 0) cout << "No records found!\n";
         }
     } while (choice != 0);
 }
@@ -92,8 +141,8 @@ int main() {
     FileManager<Customer> FCust;
     FileManager<Sales> FSales;
 
-    PrimaryIndex medPrimary, custPrimary, salesPrimary;
-    SecondaryIndex medSecondary, custSecondary, salesSecondary;
+    PrimaryMap medPrimary, custPrimary, salesPrimary;
+    SecondaryMap medSecondary, custSecondary, salesSecondary;
 
 
     loadData<Medicine>(medFile, medPrimary, medSecondary);
@@ -105,13 +154,13 @@ int main() {
         cout << "\n1. Administration | 2. Sales Operations | 0. Exit\nChoice: "; cin >> mChoice;
         if (mChoice == 1) {
             int sub; cout << "1. Medicines | 2. Customers: "; cin >> sub;
-<<<<<<< HEAD
             if (sub == 1) entityMenu<Medicine>(medFile, medPrimary, medSecondary, "Medicine", FMed);
             else if (sub == 2) entityMenu<Customer>(custFile, custPrimary, custSecondary, "Customer", FCust);
-=======
-            if (sub == 1) entityMenu<Medicine>(medFile, medPrimary, medSecondary, "Medicine");
+        }
+        else if (mChoice == 2) {
             int sChoice;
             do {
+                cout << "\n--- Sales Operations ---\n";
                 cout << "1. Make a Sale | 2. View Sale by ID | 0. Back\nChoice: ";
                 cin >> sChoice;
 
@@ -133,12 +182,9 @@ int main() {
 
                         
                             FSales.insertRecord(s, salesFile,'S'); 
-<<<<<<< HEAD
                             int offset = salesFile.tellp() - s.recordSize();
                             salesPrimary[s.getPrimaryKey()] = offset;
                             salesSecondary.insert({s.getSecondaryKey(), s.getPrimaryKey()});
-=======
->>>>>>> origin/ziad-gomaa-main
                             cout << "Sale recorded and stock updated!\n";
                         } else cout << "Error: Not enough stock!\n";
                     } else cout << "Error: Medicine ID not found!\n";
