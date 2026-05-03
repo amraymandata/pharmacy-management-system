@@ -1,6 +1,4 @@
 #include "../../include/index.h"
-
-
 #include<iostream>
 #include<fstream>
 #include<string>
@@ -8,42 +6,6 @@
 #include<vector>
 #include<algorithm>
 using namespace std;
-
-
-struct PrimaryIndex {
-	int id , offset;
-	
-	bool operator <(const PrimaryIndex& pi){
-		return id < pi.id;
-	}
-};
-
-
-
-struct SecondaryIndex {
-	char name[50];
-	int id; 
-
-
-	bool operator <(const SecondaryIndex& si){
-		if (strcmp(name, si.name) == 0)
-			return id < si.id;
-		return strcmp(name, si.name) < 0;
-	}
-};
-
-
-vector<PrimaryIndex> customerPrimaryIndex;
-vector<SecondaryIndex> customerSecondaryIndex;
-
-vector<PrimaryIndex> salesPrimaryIndex;
-vector<SecondaryIndex> salesSecondaryIndex;
-
-
-vector<PrimaryIndex> medicinePrimaryIndex;
-vector<SecondaryIndex> medicineSecondaryIndex;
-
-
 
 void saveAllIndexes() {
 	
@@ -72,14 +34,8 @@ void saveAllIndexes() {
 	for (auto& si : medicineSecondaryIndex) outMedS.write((char*)&si, sizeof(si));
 	outMedS.close();
 
-	cout << "all are saved .\n";
+	cout << "All are saved .\n";
 }
-
-
-
-
-
-
 void loadAllIndexes() {
 	
 	ifstream inCustP("CustomerPrimary.txt", ios::binary);
@@ -110,5 +66,5 @@ void loadAllIndexes() {
 	if (inMedS) while (inMedS.read((char*)&si, sizeof(si))) medicineSecondaryIndex.push_back(si);
 	inMedS.close();
 
-	cout << "all are loaded.\n";
+	cout << "All are loaded.\n";
 }
