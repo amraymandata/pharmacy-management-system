@@ -6,28 +6,46 @@ int SearchByID(int id, char fileChar)
     {
         case 'S':
         {
-            for(int i = 0; i < salesPrimaryIndex.size(); i++)
+            int low = 0, high = salesPrimaryIndex.size() - 1;
+            while(low <= high)
             {
-                if(salesPrimaryIndex[i].id == id)
-                    return salesPrimaryIndex[i].offset;
+                int mid = (low + high) / 2;
+                if(salesPrimaryIndex[mid].id == id)
+                    return salesPrimaryIndex[mid].offset;
+                else if(salesPrimaryIndex[mid].id < id)
+                    low = mid + 1;
+                else
+                    high = mid - 1;
             }
         } break;
 
         case 'C':
         {
-            for(int i = 0; i < customerPrimaryIndex.size(); i++)
+            int low = 0, high = customerPrimaryIndex.size() - 1;
+            while(low <= high)
             {
-                if(customerPrimaryIndex[i].id == id)
-                    return customerPrimaryIndex[i].offset;
+                int mid = (low + high) / 2;
+                if(customerPrimaryIndex[mid].id == id)
+                    return customerPrimaryIndex[mid].offset;
+                else if(customerPrimaryIndex[mid].id < id)
+                    low = mid + 1;
+                else
+                    high = mid - 1;
             }
         } break;
 
         case 'M':
         {
-            for(int i = 0; i < medicinePrimaryIndex.size(); i++)
+            int low = 0, high = medicinePrimaryIndex.size() - 1;
+            while(low <= high)
             {
-                if(medicinePrimaryIndex[i].id == id)
-                    return medicinePrimaryIndex[i].offset;
+                int mid = (low + high) / 2;
+                if(medicinePrimaryIndex[mid].id == id)
+                    return medicinePrimaryIndex[mid].offset;
+                else if(medicinePrimaryIndex[mid].id < id)
+                    low = mid + 1;
+                else
+                    high = mid - 1;
             }
         } break;
 

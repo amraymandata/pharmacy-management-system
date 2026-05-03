@@ -11,6 +11,9 @@ void AddToPrimaryIndex(int id, int offset, char fileChar)
             newEntry.id = id;
             newEntry.offset = offset;
             salesPrimaryIndex.push_back(newEntry);
+            sort(salesPrimaryIndex.begin(), salesPrimaryIndex.end(), [](PrimaryIndex a, PrimaryIndex b) {
+                return a.id < b.id;
+            });
         } break;
 
         case 'C':
@@ -19,6 +22,9 @@ void AddToPrimaryIndex(int id, int offset, char fileChar)
             newEntry.id = id;
             newEntry.offset = offset;
             customerPrimaryIndex.push_back(newEntry);
+            sort(customerPrimaryIndex.begin(), customerPrimaryIndex.end(), [](PrimaryIndex a, PrimaryIndex b) {
+                return a.id < b.id;
+            });
         } break;
 
         case 'M':
@@ -27,10 +33,13 @@ void AddToPrimaryIndex(int id, int offset, char fileChar)
             newEntry.id = id;
             newEntry.offset = offset;
             medicinePrimaryIndex.push_back(newEntry);
+            sort(medicinePrimaryIndex.begin(), medicinePrimaryIndex.end(), [](PrimaryIndex a, PrimaryIndex b) {
+                return a.id < b.id;
+            });
         } break;
 
         default:
             cout << "error!\n";
             break;
-    }
+         }
 }
