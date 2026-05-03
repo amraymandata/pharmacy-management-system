@@ -14,6 +14,7 @@ void FileManager<T>::deleteByName(char name[50], fstream &file , char fileChar)
         cout << " this name not found\n";
         return;
     }
+
     for (int i = 0; i < count; i++)
     {
         deleteByID(ids[i], file,  char);
