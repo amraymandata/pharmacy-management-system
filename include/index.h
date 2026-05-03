@@ -12,7 +12,7 @@
 #include<algorithm>
 using namespace std;
 
-    void DeleteFromPrimaryIndex(int ID , char fileChar  );
+    void DeleteFromPrimaryandSecondary(int id, char fileChar);
     void DeleteFromSecondaryIndex(char name[] ,char fileChar) ;
 	void GetIDsByName(char name[], vector<int>& ids, char fileChar);
 	void AddToSecondaryIndex(char name[], int id, char fileChar);

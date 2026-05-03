@@ -26,6 +26,7 @@ using namespace std;
             << "\nTotal Price: " << TotalPrice
             << "\nDate: " << SaleDate << "\n\n";
     }
+    
 
     void Sales :: Write(ofstream& out) {
         out.write((char*)&SaleID, sizeof(SaleID));
