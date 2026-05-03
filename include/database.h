@@ -34,6 +34,23 @@ static int recordSize(const string& fileName, int offset);
 
   int recordSize();
 
+void setMedicineID(int id);
+int getMedicineID();
+
+void setMedicineName(string name);
+string getMedicineName();
+
+void setCategory(string cat);
+string getCategory();
+
+void setPrice(double p);
+double getPrice();
+
+void setQuantity(int q);
+int getQuantity();
+
+void setExpiryDate(string date);
+string getExpiryDate();
 
     int getPrimaryKey() ;
 
@@ -62,6 +79,20 @@ static int recordSize(const string& fileName, int offset);
 int recordSize();
 int getPrimaryKey(); 
     string getSecondaryKey() ;
+    void setCustomerID(int id);
+int getCustomerID();
+
+void setCustomerName(string name);
+string getCustomerName();
+
+void setPhone(string phone);
+string getPhone();
+
+void setAddress(string address);
+string getAddress();
+
+void setBalance(double b);
+double getBalance();
 
 };
 
@@ -88,7 +119,33 @@ static int recordSize(const string& fileName, int offset);
     string getSecondaryKey();
 
     int recordSize();
-    void setQuantity(int q);
+void setSaleID(int id);
+int getSaleID();
+
+void setMedicineID(int id);
+int getMedicineID();
+
+void setMedicineName(string name);
+string getMedicineName();
+
+void setCustomerName(string name);
+string getCustomerName();
+
+void setQuantity(int q);
+int getQuantity();
+
+void setUnitPrice(double p);
+double getUnitPrice();
+
+void setTotalPrice(double p);
+double getTotalPrice();
+
+void setSaleDate(string date);
+string getSaleDate();
+
+
+
+    
 };
 
 

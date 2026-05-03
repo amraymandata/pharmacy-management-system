@@ -105,3 +105,66 @@ int Sales::recordSize(const string& fileName, int offset) {
 void Sales::setQuantity(int q) {
     Quantity = q;
 }
+void Sales::setSaleID(int id) {
+    SaleID = id;
+}
+
+int Sales::getSaleID() {
+    return SaleID;
+}
+
+void Sales::setMedicineID(int id) {
+    MedicineID = id;
+}
+
+int Sales::getMedicineID() {
+    return MedicineID;
+}
+
+void Sales::setMedicineName(string name) {
+    MedicineName = name;
+}
+
+string Sales::getMedicineName() {
+    return MedicineName;
+}
+
+void Sales::setCustomerName(string name) {
+    CustomerName = name;
+}
+
+string Sales::getCustomerName() {
+    return CustomerName;
+}
+
+void Sales::setQuantity(int q) {
+    Quantity = q;
+}
+
+int Sales::getQuantity() {
+    return Quantity;
+}
+
+void Sales::setUnitPrice(double p) {
+    UnitPrice = p;
+}
+
+double Sales::getUnitPrice() {
+    return UnitPrice;
+}
+
+void Sales::setTotalPrice(double p) {
+    TotalPrice = p;
+}
+
+double Sales::getTotalPrice() {
+    return TotalPrice;
+}
+
+void Sales::setSaleDate(string date) {
+    SaleDate = date;
+}
+
+string Sales::getSaleDate() {
+    return SaleDate;
+}

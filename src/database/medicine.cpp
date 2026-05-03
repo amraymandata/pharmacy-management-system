@@ -86,6 +86,53 @@ int Medicine::recordSize(const string& fileName, int offset) {
 
     int Medicine::getPrimaryKey() { return MedicineID; }
     string Medicine:: getSecondaryKey() { return MedicineName; }
+    void Medicine::setMedicineID(int id) {
+    MedicineID = id;
+}
+
+int Medicine::getMedicineID() {
+    return MedicineID;
+}
+
+void Medicine::setMedicineName(string name) {
+    MedicineName = name;
+}
+
+string Medicine::getMedicineName() {
+    return MedicineName;
+}
+
+void Medicine::setCategory(string cat) {
+    Category = cat;
+}
+
+string Medicine::getCategory() {
+    return Category;
+}
+
+void Medicine::setPrice(double p) {
+    Price = p;
+}
+
+double Medicine::getPrice() {
+    return Price;
+}
+
+void Medicine::setQuantity(int q) {
+    Quantity = q;
+}
+
+int Medicine::getQuantity() {
+    return Quantity;
+}
+
+void Medicine::setExpiryDate(string date) {
+    ExpiryDate = date;
+}
+
+string Medicine::getExpiryDate() {
+    return ExpiryDate;
+}
 
 
 
