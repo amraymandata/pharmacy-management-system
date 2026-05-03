@@ -2,102 +2,147 @@
 #include <fstream>
 #include <iostream>
 #include <map>
+#include <string>
+#include <vector>
 
 using namespace std;
 
+typedef map<int, int> PrimaryIndex; 
+typedef multimap<string, int> SecondaryIndex;
 
-map<int, long> primaryIndex; 
+
+template <typename T>
+void loadData(fstream& file, PrimaryIndex& primary, SecondaryIndex& secondary) {
+    if (!file.is_open()) return;
+    primary.clear();
+    secondary.clear();
+    file.clear();
+    file.seekg(sizeof(int), ios::beg); 
+
+    while (true) {
+        int offset = file.tellg();
+        char mark;
+        if (!file.read(&mark, 1)) break; 
+
+        int nextFree, bodySize;
+        file.read((char*)&nextFree, sizeof(int));
+        file.read((char*)&bodySize, sizeof(int));
+
+        if (mark == 'A') { 
+            T record;
+            record.Read((ifstream&)file); 
+            primary[record.getPrimaryKey()] = offset;
+            secondary.insert({record.getSecondaryKey(), record.getPrimaryKey()});
+        } else {
+            file.seekg(bodySize, ios::cur); 
+        }
+    }
+}
+
+
+template <typename T>
+void entityMenu(fstream& file, PrimaryIndex& primary, SecondaryIndex& secondary, string title) {
+    int choice;
+    do {
+        cout << "\n--- " << title << " Management ---\n";
+        cout << "1. Add | 2. Search (ID) | 3. Search (Name) | 4. Delete | 6. Display All | 0. Back\n";
+        cout << "Choice: "; cin >> choice;
+
+        if (choice == 1) { 
+            T record; record.input();
+           
+            cout << "Record added to memory (Primary Key: " << record.getPrimaryKey() << ")\n";
+        } 
+        else if (choice == 2) { 
+            int id; cout << "Enter ID: "; cin >> id;
+            if (primary.count(id)) {
+                file.clear();
+                file.seekg(primary[id] + 9, ios::beg); 
+                T m; m.Read((ifstream&)file); m.display();
+            } else cout << "Not Found!\n";
+        }
+        else if (choice == 6) { 
+            for (map<int, int>::iterator it = primary.begin(); it != primary.end(); ++it) {
+                file.clear();
+                file.seekg(it->second + 9, ios::beg);
+                T m; m.Read((ifstream&)file); m.display();
+            }
+        }
+    } while (choice != 0);
+}
+
 
 int main() {
-    FileManager FM; 
-int C;
-    fstream file("medicine.dat", ios::in | ios::out | ios::app | ios::binary);
-    cout<<"welcome to pharmacy management system\n";
-    cout<<"enter 1 to For medicine management\n";
-    cout<<"enter 2 to For customer management\n";
-    cin>>C;
-    if (file.is_open()) {
-        switch(C){
-            case 1:
-    int choice;
-        do {
-            cout<<"-------------------------------\n";
-            cout << "\n--- Pharmacy Management System ---\n";
-            cout << "1. Add Medicine\n";
-            cout << "2. Search Medicine by ID\n";
-            cout << "3. Delete Medicine\n";
-            cout<<  "4.update medicine\n";
-            cout << "0. Exit\n";
-            cout<<"-------------------------------\n";
-            cout << "Enter choice: ";
-         
-            cin >> choice;
+   
+    fstream medFile("medicine.dat", ios::in | ios::out | ios::binary);
+    fstream custFile("customer.dat", ios::in | ios::out | ios::binary);
+    fstream salesFile("sales.dat", ios::in | ios::out | ios::binary);
+    
 
-            if (choice == 1) {
-                Medicine m;
-           
-                m.input(); 
+    FileManager<Medicine> FMed;
+    FileManager<Customer> FCust;
+    FileManager<Sales> FSales;
 
-       
-                file.seekp(0, ios::end);        
-                long offset = file.tellp();     
-                
-               
-                FM.insertRecord(m, file); 
+    PrimaryIndex medPrimary, custPrimary, salesPrimary;
+    SecondaryIndex medSecondary, custSecondary, salesSecondary;
 
-          
-                primaryIndex[m.getPrimaryKey()] = offset;
-         
-            } 
-            else if (choice == 2) {
-                int id;
-                cout << "Enter ID to search: "; cin >> id;
 
-                int offset;
-                if (FM.searchByID(id, offset)) {
-                    std::ifstream inFile("medicine.dat", ios::in | ios::binary);
-                    if (!inFile) {
-                        cout << "Error opening file for reading!\n";
-                    } else {
-                        inFile.seekg(offset, ios::beg);
-                        Medicine m;
-                        m.Read(inFile);
-                        m.display();
-                    }
-                } else {
-                    cout << "Medicine not found in Index!\n";
-                }
-            }
-          
-            else if (choice == 3) {
-                int id;
-                cout << "Enter ID to delete: "; cin >> id;
-                int offset;
-                if (FM.searchByID(id, offset)) {
-                    FM.deleteByID(id, file);
-                    primaryIndex.erase(id); 
-                    cout << "Medicine deleted successfully.\n";
-                } else {
-                    cout << "Medicine not found in Index!\n";
-                }
-            }
-        } while (choice != 0);
-                
-         break;
-            case 2:
-                    cout<<"customer management :\n";
-            
-                    
-                break;
-            default:
-                cout<<"invalid choice\n";
+    loadData<Medicine>(medFile, medPrimary, medSecondary);
+    loadData<Customer>(custFile, custPrimary, custSecondary);
+    loadData<Sales>(salesFile, salesPrimary, salesSecondary);
+
+    int mChoice;
+    do {
+        cout << "\n1. Administration | 2. Sales Operations | 0. Exit\nChoice: "; cin >> mChoice;
+        if (mChoice == 1) {
+            int sub; cout << "1. Medicines | 2. Customers: "; cin >> sub;
+            if (sub == 1) entityMenu<Medicine>(medFile, medPrimary, medSecondary, "Medicine");
+            else if (sub == 2) entityMenu<Customer>(custFile, custPrimary, custSecondary, "Customer");
         }
-        
-        file.close();
-     } else {
-        cout << "Error opening file!\n";
-        return 1;
-    }
+        else if (mChoice == 2) {
+            int sChoice;
+            do {
+                cout << "\n--- Sales Operations ---\n";
+                cout << "1. Make a Sale | 2. View Sale by ID | 0. Back\nChoice: ";
+                cin >> sChoice;
 
+                if (sChoice == 1) { 
+                    Sales s; s.input(); 
+
+
+                    if (medPrimary.count(s.getMedicineID())) {
+                        int medOffset = medPrimary[s.getMedicineID()];
+                        medFile.clear();
+                        medFile.seekg(medOffset + 9, ios::beg); 
+                        Medicine m; m.Read((ifstream&)medFile);
+
+                        if (m.getQuantity() >= s.getQuantity()) {
+                            m.setQuantity(m.getQuantity() - s.getQuantity());
+                            medFile.clear();
+                            medFile.seekp(medOffset + 9, ios::beg);
+                            m.Write((ofstream&)medFile); 
+
+                        
+                            FSales.insertRecord(s, salesFile,'S'); 
+                            cout << "Sale recorded and stock updated!\n";
+                        } else cout << "Error: Not enough stock!\n";
+                    } else cout << "Error: Medicine ID not found!\n";
+                } 
+                else if (sChoice == 2) { 
+                    int sid; cout << "Enter Sale ID: "; cin >> sid;
+                 
+                    if (salesPrimary.count(sid)) {
+                        salesFile.clear();
+                        salesFile.seekg(salesPrimary[sid] + 9, ios::beg);
+                        Sales s; s.Read((ifstream&)salesFile); s.display();
+                    } else cout << "Sale not found!\n";
+                }
+            } while (sChoice != 0);
+        }
+    } while (mChoice != 0);
+
+    medFile.close();
+    custFile.close();
+    salesFile.close();
     return 0;
 }
