@@ -26,7 +26,7 @@ void FileManager<T>::updateByID(int id, const T &newObj, fstream &file, char fil
         file.seekp(0, ios::end);
         newObj.write(file);
         offset = file.tellp();
-        int name = record.getSecondaryKey();
+        char  name[50] = record.getSecondaryKey();
         AddToPrimaryIndex(id, offset, fileChar);
         AddToSecondaryIndex(name, id, fileChar);
     }
