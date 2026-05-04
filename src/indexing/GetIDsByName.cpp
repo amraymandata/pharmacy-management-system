@@ -6,7 +6,7 @@ void GetIDsByName(char name[], vector<int>& ids, char fileChar)
     {
         case 'S':
         {
-            int low = 0, high = salesSecondaryIndex.size() - 1;
+            int low = 0, high = (int)salesSecondaryIndex.size() - 1;
             while(low <= high)
             {
                 int mid = (low + high) / 2;
@@ -25,7 +25,7 @@ void GetIDsByName(char name[], vector<int>& ids, char fileChar)
 
                     
                     temp = mid + 1;
-                    while(temp < salesSecondaryIndex.size() && strcmp(salesSecondaryIndex[temp].name, name) == 0)
+                    while(temp < (int)salesSecondaryIndex.size() && strcmp(salesSecondaryIndex[temp].name, name) == 0)
                     {
                         ids.push_back(salesSecondaryIndex[temp].id);
                         temp++;
@@ -41,7 +41,7 @@ void GetIDsByName(char name[], vector<int>& ids, char fileChar)
 
         case 'C':
         {
-            int low = 0, high = customerSecondaryIndex.size() - 1;
+            int low = 0, high = (int)customerSecondaryIndex.size() - 1;
             while(low <= high)
             {
                 int mid = (low + high) / 2;
@@ -58,7 +58,7 @@ void GetIDsByName(char name[], vector<int>& ids, char fileChar)
                     }
 
                     temp = mid + 1;
-                    while(temp < customerSecondaryIndex.size() && strcmp(customerSecondaryIndex[temp].name, name) == 0)
+                    while(temp < (int)customerSecondaryIndex.size() && strcmp(customerSecondaryIndex[temp].name, name) == 0)
                     {
                         ids.push_back(customerSecondaryIndex[temp].id);
                         temp++;
@@ -74,7 +74,7 @@ void GetIDsByName(char name[], vector<int>& ids, char fileChar)
 
         case 'M':
         {
-            int low = 0, high = medicineSecondaryIndex.size() - 1;
+            int low = 0, high = (int)medicineSecondaryIndex.size() - 1;
             while(low <= high)
             {
                 int mid = (low + high) / 2;
@@ -91,7 +91,7 @@ void GetIDsByName(char name[], vector<int>& ids, char fileChar)
                     }
 
                     temp = mid + 1;
-                    while(temp < medicineSecondaryIndex.size() && strcmp(medicineSecondaryIndex[temp].name, name) == 0)
+                    while(temp < (int)medicineSecondaryIndex.size() && strcmp(medicineSecondaryIndex[temp].name, name) == 0)
                     {
                         ids.push_back(medicineSecondaryIndex[temp].id);
                         temp++;

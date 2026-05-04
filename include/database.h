@@ -8,9 +8,9 @@ using namespace std;
 
 
 
-void writeString(ofstream& out, const string& str) ;
+void writeString(ostream& out, const string& str) ;
 
-string readString(ifstream& in);
+string readString(istream& in);
 
 class Medicine {
 private:
@@ -26,9 +26,9 @@ public:
 
     void display() ;
 
-    void Write(ofstream& out) ;
+    void Write(ostream& out) ;
 
-    void Read(ifstream& in) ;
+    void Read(istream& in) ;
 
 static int recordSize(const string& fileName, int offset);
 
@@ -72,9 +72,9 @@ public:
 
     void display();
 
-    void Write(ofstream& out) ;
+    void Write(ostream& out) ;
 
-    void Read(ifstream& in) ;
+    void Read(istream& in) ;
 
 static int recordSize(const string& fileName, int offset);   
 
@@ -112,9 +112,9 @@ private:
 public:
     void input() ;
     void display();
-    void Write(ofstream& out);
+    void Write(ostream& out);
 
-    void Read(ifstream& in) ;
+    void Read(istream& in) ;
 
 static int recordSize(const string& fileName, int offset);
     int getPrimaryKey();
