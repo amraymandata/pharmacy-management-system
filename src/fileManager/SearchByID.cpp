@@ -6,5 +6,4 @@ template <class T>
 bool FileManager<T>::searchByID(int id, int &offset , char fileChar)
 {
      
-
 }
