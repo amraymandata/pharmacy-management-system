@@ -34,29 +34,10 @@ static int recordSize(const string& fileName, int offset);
 
   int recordSize();
 
-void setMedicineID(int id);
-int getMedicineID() const;
-
-void setMedicineName(string name);
-string getMedicineName() const;
-
-void setCategory(string cat);
-string getCategory() const;
-
-void setPrice(double p);
-double getPrice() const;
-
-void setQuantity(int q);
-int getQuantity() const;
-
-void setExpiryDate(string date);
-string getExpiryDate() const;
 
     int getPrimaryKey() ;
 
     string getSecondaryKey() ;
-
-    // FIXED: removed duplicate inline getQuantity() and setQuantity() - already declared above
 };
 
 class Customer {
@@ -81,20 +62,6 @@ static int recordSize(const string& fileName, int offset);
 int recordSize();
 int getPrimaryKey(); 
     string getSecondaryKey() ;
-    void setCustomerID(int id);
-int getCustomerID() const;
-
-void setCustomerName(string name);
-string getCustomerName() const;
-
-void setPhone(string phone);
-string getPhone() const;
-
-void setAddress(string address);
-string getAddress() const;
-
-void setBalance(double b);
-double getBalance() const;
 
 };
 
@@ -120,36 +87,7 @@ static int recordSize(const string& fileName, int offset);
     int getPrimaryKey();
     string getSecondaryKey();
 
-    // FIXED: removed duplicate inline getMedicineID() and getQuantity() - already declared below
-
     int recordSize();
-void setSaleID(int id);
-int getSaleID() const;
-
-void setMedicineID(int id);
-int getMedicineID() const;
-
-void setMedicineName(string name);
-string getMedicineName() const;
-
-void setCustomerName(string name);
-string getCustomerName() const;
-
-void setQuantity(int q);
-int getQuantity() const;
-
-void setUnitPrice(double p);
-double getUnitPrice() const;
-
-void setTotalPrice(double p);
-double getTotalPrice() const;
-
-void setSaleDate(string date);
-string getSaleDate() const;
-
-
-
-    
 };
 
 

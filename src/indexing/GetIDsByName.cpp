@@ -15,7 +15,7 @@ void GetIDsByName(char name[], vector<int>& ids, char fileChar)
                 {
                     ids.push_back(salesSecondaryIndex[mid].id);
 
-                  
+                    // نروح لفوق لو فيه تكرار
                     int temp = mid - 1;
                     while(temp >= 0 && strcmp(salesSecondaryIndex[temp].name, name) == 0)
                     {
@@ -23,7 +23,7 @@ void GetIDsByName(char name[], vector<int>& ids, char fileChar)
                         temp--;
                     }
 
-                    
+                    // نروح لتحت لو فيه تكرار
                     temp = mid + 1;
                     while(temp < (int)salesSecondaryIndex.size() && strcmp(salesSecondaryIndex[temp].name, name) == 0)
                     {
