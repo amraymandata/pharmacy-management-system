@@ -11,24 +11,32 @@
 
 using namespace std;
 
-void clearInputBuffer() {
+void clearInputBuffer()
+{
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 
-bool readInteger(const string& prompt, int& value) {
-    while (true) {
+bool readInteger(const string &prompt, int &value)
+{
+    while (true)
+    {
         cout << prompt;
 
-        if (cin >> value) {
+        if (cin >> value)
+        {
             string remainingInput;
             getline(cin, remainingInput);
 
-            if (remainingInput.find_first_not_of(" \t\r") == string::npos) {
+            if (remainingInput.find_first_not_of(" \t\r") == string::npos)
+            {
                 return true;
             }
-        } else {
-            if (cin.eof()) {
+        }
+        else
+        {
+            if (cin.eof())
+            {
                 value = 0;
                 cin.clear();
                 return true;
@@ -41,13 +49,16 @@ bool readInteger(const string& prompt, int& value) {
     }
 }
 
-int readMenuChoice(const string& prompt, int minimumValue, int maximumValue) {
+int readMenuChoice(const string &prompt, int minimumValue, int maximumValue)
+{
     int choice;
 
-    while (true) {
+    while (true)
+    {
         readInteger(prompt, choice);
 
-        if (choice >= minimumValue && choice <= maximumValue) {
+        if (choice >= minimumValue && choice <= maximumValue)
+        {
             return choice;
         }
 
@@ -55,14 +66,17 @@ int readMenuChoice(const string& prompt, int minimumValue, int maximumValue) {
     }
 }
 
-string readText(const string& prompt) {
+string readText(const string &prompt)
+{
     string value;
 
-    while (true) {
+    while (true)
+    {
         cout << prompt;
         getline(cin, value);
 
-        if (!value.empty()) {
+        if (!value.empty())
+        {
             return value;
         }
 
@@ -70,26 +84,30 @@ string readText(const string& prompt) {
     }
 }
 
-bool continueOperation() {
+bool continueOperation()
+{
     cout << "\n1. Continue\n";
     cout << "0. Back\n";
 
     return readMenuChoice("Choice: ", 0, 1) == 1;
 }
 
-bool tryAgain() {
+bool tryAgain()
+{
     cout << "\n1. Try again\n";
     cout << "0. Back\n";
 
     return readMenuChoice("Choice: ", 0, 1) == 1;
 }
 
-void copyNameToArray(const string& name, char nameArr[50]) {
+void copyNameToArray(const string &name, char nameArr[50])
+{
     strncpy(nameArr, name.c_str(), 49);
     nameArr[49] = '\0';
 }
 
-string getCurrentDate() {
+string getCurrentDate()
+{
     time_t now = time(0);
     tm *ltm = localtime(&now);
     char date[11];
@@ -97,26 +115,36 @@ string getCurrentDate() {
     return string(date);
 }
 
-bool isIDUnique(int id, char fileChar, FileManager<Medicine>& FMed, FileManager<Customer>& FCust, FileManager<Sales>& FSales) {
+bool isIDUnique(int id, char fileChar, FileManager<Medicine> &FMed, FileManager<Customer> &FCust, FileManager<Sales> &FSales)
+{
     int offset;
-    switch(fileChar) {
-        case 'M': return !FMed.searchByID(id, offset, fileChar);
-        case 'C': return !FCust.searchByID(id, offset, fileChar);
-        case 'S': return !FSales.searchByID(id, offset, fileChar);
-        default: return false;
+    switch (fileChar)
+    {
+    case 'M':
+        return !FMed.searchByID(id, offset, fileChar);
+    case 'C':
+        return !FCust.searchByID(id, offset, fileChar);
+    case 'S':
+        return !FSales.searchByID(id, offset, fileChar);
+    default:
+        return false;
     }
 }
 
-vector<Medicine> searchMedicinesByName(const string& name, fstream& file, FileManager<Medicine>& fm) {
+vector<Medicine> searchMedicinesByName(const string &name, fstream &file, FileManager<Medicine> &fm)
+{
     vector<Medicine> results;
     vector<int> ids;
     char nameArr[50];
     copyNameToArray(name, nameArr);
 
-    if (fm.searchByName(nameArr, ids, 'M')) {
-        for (int id : ids) {
+    if (fm.searchByName(nameArr, ids, 'M'))
+    {
+        for (int id : ids)
+        {
             int offset;
-            if (fm.searchByID(id, offset, 'M')) {
+            if (fm.searchByID(id, offset, 'M'))
+            {
                 file.clear();
                 file.seekg(offset, ios::beg);
                 Medicine m;
@@ -128,35 +156,44 @@ vector<Medicine> searchMedicinesByName(const string& name, fstream& file, FileMa
     return results;
 }
 
-int chooseMedicineFromList(const vector<Medicine>& medicines) {
-    if (medicines.empty()) return -1;
-    
+int chooseMedicineFromList(const vector<Medicine> &medicines)
+{
+    if (medicines.empty())
+        return -1;
+
     cout << "\nAvailable medicines:\n";
-    for (size_t i = 0; i < medicines.size(); ++i) {
+    for (size_t i = 0; i < medicines.size(); ++i)
+    {
         cout << (i + 1) << ". ";
         medicines[i].display();
     }
-    
+
     int choice;
-    while (true) {
+    while (true)
+    {
         readInteger("Choose medicine by number (1-" + to_string(medicines.size()) + "): ", choice);
-        if (choice >= 1 && choice <= (int)medicines.size()) {
+        if (choice >= 1 && choice <= (int)medicines.size())
+        {
             return medicines[choice - 1].getMedicineID();
         }
         cout << "Invalid choice. Try again.\n";
     }
 }
 
-vector<Customer> searchCustomersByName(const string& name, fstream& file, FileManager<Customer>& fm) {
+vector<Customer> searchCustomersByName(const string &name, fstream &file, FileManager<Customer> &fm)
+{
     vector<Customer> results;
     vector<int> ids;
     char nameArr[50];
     copyNameToArray(name, nameArr);
 
-    if (fm.searchByName(nameArr, ids, 'C')) {
-        for (int id : ids) {
+    if (fm.searchByName(nameArr, ids, 'C'))
+    {
+        for (int id : ids)
+        {
             int offset;
-            if (fm.searchByID(id, offset, 'C')) {
+            if (fm.searchByID(id, offset, 'C'))
+            {
                 file.clear();
                 file.seekg(offset, ios::beg);
                 Customer c;
@@ -168,26 +205,32 @@ vector<Customer> searchCustomersByName(const string& name, fstream& file, FileMa
     return results;
 }
 
-int chooseCustomerFromList(const vector<Customer>& customers) {
-    if (customers.empty()) return -1;
-    
+int chooseCustomerFromList(const vector<Customer> &customers)
+{
+    if (customers.empty())
+        return -1;
+
     cout << "\nMatching customers:\n";
-    for (size_t i = 0; i < customers.size(); ++i) {
+    for (size_t i = 0; i < customers.size(); ++i)
+    {
         cout << (i + 1) << ". ";
         customers[i].display();
     }
-    
+
     int choice;
-    while (true) {
+    while (true)
+    {
         readInteger("Choose customer by number (1-" + to_string(customers.size()) + "): ", choice);
-        if (choice >= 1 && choice <= (int)customers.size()) {
+        if (choice >= 1 && choice <= (int)customers.size())
+        {
             return customers[choice - 1].getCustomerID();
         }
         cout << "Invalid choice. Try again.\n";
     }
 }
 
-Customer createNewCustomer(int id, FileManager<Customer>& fm, fstream& file) {
+Customer createNewCustomer(int id, FileManager<Customer> &fm, fstream &file)
+{
     Customer c;
     c.setCustomerID(id);
     cout << "Enter customer details:\n";
@@ -201,30 +244,37 @@ Customer createNewCustomer(int id, FileManager<Customer>& fm, fstream& file) {
     return c;
 }
 
-void preserveUpdateByIdFields(Medicine& record, const Medicine& oldRecord) {
+void preserveUpdateByIdFields(Medicine &record, const Medicine &oldRecord)
+{
     record.setMedicineID(oldRecord.getMedicineID());
 }
 
-void preserveUpdateByIdFields(Customer& record, const Customer& oldRecord) {
+void preserveUpdateByIdFields(Customer &record, const Customer &oldRecord)
+{
     record.setCustomerID(oldRecord.getCustomerID());
 }
 
-void preserveUpdateByNameFields(Medicine& record, const Medicine& oldRecord) {
+void preserveUpdateByNameFields(Medicine &record, const Medicine &oldRecord)
+{
     record.setMedicineID(oldRecord.getMedicineID());
     record.setMedicineName(oldRecord.getMedicineName());
 }
 
-void preserveUpdateByNameFields(Customer& record, const Customer& oldRecord) {
+void preserveUpdateByNameFields(Customer &record, const Customer &oldRecord)
+{
     record.setCustomerID(oldRecord.getCustomerID());
     record.setCustomerName(oldRecord.getCustomerName());
 }
 
 template <typename T>
-void readRecordInput(T& record) {
-    while (true) {
+void readRecordInput(T &record)
+{
+    while (true)
+    {
         record.input();
 
-        if (!cin.fail()) {
+        if (!cin.fail())
+        {
             return;
         }
 
@@ -234,20 +284,22 @@ void readRecordInput(T& record) {
 }
 
 template <typename T>
-void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
+void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
+{
     int choice;
-    string title ;
+    string title;
     switch (fileChar)
     {
     case 'C':
         title = "Customer";
         break;
-    
+
     case 'M':
         title = "Medicine";
         break;
     }
-    do {
+    do
+    {
         cout << "\n--- " << title << " Management ---\n";
         cout << "1. Add\n";
         cout << "2. Search\n";
@@ -259,16 +311,19 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
 
         choice = readMenuChoice("Choice: ", 0, 6);
 
-        if (choice == 1) {
+        if (choice == 1)
+        {
             bool condition = true;
 
-            while (condition) {
+            while (condition)
+            {
                 T record;
                 readRecordInput(record);
 
                 int id = record.getPrimaryKey();
                 int offset;
-                if (fm.searchByID(id, offset, fileChar)) {
+                if (fm.searchByID(id, offset, fileChar))
+                {
                     cout << "ID already exists. Try again.\n";
                     condition = tryAgain();
                     continue;
@@ -279,10 +334,13 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
 
                 condition = continueOperation();
             }
-        } else if (choice == 2) {
+        }
+        else if (choice == 2)
+        {
             int sub;
 
-            do {
+            do
+            {
                 cout << "\n--- " << title << " Search ---\n";
                 cout << "1. By ID\n";
                 cout << "2. By Name\n";
@@ -290,16 +348,19 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
 
                 sub = readMenuChoice("Choice: ", 0, 2);
 
-                if (sub == 1) {
+                if (sub == 1)
+                {
                     bool condition = true;
 
-                    while (condition) {
+                    while (condition)
+                    {
                         int id;
                         int offset;
 
                         readInteger("Enter ID: ", id);
 
-                        if (fm.searchByID(id, offset, fileChar)) {
+                        if (fm.searchByID(id, offset, fileChar))
+                        {
                             file.clear();
                             file.seekg(offset, ios::beg);
 
@@ -308,15 +369,20 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
                             record.display();
 
                             condition = continueOperation();
-                        } else {
+                        }
+                        else
+                        {
                             cout << "Record not found\n";
                             condition = tryAgain();
                         }
                     }
-                } else if (sub == 2) {
+                }
+                else if (sub == 2)
+                {
                     bool condition = true;
 
-                    while (condition) {
+                    while (condition)
+                    {
                         string name = readText("Enter Name: ");
                         vector<int> ids;
                         char nameArr[50];
@@ -324,11 +390,14 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
 
                         copyNameToArray(name, nameArr);
 
-                        if (fm.searchByName(nameArr, ids, fileChar)) {
-                            for (int id : ids) {
+                        if (fm.searchByName(nameArr, ids, fileChar))
+                        {
+                            for (int id : ids)
+                            {
                                 int offset;
 
-                                if (fm.searchByID(id, offset, fileChar)) {
+                                if (fm.searchByID(id, offset, fileChar))
+                                {
                                     file.clear();
                                     file.seekg(offset, ios::beg);
 
@@ -342,19 +411,25 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
                             }
                         }
 
-                        if (recordFound) {
+                        if (recordFound)
+                        {
                             condition = continueOperation();
-                        } else {
+                        }
+                        else
+                        {
                             cout << "Record not found\n";
                             condition = tryAgain();
                         }
                     }
                 }
             } while (sub != 0);
-        } else if (choice == 3) {
+        }
+        else if (choice == 3)
+        {
             int sub;
 
-            do {
+            do
+            {
                 cout << "\n--- " << title << " Delete ---\n";
                 cout << "1. By ID\n";
                 cout << "2. By Name\n";
@@ -362,51 +437,65 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
 
                 sub = readMenuChoice("Choice: ", 0, 2);
 
-                if (sub == 1) {
+                if (sub == 1)
+                {
                     bool condition = true;
 
-                    while (condition) {
+                    while (condition)
+                    {
                         int id;
                         int offset;
 
                         readInteger("Enter ID to delete: ", id);
 
-                        if (fm.searchByID(id, offset, fileChar)) {
+                        if (fm.searchByID(id, offset, fileChar))
+                        {
                             fm.deleteByID(id, file, fileChar);
                             cout << "Record deleted successfully.\n";
 
                             condition = continueOperation();
-                        } else {
+                        }
+                        else
+                        {
                             cout << "Record not found\n";
                             condition = tryAgain();
                         }
                     }
-                } else if (sub == 2) {
+                }
+                else if (sub == 2)
+                {
                     bool condition = true;
 
-                    while (condition) {
+                    while (condition)
+                    {
                         string name = readText("Enter Name to delete: ");
                         vector<int> ids;
                         char nameArr[50];
 
                         copyNameToArray(name, nameArr);
 
-                        if (fm.searchByName(nameArr, ids, fileChar)) {
+                        if (fm.searchByName(nameArr, ids, fileChar))
+                        {
                             fm.deleteByName(nameArr, file, fileChar);
                             cout << "Record deleted successfully.\n";
 
                             condition = continueOperation();
-                        } else {
+                        }
+                        else
+                        {
                             cout << "Record not found\n";
                             condition = tryAgain();
                         }
                     }
                 }
             } while (sub != 0);
-        } else if (choice == 4) {
+        }
+        else if (choice == 4)
+        {
             int sub;
 
-            do {
+            do
+            {
                 cout << "\n--- " << title << " Update ---\n";
                 cout << "1. By ID\n";
                 cout << "2. By Name\n";
@@ -414,16 +503,19 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
 
                 sub = readMenuChoice("Choice: ", 0, 2);
 
-                if (sub == 1) {
+                if (sub == 1)
+                {
                     bool condition = true;
 
-                    while (condition) {
+                    while (condition)
+                    {
                         int id;
                         int offset;
 
                         readInteger("Enter ID to update: ", id);
 
-                        if (fm.searchByID(id, offset, fileChar)) {
+                        if (fm.searchByID(id, offset, fileChar))
+                        {
                             file.clear();
                             file.seekg(offset, ios::beg);
 
@@ -436,9 +528,12 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
                             T record;
                             readRecordInput(record);
 
-                            if constexpr (std::is_same<T, Medicine>::value) {
+                            if constexpr (std::is_same<T, Medicine>::value)
+                            {
                                 preserveUpdateByIdFields(record, oldRecord);
-                            } else if constexpr (std::is_same<T, Customer>::value) {
+                            }
+                            else if constexpr (std::is_same<T, Customer>::value)
+                            {
                                 preserveUpdateByIdFields(record, oldRecord);
                             }
 
@@ -446,15 +541,20 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
                             cout << "Record updated successfully.\n";
 
                             condition = continueOperation();
-                        } else {
+                        }
+                        else
+                        {
                             cout << "Record not found\n";
                             condition = tryAgain();
                         }
                     }
-                } else if (sub == 2) {
+                }
+                else if (sub == 2)
+                {
                     bool condition = true;
 
-                    while (condition) {
+                    while (condition)
+                    {
                         string name = readText("Enter Name to update: ");
                         vector<int> ids;
                         char nameArr[50];
@@ -462,13 +562,16 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
 
                         copyNameToArray(name, nameArr);
 
-                        if (fm.searchByName(nameArr, ids, fileChar)) {
+                        if (fm.searchByName(nameArr, ids, fileChar))
+                        {
                             cout << "\nCurrent Record(s):\n";
 
-                            for (int id : ids) {
+                            for (int id : ids)
+                            {
                                 int offset;
 
-                                if (fm.searchByID(id, offset, fileChar)) {
+                                if (fm.searchByID(id, offset, fileChar))
+                                {
                                     file.clear();
                                     file.seekg(offset, ios::beg);
 
@@ -482,14 +585,17 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
                             }
                         }
 
-                        if (recordFound) {
+                        if (recordFound)
+                        {
                             cout << "Enter updated record data:\n";
                             T record;
                             readRecordInput(record);
 
-                            for (int id : ids) {
+                            for (int id : ids)
+                            {
                                 int offset;
-                                if (fm.searchByID(id, offset, fileChar)) {
+                                if (fm.searchByID(id, offset, fileChar))
+                                {
                                     file.clear();
                                     file.seekg(offset, ios::beg);
 
@@ -497,9 +603,12 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
                                     oldRecord.Read(file);
 
                                     T updatedRecord = record;
-                                    if constexpr (std::is_same<T, Medicine>::value) {
+                                    if constexpr (std::is_same<T, Medicine>::value)
+                                    {
                                         preserveUpdateByNameFields(updatedRecord, oldRecord);
-                                    } else if constexpr (std::is_same<T, Customer>::value) {
+                                    }
+                                    else if constexpr (std::is_same<T, Customer>::value)
+                                    {
                                         preserveUpdateByNameFields(updatedRecord, oldRecord);
                                     }
 
@@ -509,32 +618,46 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
                             cout << "Record updated successfully.\n";
 
                             condition = continueOperation();
-                        } else {
+                        }
+                        else
+                        {
                             cout << "Record not found\n";
                             condition = tryAgain();
                         }
                     }
                 }
             } while (sub != 0);
-        } else if (choice == 5) {
+        }
+        else if (choice == 5)
+        {
             bool condition = true;
 
-            while (condition) {
+            while (condition)
+            {
                 cout << "\n--- Displaying All " << title << " Records ---\n";
 
-                vector<PrimaryIndex>* currentVector;
-                if (title == "Medicine") {
+                vector<PrimaryIndex> *currentVector;
+                if (title == "Medicine")
+                {
                     currentVector = &medicinePrimaryIndex;
-                } else if (title == "Customer") {
+                }
+                else if (title == "Customer")
+                {
                     currentVector = &customerPrimaryIndex;
-                } else {
+                }
+                else
+                {
                     currentVector = &salesPrimaryIndex;
                 }
 
-                if (currentVector->empty()) {
+                if (currentVector->empty())
+                {
                     cout << "No records found in the system.\n";
-                } else {
-                    for (const auto& entry : *currentVector) {
+                }
+                else
+                {
+                    for (const auto &entry : *currentVector)
+                    {
                         file.clear();
                         file.seekg(entry.offset, ios::beg);
 
@@ -547,10 +670,13 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
 
                 condition = continueOperation();
             }
-        } else if (choice == 6) {
+        }
+        else if (choice == 6)
+        {
             bool condition = true;
 
-            while (condition) {
+            while (condition)
+            {
                 cout << "\n--- Displaying Top 5 " << title << " Records ---\n";
                 file.clear();
                 file.seekg(sizeof(int), ios::beg);
@@ -558,18 +684,22 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
                 int count = 0;
                 char mark;
 
-                while (count < 5 && file.read(&mark, sizeof(char))) {
-                    if (mark == '*') {
+                while (count < 5 && file.read(&mark, sizeof(char)))
+                {
+                    if (mark == '*')
+                    {
                         int next = -1;
                         int recSize = 0;
 
-                        if (!file.read((char*)&next, sizeof(int)) ||
-                            !file.read((char*)&recSize, sizeof(int))) {
+                        if (!file.read((char *)&next, sizeof(int)) ||
+                            !file.read((char *)&recSize, sizeof(int)))
+                        {
                             break;
                         }
 
                         int consumed = (int)(sizeof(char) + sizeof(int) + sizeof(int));
-                        if (recSize > consumed) {
+                        if (recSize > consumed)
+                        {
                             file.seekg(recSize - consumed, ios::cur);
                         }
                         continue;
@@ -589,7 +719,8 @@ void entityMenu(fstream& file, char fileChar, FileManager<T>& fm) {
     } while (choice != 0);
 }
 
-int main() {
+int main()
+{
     loadAllIndexes();
 
     fstream medFile("data/medicine.dat", ios::in | ios::out | ios::binary);
@@ -598,26 +729,29 @@ int main() {
 
     int header = -1;
 
-    if (!medFile) {
+    if (!medFile)
+    {
         medFile.clear();
         medFile.open("data/medicine.dat", ios::out | ios::binary);
-        medFile.write((char*)&header, sizeof(int));
+        medFile.write((char *)&header, sizeof(int));
         medFile.close();
         medFile.open("data/medicine.dat", ios::in | ios::out | ios::binary);
     }
 
-    if (!custFile) {
+    if (!custFile)
+    {
         custFile.clear();
         custFile.open("data/customer.dat", ios::out | ios::binary);
-        custFile.write((char*)&header, sizeof(int));
+        custFile.write((char *)&header, sizeof(int));
         custFile.close();
         custFile.open("data/customer.dat", ios::in | ios::out | ios::binary);
     }
 
-    if (!salesFile) {
+    if (!salesFile)
+    {
         salesFile.clear();
         salesFile.open("data/sales.dat", ios::out | ios::binary);
-        salesFile.write((char*)&header, sizeof(int));
+        salesFile.write((char *)&header, sizeof(int));
         salesFile.close();
         salesFile.open("data/sales.dat", ios::in | ios::out | ios::binary);
     }
@@ -628,7 +762,8 @@ int main() {
 
     int mChoice;
 
-    do {
+    do
+    {
         cout << "\n--- Main Menu ---\n";
         cout << "1. Administration\n";
         cout << "2. Sales Operations\n";
@@ -636,10 +771,12 @@ int main() {
 
         mChoice = readMenuChoice("Choice: ", 0, 2);
 
-        if (mChoice == 1) {
+        if (mChoice == 1)
+        {
             int sub;
 
-            do {
+            do
+            {
                 cout << "\n--- Administration ---\n";
                 cout << "1. Medicines\n";
                 cout << "2. Customers\n";
@@ -647,16 +784,22 @@ int main() {
 
                 sub = readMenuChoice("Choice: ", 0, 2);
 
-                if (sub == 1) {
+                if (sub == 1)
+                {
                     entityMenu<Medicine>(medFile, 'M', FMed);
-                } else if (sub == 2) {
+                }
+                else if (sub == 2)
+                {
                     entityMenu<Customer>(custFile, 'C', FCust);
                 }
             } while (sub != 0);
-        } else if (mChoice == 2) {
+        }
+        else if (mChoice == 2)
+        {
             int sChoice;
 
-            do {
+            do
+            {
                 cout << "\n--- Sales Operations ---\n";
                 cout << "1. Make a Sale\n";
                 cout << "2. View Sale by ID\n";
@@ -664,74 +807,85 @@ int main() {
 
                 sChoice = readMenuChoice("Choice: ", 0, 2);
 
-                if (sChoice == 1) {
+                if (sChoice == 1)
+                {
                     bool condition = true;
 
-                    while (condition) {
+                    while (condition)
+                    {
                         // 1. SEARCH MEDICINE BY NAME
                         string medName = readText("Enter Medicine Name: ");
                         vector<Medicine> medicines = searchMedicinesByName(medName, medFile, FMed);
-                        
-                        if (medicines.empty()) {
+
+                        if (medicines.empty())
+                        {
                             cout << "Medicine not found.\n";
                             condition = tryAgain();
                             continue;
                         }
-                        
+
                         // Display medicines with ID, Name, Category, Price, Quantity
                         cout << "\nMatching medicines:\n";
                         cout << "ID\tName\t\tCategory\tPrice\tQuantity\n";
                         cout << "--------------------------------------------------\n";
-                        for (const auto& med : medicines) {
-                            cout << med.getMedicineID() << "\t" 
-                                 << med.getMedicineName() << "\t\t" 
-                                 << med.getCategory() << "\t" 
-                                 << med.getPrice() << "\t" 
+                        for (const auto &med : medicines)
+                        {
+                            cout << med.getMedicineID() << "\t"
+                                 << med.getMedicineName() << "\t\t"
+                                 << med.getCategory() << "\t"
+                                 << med.getPrice() << "\t"
                                  << med.getQuantity() << "\n";
                         }
-                        
+
                         int chosenMedID = chooseMedicineFromList(medicines);
-                        if (chosenMedID == -1) {
+                        if (chosenMedID == -1)
+                        {
                             condition = tryAgain();
                             continue;
                         }
-                        
+
                         // 2. VALIDATE MEDICINE ID
                         int medOffset = GetOffset(chosenMedID, 'M');
-                        if (medOffset == -1) {
+                        if (medOffset == -1)
+                        {
                             cout << "Medicine ID validation failed.\n";
                             condition = tryAgain();
                             continue;
                         }
-                        
+
                         medFile.clear();
                         medFile.seekg(medOffset, ios::beg);
                         Medicine selectedMed;
                         selectedMed.Read(medFile);
-                        
+
                         // 3. QUANTITY CHECK
                         int quantity;
-                        while (true) {
+                        while (true)
+                        {
                             readInteger("Enter quantity: ", quantity);
-                            if (quantity > 0 && quantity <= selectedMed.getQuantity()) {
+                            if (quantity > 0 && quantity <= selectedMed.getQuantity())
+                            {
                                 break;
                             }
                             cout << "Invalid quantity. Available: " << selectedMed.getQuantity() << "\n";
                         }
-                        
+
                         // 4. CUSTOMER HANDLING
                         string custName = readText("Enter Customer Name: ");
                         vector<Customer> customers = searchCustomersByName(custName, custFile, FCust);
-                        
+
                         int chosenCustID;
                         Customer selectedCust;
-                        
-                        if (customers.empty()) {
+
+                        if (customers.empty())
+                        {
                             // Create new customer
                             int newCustID;
-                            while (true) {
+                            while (true)
+                            {
                                 readInteger("Customer not found. Enter new Customer ID: ", newCustID);
-                                if (isIDUnique(newCustID, 'C', FMed, FCust, FSales)) {
+                                if (isIDUnique(newCustID, 'C', FMed, FCust, FSales))
+                                {
                                     break;
                                 }
                                 cout << "ID already exists. Try again.\n";
@@ -739,43 +893,51 @@ int main() {
                             selectedCust = createNewCustomer(newCustID, FCust, custFile);
                             FCust.insertRecord(selectedCust, custFile, 'C');
                             chosenCustID = newCustID;
-                        } else if (customers.size() == 1) {
+                        }
+                        else if (customers.size() == 1)
+                        {
                             chosenCustID = customers[0].getCustomerID();
                             selectedCust = customers[0];
-                        } else {
+                        }
+                        else
+                        {
                             // Display customers with ID, Name, Phone
                             cout << "\nMatching customers:\n";
                             cout << "ID\tName\t\tPhone\n";
                             cout << "----------------------------\n";
-                            for (const auto& cust : customers) {
-                                cout << cust.getCustomerID() << "\t" 
-                                     << cust.getCustomerName() << "\t\t" 
+                            for (const auto &cust : customers)
+                            {
+                                cout << cust.getCustomerID() << "\t"
+                                     << cust.getCustomerName() << "\t\t"
                                      << cust.getPhone() << "\n";
                             }
                             chosenCustID = chooseCustomerFromList(customers);
                             // Find the selected customer
-                            for (const auto& cust : customers) {
-                                if (cust.getCustomerID() == chosenCustID) {
+                            for (const auto &cust : customers)
+                            {
+                                if (cust.getCustomerID() == chosenCustID)
+                                {
                                     selectedCust = cust;
                                     break;
                                 }
                             }
                         }
-                        
+
                         // 5. CALCULATIONS
                         double unitPrice = selectedMed.getPrice();
                         double totalPrice = quantity * unitPrice;
-                        
+
                         // 6. UPDATE SYSTEM
                         // Update Medicine quantity
                         selectedMed.setQuantity(selectedMed.getQuantity() - quantity);
                         medFile.clear();
                         medFile.seekp(medOffset, ios::beg);
                         selectedMed.Write(medFile);
-                        
+
                         // Update Customer balance
                         int custOffset = GetOffset(chosenCustID, 'C');
-                        if (custOffset != -1) {
+                        if (custOffset != -1)
+                        {
                             custFile.clear();
                             custFile.seekg(custOffset, ios::beg);
                             Customer tempCust;
@@ -785,17 +947,19 @@ int main() {
                             custFile.seekp(custOffset, ios::beg);
                             tempCust.Write(custFile);
                         }
-                        
+
                         // Create and insert Sales record
                         int saleID;
-                        while (true) {
+                        while (true)
+                        {
                             readInteger("Enter Sale ID: ", saleID);
-                            if (isIDUnique(saleID, 'S', FMed, FCust, FSales)) {
+                            if (isIDUnique(saleID, 'S', FMed, FCust, FSales))
+                            {
                                 break;
                             }
                             cout << "Sale ID already exists. Try again.\n";
                         }
-                        
+
                         Sales sale;
                         sale.setSaleID(saleID);
                         sale.setMedicineID(chosenMedID);
@@ -805,28 +969,32 @@ int main() {
                         sale.setUnitPrice(unitPrice);
                         sale.setTotalPrice(totalPrice);
                         sale.setSaleDate(getCurrentDate());
-                        
+
                         FSales.insertRecord(sale, salesFile, 'S');
-                        
+
                         // 9. OUTPUT
                         cout << "\nSale completed successfully!\n";
                         cout << "Medicine: " << selectedMed.getMedicineName() << "\n";
                         cout << "Quantity: " << quantity << "\n";
                         cout << "Total Price: $" << totalPrice << "\n";
                         cout << "Customer Balance: $" << (selectedCust.getBalance() + totalPrice) << "\n";
-                        
+
                         condition = continueOperation();
                     }
-                } else if (sChoice == 2) {
+                }
+                else if (sChoice == 2)
+                {
                     bool condition = true;
 
-                    while (condition) {
+                    while (condition)
+                    {
                         int sid;
                         int offset;
 
                         readInteger("Enter Sale ID: ", sid);
 
-                        if (FSales.searchByID(sid, offset, 'S')) {
+                        if (FSales.searchByID(sid, offset, 'S'))
+                        {
                             salesFile.clear();
                             salesFile.seekg(offset, ios::beg);
 
@@ -835,7 +1003,9 @@ int main() {
                             s.display();
 
                             condition = continueOperation();
-                        } else {
+                        }
+                        else
+                        {
                             cout << "Record not found\n";
                             condition = tryAgain();
                         }
@@ -848,7 +1018,6 @@ int main() {
     medFile.close();
     custFile.close();
     salesFile.close();
-
     saveAllIndexes();
     return 0;
 }
