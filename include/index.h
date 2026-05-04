@@ -19,7 +19,7 @@ using namespace std;
 	void AddToPrimaryIndex(int id, int offset, char fileChar);
 	int GetOffset(int id, char fileChar);
 	
-
+bool checkflag=false;
 
 struct PrimaryIndex {
 	int id , offset;

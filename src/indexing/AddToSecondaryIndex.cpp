@@ -3,6 +3,7 @@
 
 void AddToSecondaryIndex(char name[], int id, char fileChar)
 {
+    checkflag=true;
     switch(fileChar)
     {
         case 'S':

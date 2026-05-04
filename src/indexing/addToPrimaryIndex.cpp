@@ -3,6 +3,7 @@
 
 void AddToPrimaryIndex(int id, int offset, char fileChar)
 {
+    checkflag=true;
     switch(fileChar)
     {
         case 'S':
