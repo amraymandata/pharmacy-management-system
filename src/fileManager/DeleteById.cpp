@@ -17,23 +17,43 @@ void FileManager<T>::deleteByID(int ID, fstream &file, char fileChar)
     string fileName;
 
     if (fileChar == 'M')
-        fileName = "../../data/medicine.dat";
+        fileName = "data/medicine.dat";
     else if (fileChar == 'C')
-        fileName = "../../data/customer.dat";
+        fileName = "data/customer.dat";
     else if (fileChar == 'S')
-        fileName = "../../data/sales.dat";
+        fileName = "data/sales.dat";
     else
     {
         cout << "Invalid file type\n";
         return;
     }
 
-    int header;
+    file.clear();
+    file.seekg(0, ios::end);
+    streampos fileEnd = file.tellg();
+    if (fileEnd == streampos(-1) || offset < (int)sizeof(int) || static_cast<streamoff>(offset) >= fileEnd)
+    {
+        cout << "Invalid file offset\n";
+        return;
+    }
+
+    int header = -1;
+    file.clear();
     file.seekg(0, ios::beg);
-    file.read((char *)&header, sizeof(header));
+    if (!file.read((char *)&header, sizeof(header)))
+    {
+        cout << "Invalid file header\n";
+        return;
+    }
 
     int recSize = T::recordSize(fileName, offset);
+    if (recSize <= 0)
+    {
+        cout << "Invalid record size\n";
+        return;
+    }
 
+    file.clear();
     file.seekp(offset, ios::beg);
 
     char mark = '*';
