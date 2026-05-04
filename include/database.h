@@ -56,7 +56,7 @@ string getExpiryDate();
 
     string getSecondaryKey() ;
 
-    int getQuantity() { return Quantity; }
+   
 
     void setQuantity(int q) { Quantity = q; }
 };
@@ -121,9 +121,6 @@ public:
 static int recordSize(const string& fileName, int offset);
     int getPrimaryKey();
     string getSecondaryKey();
-
-    int getMedicineID() { return MedicineID; }
-    int getQuantity() { return Quantity; }
 
     int recordSize();
 void setSaleID(int id);

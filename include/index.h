@@ -59,4 +59,4 @@ void saveAllIndexes();
 
 void loadAllIndexes();
 
-#endif INDEX_H
+#endif
