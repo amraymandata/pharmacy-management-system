@@ -4,6 +4,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include <cstring>
 
 using namespace std;
 
@@ -25,7 +26,7 @@ void entityMenu(fstream& file, char fileChar, string title, FileManager<T>& fm) 
         do{ 
             int id; cout << "Enter ID: "; cin >> id;
             int offset;
-          if(searchByID(id, offset, fileChar)) {
+          if(fm.searchByID(id, offset, fileChar)) {
                 file.clear();
                 file.seekg(offset , ios::beg);
                 T record; record.Read((ifstream&)file); 
@@ -44,10 +45,14 @@ void entityMenu(fstream& file, char fileChar, string title, FileManager<T>& fm) 
         do{
 
             string name; cout << "Enter Name: "; cin >> name;
-            if(searchByName(name, ids, fileChar)) {
+            vector<int> ids;
+            char nameArr[50];
+            strncpy(nameArr, name.c_str(), 49);
+            nameArr[49] = '\0';
+            if(fm.searchByName(nameArr, ids, fileChar)) {
                 for (int id : ids) {
                     int offset;
-                    if (searchByID(id, offset, fileChar)) {
+                    if (fm.searchByID(id, offset, fileChar)) {
                         file.clear();
                         file.seekg(offset, ios::beg);
                         T record; record.Read((ifstream&)file);
@@ -62,7 +67,8 @@ void entityMenu(fstream& file, char fileChar, string title, FileManager<T>& fm) 
         }
         else if (choice == 4) {
             int id; cout << "Enter ID to delete: "; cin >> id;
-            if(searchByID(id, offset, fileChar)) {
+            int offset;
+            if(fm.searchByID(id, offset, fileChar)) {
                 fm.deleteByID(id, file, fileChar);
                 cout << "Record Deleted.\n";
             } else cout << "Not Found!\n";
@@ -201,7 +207,7 @@ int main() {
             
             if (offset != -1) {
                 salesFile.clear();
-                salesFile.seekg(offset + 9, ios::beg);
+                salesFile.seekg(offset , ios::beg);
                 Sales s; s.Read((ifstream&)salesFile);
                 s.display();
             } else {

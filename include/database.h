@@ -56,9 +56,7 @@ string getExpiryDate();
 
     string getSecondaryKey() ;
 
-   
-
-    void setQuantity(int q) { Quantity = q; }
+    // FIXED: removed duplicate inline getQuantity() and setQuantity() - already declared above
 };
 
 class Customer {
@@ -121,6 +119,8 @@ public:
 static int recordSize(const string& fileName, int offset);
     int getPrimaryKey();
     string getSecondaryKey();
+
+    // FIXED: removed duplicate inline getMedicineID() and getQuantity() - already declared below
 
     int recordSize();
 void setSaleID(int id);

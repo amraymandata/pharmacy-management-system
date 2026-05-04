@@ -103,9 +103,7 @@ int Sales::recordSize(const string& fileName, int offset) {
     int  Sales ::getPrimaryKey() { return SaleID; }
     string  Sales :: getSecondaryKey() { return CustomerName; }
 
-void Sales::setQuantity(int q) {
-    Quantity = q;
-}
+// FIXED: removed duplicate Sales::setQuantity (already defined below)
 void Sales::setSaleID(int id) {
     SaleID = id;
 }
