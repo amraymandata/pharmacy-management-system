@@ -5,7 +5,7 @@
 
 // FIXED: removed wrong forward declarations - already in index.h with correct signatures
 template <typename T>
-void FileManager<T>::insertRecord(const T &record, fstream &file  , char fileChar)
+void FileManager<T>::insertRecord(const T &record, fstream &file, char fileChar)
 {
     int header = -1;
 
@@ -18,7 +18,7 @@ void FileManager<T>::insertRecord(const T &record, fstream &file  , char fileCha
         file.write((char *)&header, sizeof(header));
     }
 
-    int newSize = const_cast<T&>(record).recordSize(); // FIXED: const_cast to call non-const recordSize()
+    int newSize = const_cast<T &>(record).recordSize(); // FIXED: const_cast to call non-const recordSize()
     if (newSize <= 0)
     {
         cout << "Invalid record size\n";
@@ -73,7 +73,7 @@ void FileManager<T>::insertRecord(const T &record, fstream &file  , char fileCha
         {
             file.clear();
             file.seekp(curr, ios::beg);
-            const_cast<T&>(record).Write(file); // FIXED: write -> Write, const_cast
+            const_cast<T &>(record).Write(file); // FIXED: write -> Write, const_cast
             if (prev == -1)
             {
                 file.seekp(0, ios::beg);
@@ -84,13 +84,13 @@ void FileManager<T>::insertRecord(const T &record, fstream &file  , char fileCha
                 file.seekp(prev + 1, ios::beg);
                 file.write((char *)&next, sizeof(next));
             }
-            int id = const_cast<T&>(record).getPrimaryKey(); // FIXED: const_cast
-            string nameStr = const_cast<T&>(record).getSecondaryKey(); // FIXED: changed int to string
-            char name[50]; // FIXED: proper char array conversion
-            strncpy(name, nameStr.c_str(), 49); // FIXED
-            name[49] = '\0'; // FIXED
-            AddToPrimaryIndex(id, curr ,fileChar);
-            AddToSecondaryIndex(name, id , fileChar);
+            int id = const_cast<T &>(record).getPrimaryKey();           // FIXED: const_cast
+            string nameStr = const_cast<T &>(record).getSecondaryKey(); // FIXED: changed int to string
+            char name[50];                                              // FIXED: proper char array conversion
+            strncpy(name, nameStr.c_str(), 49);                         // FIXED
+            name[49] = '\0';                                            // FIXED
+            AddToPrimaryIndex(id, curr, fileChar);
+            AddToSecondaryIndex(name, id, fileChar);
             return;
         }
 
@@ -114,13 +114,13 @@ void FileManager<T>::insertRecord(const T &record, fstream &file  , char fileCha
         return;
     }
 
-    int offset  = (int)offsetPosition; // FIXED: moved offset before Write so it captures start position
-    const_cast<T&>(record).Write(file); // FIXED: write -> Write, const_cast
-    int id = const_cast<T&>(record).getPrimaryKey(); // FIXED: const_cast
-    string nameStr = const_cast<T&>(record).getSecondaryKey(); // FIXED: type string not char[50]
-    char name[50]; // FIXED: proper char array
-    strncpy(name, nameStr.c_str(), 49); // FIXED
-    name[49] = '\0'; // FIXED
-    AddToPrimaryIndex(id, offset , fileChar);
-    AddToSecondaryIndex(name, id , fileChar);
+    int offset = (int)offsetPosition;                           // FIXED: moved offset before Write so it captures start position
+    const_cast<T &>(record).Write(file);                        // FIXED: write -> Write, const_cast
+    int id = const_cast<T &>(record).getPrimaryKey();           // FIXED: const_cast
+    string nameStr = const_cast<T &>(record).getSecondaryKey(); // FIXED: type string not char[50]
+    char name[50];                                              // FIXED: proper char array
+    strncpy(name, nameStr.c_str(), 49);                         // FIXED
+    name[49] = '\0';                                            // FIXED
+    AddToPrimaryIndex(id, offset, fileChar);
+    AddToSecondaryIndex(name, id, fileChar);
 }
