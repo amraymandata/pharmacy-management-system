@@ -70,7 +70,7 @@ void Customer ::input()
         cout << "Enter Balance: "; cin >> Balance;
 }
 
-void Customer ::display()
+void Customer ::display() const
 {
     cout << "ID: " << CustomerID << "\nName: " << CustomerName
          << "\nPhone: " << Phone << "\nAddress: " << Address
@@ -97,48 +97,32 @@ void Customer ::Read(istream &in)
 
 int Customer::recordSize(const string& fileName, int offset) {
     ifstream in(fileName, ios::binary);
-    if (!in || offset < 0) return -1;
-
-    const int maxStringLength = 10000;
-
-    in.seekg(0, ios::end);
-    streampos endPosition = in.tellg();
-    if (endPosition == streampos(-1) || static_cast<streamoff>(offset) >= endPosition) return -1;
 
     in.seekg(offset);
-    if (!in) return -1;
 
     int total = 0, len;
 
     // CustomerID
     in.seekg(sizeof(int), ios::cur);
-    if (!in) return -1;
     total += sizeof(int);
 
     // CustomerName
-    if (!in.read((char*)&len, sizeof(int)) || len < 0 || len > maxStringLength) return -1;
-    if (in.tellg() == streampos(-1) || static_cast<streamoff>(len) > endPosition - in.tellg()) return -1;
+    in.read((char*)&len, sizeof(int));
     in.seekg(len, ios::cur);
-    if (!in) return -1;
     total += sizeof(int) + len;
 
     // Phone
-    if (!in.read((char*)&len, sizeof(int)) || len < 0 || len > maxStringLength) return -1;
-    if (in.tellg() == streampos(-1) || static_cast<streamoff>(len) > endPosition - in.tellg()) return -1;
+    in.read((char*)&len, sizeof(int));
     in.seekg(len, ios::cur);
-    if (!in) return -1;
     total += sizeof(int) + len;
 
     // Address
-    if (!in.read((char*)&len, sizeof(int)) || len < 0 || len > maxStringLength) return -1;
-    if (in.tellg() == streampos(-1) || static_cast<streamoff>(len) > endPosition - in.tellg()) return -1;
+    in.read((char*)&len, sizeof(int));
     in.seekg(len, ios::cur);
-    if (!in) return -1;
     total += sizeof(int) + len;
 
     // Balance
     in.seekg(sizeof(double), ios::cur);
-    if (!in) return -1;
     total += sizeof(double);
 
     return total;
@@ -153,7 +137,7 @@ int Customer::recordSize() {
     CustomerID = id;
 }
 
-int Customer::getCustomerID() {
+int Customer::getCustomerID() const {
     return CustomerID;
 }
 
@@ -161,7 +145,7 @@ void Customer::setCustomerName(string name) {
     CustomerName = name;
 }
 
-string Customer::getCustomerName() {
+string Customer::getCustomerName() const {
     return CustomerName;
 }
 
@@ -169,7 +153,7 @@ void Customer::setPhone(string phone) {
     Phone = phone;
 }
 
-string Customer::getPhone() {
+string Customer::getPhone() const {
     return Phone;
 }
 
@@ -177,7 +161,7 @@ void Customer::setAddress(string address) {
     Address = address;
 }
 
-string Customer::getAddress() {
+string Customer::getAddress() const {
     return Address;
 }
 
@@ -185,6 +169,6 @@ void Customer::setBalance(double b) {
     Balance = b;
 }
 
-double Customer::getBalance() {
+double Customer::getBalance() const {
     return Balance;
 }

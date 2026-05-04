@@ -16,7 +16,7 @@ void Medicine:: input() {
         cout << "Enter Expiry Date: "; getline(cin, ExpiryDate);
     }
 
-    void Medicine:: display() {
+    void Medicine:: display() const {
         cout << "ID: " << MedicineID << "\nName: " << MedicineName
             << "\nCategory: " << Category << "\nPrice: " << Price
             << "\nQuantity: " << Quantity << "\nExpiry: " << ExpiryDate << "\n\n";
@@ -45,53 +45,36 @@ void Medicine:: input() {
 
 int Medicine::recordSize(const string& fileName, int offset) {
     ifstream in(fileName, ios::binary);
-    if (!in || offset < 0) return -1;
-
-    const int maxStringLength = 10000;
-
-    in.seekg(0, ios::end);
-    streampos endPosition = in.tellg();
-    if (endPosition == streampos(-1) || static_cast<streamoff>(offset) >= endPosition) return -1;
 
     in.seekg(offset);
-    if (!in) return -1;
 
     int total = 0, len;
 
     // MedicineID
     in.seekg(sizeof(int), ios::cur);
-    if (!in) return -1;
     total += sizeof(int);
 
     // MedicineName
-    if (!in.read((char*)&len, sizeof(int)) || len < 0 || len > maxStringLength) return -1;
-    if (in.tellg() == streampos(-1) || static_cast<streamoff>(len) > endPosition - in.tellg()) return -1;
+    in.read((char*)&len, sizeof(int));
     in.seekg(len, ios::cur);
-    if (!in) return -1;
     total += sizeof(int) + len;
 
     // Category
-    if (!in.read((char*)&len, sizeof(int)) || len < 0 || len > maxStringLength) return -1;
-    if (in.tellg() == streampos(-1) || static_cast<streamoff>(len) > endPosition - in.tellg()) return -1;
+    in.read((char*)&len, sizeof(int));
     in.seekg(len, ios::cur);
-    if (!in) return -1;
     total += sizeof(int) + len;
 
     // Price
     in.seekg(sizeof(double), ios::cur);
-    if (!in) return -1;
     total += sizeof(double);
 
     // Quantity
     in.seekg(sizeof(int), ios::cur);
-    if (!in) return -1;
     total += sizeof(int);
 
     // ExpiryDate
-    if (!in.read((char*)&len, sizeof(int)) || len < 0 || len > maxStringLength) return -1;
-    if (in.tellg() == streampos(-1) || static_cast<streamoff>(len) > endPosition - in.tellg()) return -1;
+    in.read((char*)&len, sizeof(int));
     in.seekg(len, ios::cur);
-    if (!in) return -1;
     total += sizeof(int) + len;
 
     return total;
@@ -106,7 +89,7 @@ int Medicine::recordSize(const string& fileName, int offset) {
     MedicineID = id;
 }
 
-int Medicine::getMedicineID() {
+int Medicine::getMedicineID() const {
     return MedicineID;
 }
 
@@ -114,7 +97,7 @@ void Medicine::setMedicineName(string name) {
     MedicineName = name;
 }
 
-string Medicine::getMedicineName() {
+string Medicine::getMedicineName() const {
     return MedicineName;
 }
 
@@ -122,7 +105,7 @@ void Medicine::setCategory(string cat) {
     Category = cat;
 }
 
-string Medicine::getCategory() {
+string Medicine::getCategory() const {
     return Category;
 }
 
@@ -130,7 +113,7 @@ void Medicine::setPrice(double p) {
     Price = p;
 }
 
-double Medicine::getPrice() {
+double Medicine::getPrice() const {
     return Price;
 }
 
@@ -138,7 +121,7 @@ void Medicine::setQuantity(int q) {
     Quantity = q;
 }
 
-int Medicine::getQuantity() {
+int Medicine::getQuantity() const {
     return Quantity;
 }
 
@@ -146,7 +129,7 @@ void Medicine::setExpiryDate(string date) {
     ExpiryDate = date;
 }
 
-string Medicine::getExpiryDate() {
+string Medicine::getExpiryDate() const {
     return ExpiryDate;
 }
 
