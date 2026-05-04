@@ -3,24 +3,59 @@
 #include <fstream>
 #include <string>
 using namespace std;
-void writeString(ofstream &out, const string &str)
+void writeString(ostream &out, const string &str)
 {
     int len = (int)str.size();
     out.write((char *)&len, sizeof(len));
-    out.write(&str[0], len);
+
+    if (len > 0) {
+        out.write(str.data(), len);
+    }
 }
 
-string readString(ifstream &in)
+string readString(istream &in)
 {
-    int len;
-    in.read((char *)&len, sizeof(len));
+    const int maxStringLength = 10000;
+    int len = 0;
 
-    char *content = new char[len + 1];
-    in.read(content, len);
-    content[len] = '\0';
+    if (!in.read((char *)&len, sizeof(len))) {
+        in.setstate(ios::failbit);
+        return "";
+    }
 
-    string str(content);
-    delete[] content;
+    // FIX: validate string length to prevent bad_alloc
+    if (len < 0 || len > maxStringLength) {
+        in.setstate(ios::failbit);
+        return "";
+    }
+
+    streampos currentPosition = in.tellg();
+    if (currentPosition == streampos(-1)) {
+        in.setstate(ios::failbit);
+        return "";
+    }
+
+    in.seekg(0, ios::end);
+    streampos endPosition = in.tellg();
+    if (endPosition == streampos(-1)) {
+        in.setstate(ios::failbit);
+        return "";
+    }
+
+    if (static_cast<streamoff>(len) > endPosition - currentPosition) {
+        in.setstate(ios::failbit);
+        return "";
+    }
+
+    in.seekg(currentPosition);
+
+    string str(len, '\0');
+
+    if (len > 0 && !in.read(&str[0], len)) {
+        in.setstate(ios::failbit);
+        return "";
+    }
+
     return str;
 }
 
@@ -35,14 +70,14 @@ void Customer ::input()
         cout << "Enter Balance: "; cin >> Balance;
 }
 
-void Customer ::display()
+void Customer ::display() const
 {
     cout << "ID: " << CustomerID << "\nName: " << CustomerName
          << "\nPhone: " << Phone << "\nAddress: " << Address
          << "\nBalance: " << Balance << "\n\n";
 }
 
-    void Customer :: Write(ofstream& out) {
+    void Customer :: Write(ostream& out) {
         out.write((char*)&CustomerID, sizeof(CustomerID));
         writeString(out, CustomerName);
         writeString(out, Phone);
@@ -50,7 +85,7 @@ void Customer ::display()
         out.write((char*)&Balance, sizeof(Balance));
     }
     
-void Customer ::Read(ifstream &in)
+void Customer ::Read(istream &in)
 {
   in.read((char*)&CustomerID, sizeof(CustomerID));
         CustomerName = readString(in);
@@ -62,7 +97,6 @@ void Customer ::Read(ifstream &in)
 
 int Customer::recordSize(const string& fileName, int offset) {
     ifstream in(fileName, ios::binary);
-    if (!in) return -1;
 
     in.seekg(offset);
 
@@ -103,7 +137,7 @@ int Customer::recordSize() {
     CustomerID = id;
 }
 
-int Customer::getCustomerID() {
+int Customer::getCustomerID() const {
     return CustomerID;
 }
 
@@ -111,7 +145,7 @@ void Customer::setCustomerName(string name) {
     CustomerName = name;
 }
 
-string Customer::getCustomerName() {
+string Customer::getCustomerName() const {
     return CustomerName;
 }
 
@@ -119,7 +153,7 @@ void Customer::setPhone(string phone) {
     Phone = phone;
 }
 
-string Customer::getPhone() {
+string Customer::getPhone() const {
     return Phone;
 }
 
@@ -127,7 +161,7 @@ void Customer::setAddress(string address) {
     Address = address;
 }
 
-string Customer::getAddress() {
+string Customer::getAddress() const {
     return Address;
 }
 
@@ -135,6 +169,6 @@ void Customer::setBalance(double b) {
     Balance = b;
 }
 
-double Customer::getBalance() {
+double Customer::getBalance() const {
     return Balance;
 }

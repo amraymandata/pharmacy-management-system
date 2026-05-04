@@ -17,7 +17,7 @@ using namespace std;
         cout << "Enter Sale Date: "; getline(cin, SaleDate);
     }
 
-    void Sales :: display() {
+    void Sales :: display() const {
         cout << "Sale ID: " << SaleID << "\nMedicine ID: " << MedicineID
             << "\nMedicine Name: " << MedicineName
             << "\nCustomer Name: " << CustomerName
@@ -28,7 +28,7 @@ using namespace std;
     }
     
 
-    void Sales :: Write(ofstream& out) {
+    void Sales :: Write(ostream& out) {
         out.write((char*)&SaleID, sizeof(SaleID));
         out.write((char*)&MedicineID, sizeof(MedicineID));
         writeString(out, MedicineName);
@@ -39,7 +39,7 @@ using namespace std;
         writeString(out, SaleDate);
     }
 
-    void Sales :: Read(ifstream& in) {
+    void Sales :: Read(istream& in) {
         in.read((char*)&SaleID, sizeof(SaleID));
         in.read((char*)&MedicineID, sizeof(MedicineID));
         MedicineName = readString(in);
@@ -54,7 +54,6 @@ using namespace std;
 
 int Sales::recordSize(const string& fileName, int offset) {
     ifstream in(fileName, ios::binary);
-    if (!in) return -1;
 
     in.seekg(offset);
 
@@ -108,7 +107,7 @@ void Sales::setSaleID(int id) {
     SaleID = id;
 }
 
-int Sales::getSaleID() {
+int Sales::getSaleID() const {
     return SaleID;
 }
 
@@ -116,7 +115,7 @@ void Sales::setMedicineID(int id) {
     MedicineID = id;
 }
 
-int Sales::getMedicineID() {
+int Sales::getMedicineID() const {
     return MedicineID;
 }
 
@@ -124,7 +123,7 @@ void Sales::setMedicineName(string name) {
     MedicineName = name;
 }
 
-string Sales::getMedicineName() {
+string Sales::getMedicineName() const {
     return MedicineName;
 }
 
@@ -132,7 +131,7 @@ void Sales::setCustomerName(string name) {
     CustomerName = name;
 }
 
-string Sales::getCustomerName() {
+string Sales::getCustomerName() const {
     return CustomerName;
 }
 
@@ -140,7 +139,7 @@ void Sales::setQuantity(int q) {
     Quantity = q;
 }
 
-int Sales::getQuantity() {
+int Sales::getQuantity() const {
     return Quantity;
 }
 
@@ -148,7 +147,7 @@ void Sales::setUnitPrice(double p) {
     UnitPrice = p;
 }
 
-double Sales::getUnitPrice() {
+double Sales::getUnitPrice() const {
     return UnitPrice;
 }
 
@@ -156,7 +155,7 @@ void Sales::setTotalPrice(double p) {
     TotalPrice = p;
 }
 
-double Sales::getTotalPrice() {
+double Sales::getTotalPrice() const {
     return TotalPrice;
 }
 
@@ -164,6 +163,6 @@ void Sales::setSaleDate(string date) {
     SaleDate = date;
 }
 
-string Sales::getSaleDate() {
+string Sales::getSaleDate() const {
     return SaleDate;
 }

@@ -16,13 +16,13 @@ void Medicine:: input() {
         cout << "Enter Expiry Date: "; getline(cin, ExpiryDate);
     }
 
-    void Medicine:: display() {
+    void Medicine:: display() const {
         cout << "ID: " << MedicineID << "\nName: " << MedicineName
             << "\nCategory: " << Category << "\nPrice: " << Price
             << "\nQuantity: " << Quantity << "\nExpiry: " << ExpiryDate << "\n\n";
     }
 
-    void Medicine:: Write(ofstream& out) {
+    void Medicine:: Write(ostream& out) {
         out.write((char*)&MedicineID, sizeof(MedicineID));
         writeString(out, MedicineName);
         writeString(out, Category);
@@ -31,7 +31,7 @@ void Medicine:: input() {
         writeString(out, ExpiryDate);
     }
 
-    void Medicine:: Read(ifstream& in) {
+    void Medicine:: Read(istream& in) {
         in.read((char*)&MedicineID, sizeof(MedicineID));
         MedicineName = readString(in);
         Category = readString(in);
@@ -45,7 +45,6 @@ void Medicine:: input() {
 
 int Medicine::recordSize(const string& fileName, int offset) {
     ifstream in(fileName, ios::binary);
-    if (!in) return -1;
 
     in.seekg(offset);
 
@@ -90,7 +89,7 @@ int Medicine::recordSize(const string& fileName, int offset) {
     MedicineID = id;
 }
 
-int Medicine::getMedicineID() {
+int Medicine::getMedicineID() const {
     return MedicineID;
 }
 
@@ -98,7 +97,7 @@ void Medicine::setMedicineName(string name) {
     MedicineName = name;
 }
 
-string Medicine::getMedicineName() {
+string Medicine::getMedicineName() const {
     return MedicineName;
 }
 
@@ -106,7 +105,7 @@ void Medicine::setCategory(string cat) {
     Category = cat;
 }
 
-string Medicine::getCategory() {
+string Medicine::getCategory() const {
     return Category;
 }
 
@@ -114,7 +113,7 @@ void Medicine::setPrice(double p) {
     Price = p;
 }
 
-double Medicine::getPrice() {
+double Medicine::getPrice() const {
     return Price;
 }
 
@@ -122,7 +121,7 @@ void Medicine::setQuantity(int q) {
     Quantity = q;
 }
 
-int Medicine::getQuantity() {
+int Medicine::getQuantity() const {
     return Quantity;
 }
 
@@ -130,7 +129,7 @@ void Medicine::setExpiryDate(string date) {
     ExpiryDate = date;
 }
 
-string Medicine::getExpiryDate() {
+string Medicine::getExpiryDate() const {
     return ExpiryDate;
 }
 
