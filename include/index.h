@@ -1,9 +1,5 @@
 #ifndef INDEX_H
 #define INDEX_H
-
-
-
-
 #include<iostream>
 #include<fstream>
 #include<string>
@@ -24,7 +20,7 @@ bool checkflag=false;
 struct PrimaryIndex {
 	int id , offset;
 	
-	bool operator <(const PrimaryIndex& pi){
+	bool operator <(const PrimaryIndex& pi) const { // FIXED: added const
 		return id < pi.id;
 	}
 };
@@ -36,7 +32,7 @@ struct SecondaryIndex {
 	int id; 
 
 
-	bool operator <(const SecondaryIndex& si){
+	bool operator <(const SecondaryIndex& si) const { // FIXED: added const
 		if (strcmp(name, si.name) == 0)
 			return id < si.id;
 		return strcmp(name, si.name) < 0;
@@ -44,15 +40,16 @@ struct SecondaryIndex {
 };
 
 
-vector<PrimaryIndex> customerPrimaryIndex;
-vector<SecondaryIndex> customerSecondaryIndex;
+// FIXED: changed from definitions to extern declarations to avoid multiple definition errors
+extern vector<PrimaryIndex> customerPrimaryIndex;
+extern vector<SecondaryIndex> customerSecondaryIndex;
 
-vector<PrimaryIndex> salesPrimaryIndex;
-vector<SecondaryIndex> salesSecondaryIndex;
+extern vector<PrimaryIndex> salesPrimaryIndex;
+extern vector<SecondaryIndex> salesSecondaryIndex;
 
 
-vector<PrimaryIndex> medicinePrimaryIndex;
-vector<SecondaryIndex> medicineSecondaryIndex;
+extern vector<PrimaryIndex> medicinePrimaryIndex;
+extern vector<SecondaryIndex> medicineSecondaryIndex;
 
 
 
@@ -63,4 +60,4 @@ void saveAllIndexes();
 
 void loadAllIndexes();
 
-#endif INDEX_H
+#endif // FIXED: corrected #endif INDEX_H -> #endif

@@ -28,7 +28,7 @@ using namespace std;
     }
     
 
-    void Sales :: Write(ofstream& out) {
+    void Sales :: Write(ostream& out) {
         out.write((char*)&SaleID, sizeof(SaleID));
         out.write((char*)&MedicineID, sizeof(MedicineID));
         writeString(out, MedicineName);
@@ -39,7 +39,7 @@ using namespace std;
         writeString(out, SaleDate);
     }
 
-    void Sales :: Read(ifstream& in) {
+    void Sales :: Read(istream& in) {
         in.read((char*)&SaleID, sizeof(SaleID));
         in.read((char*)&MedicineID, sizeof(MedicineID));
         MedicineName = readString(in);
@@ -54,45 +54,63 @@ using namespace std;
 
 int Sales::recordSize(const string& fileName, int offset) {
     ifstream in(fileName, ios::binary);
-    if (!in) return -1;
+    if (!in || offset < 0) return -1;
+
+    const int maxStringLength = 10000;
+
+    in.seekg(0, ios::end);
+    streampos endPosition = in.tellg();
+    if (endPosition == streampos(-1) || static_cast<streamoff>(offset) >= endPosition) return -1;
 
     in.seekg(offset);
+    if (!in) return -1;
 
     int total = 0, len;
 
     // SaleID
     in.seekg(sizeof(int), ios::cur);
+    if (!in) return -1;
     total += sizeof(int);
 
     // MedicineID
     in.seekg(sizeof(int), ios::cur);
+    if (!in) return -1;
     total += sizeof(int);
 
     // MedicineName
-    in.read((char*)&len, sizeof(int));
+    if (!in.read((char*)&len, sizeof(int)) || len < 0 || len > maxStringLength) return -1;
+    if (in.tellg() == streampos(-1) || static_cast<streamoff>(len) > endPosition - in.tellg()) return -1;
     in.seekg(len, ios::cur);
+    if (!in) return -1;
     total += sizeof(int) + len;
 
     // CustomerName
-    in.read((char*)&len, sizeof(int));
+    if (!in.read((char*)&len, sizeof(int)) || len < 0 || len > maxStringLength) return -1;
+    if (in.tellg() == streampos(-1) || static_cast<streamoff>(len) > endPosition - in.tellg()) return -1;
     in.seekg(len, ios::cur);
+    if (!in) return -1;
     total += sizeof(int) + len;
 
     // Quantity
     in.seekg(sizeof(int), ios::cur);
+    if (!in) return -1;
     total += sizeof(int);
 
     // UnitPrice
     in.seekg(sizeof(double), ios::cur);
+    if (!in) return -1;
     total += sizeof(double);
 
     // TotalPrice
     in.seekg(sizeof(double), ios::cur);
+    if (!in) return -1;
     total += sizeof(double);
 
     // SaleDate
-    in.read((char*)&len, sizeof(int));
+    if (!in.read((char*)&len, sizeof(int)) || len < 0 || len > maxStringLength) return -1;
+    if (in.tellg() == streampos(-1) || static_cast<streamoff>(len) > endPosition - in.tellg()) return -1;
     in.seekg(len, ios::cur);
+    if (!in) return -1;
     total += sizeof(int) + len;
 
     return total;
@@ -103,3 +121,67 @@ int Sales::recordSize(const string& fileName, int offset) {
     int  Sales ::getPrimaryKey() { return SaleID; }
     string  Sales :: getSecondaryKey() { return CustomerName; }
 
+// FIXED: removed duplicate Sales::setQuantity (already defined below)
+void Sales::setSaleID(int id) {
+    SaleID = id;
+}
+
+int Sales::getSaleID() {
+    return SaleID;
+}
+
+void Sales::setMedicineID(int id) {
+    MedicineID = id;
+}
+
+int Sales::getMedicineID() {
+    return MedicineID;
+}
+
+void Sales::setMedicineName(string name) {
+    MedicineName = name;
+}
+
+string Sales::getMedicineName() {
+    return MedicineName;
+}
+
+void Sales::setCustomerName(string name) {
+    CustomerName = name;
+}
+
+string Sales::getCustomerName() {
+    return CustomerName;
+}
+
+void Sales::setQuantity(int q) {
+    Quantity = q;
+}
+
+int Sales::getQuantity() {
+    return Quantity;
+}
+
+void Sales::setUnitPrice(double p) {
+    UnitPrice = p;
+}
+
+double Sales::getUnitPrice() {
+    return UnitPrice;
+}
+
+void Sales::setTotalPrice(double p) {
+    TotalPrice = p;
+}
+
+double Sales::getTotalPrice() {
+    return TotalPrice;
+}
+
+void Sales::setSaleDate(string date) {
+    SaleDate = date;
+}
+
+string Sales::getSaleDate() {
+    return SaleDate;
+}

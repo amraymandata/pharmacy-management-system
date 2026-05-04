@@ -8,9 +8,9 @@ using namespace std;
 
 
 
-void writeString(ofstream& out, const string& str) ;
+void writeString(ostream& out, const string& str) ;
 
-string readString(ifstream& in);
+string readString(istream& in);
 
 class Medicine {
 private:
@@ -26,18 +26,37 @@ public:
 
     void display() ;
 
-    void Write(ofstream& out) ;
+    void Write(ostream& out) ;
 
-    void Read(ifstream& in) ;
+    void Read(istream& in) ;
 
 static int recordSize(const string& fileName, int offset);
 
   int recordSize();
 
+void setMedicineID(int id);
+int getMedicineID();
+
+void setMedicineName(string name);
+string getMedicineName();
+
+void setCategory(string cat);
+string getCategory();
+
+void setPrice(double p);
+double getPrice();
+
+void setQuantity(int q);
+int getQuantity();
+
+void setExpiryDate(string date);
+string getExpiryDate();
 
     int getPrimaryKey() ;
 
     string getSecondaryKey() ;
+
+    // FIXED: removed duplicate inline getQuantity() and setQuantity() - already declared above
 };
 
 class Customer {
@@ -53,15 +72,29 @@ public:
 
     void display();
 
-    void Write(ofstream& out) ;
+    void Write(ostream& out) ;
 
-    void Read(ifstream& in) ;
+    void Read(istream& in) ;
 
 static int recordSize(const string& fileName, int offset);   
 
 int recordSize();
 int getPrimaryKey(); 
     string getSecondaryKey() ;
+    void setCustomerID(int id);
+int getCustomerID();
+
+void setCustomerName(string name);
+string getCustomerName();
+
+void setPhone(string phone);
+string getPhone();
+
+void setAddress(string address);
+string getAddress();
+
+void setBalance(double b);
+double getBalance();
 
 };
 
@@ -79,15 +112,44 @@ private:
 public:
     void input() ;
     void display();
-    void Write(ofstream& out);
+    void Write(ostream& out);
 
-    void Read(ifstream& in) ;
+    void Read(istream& in) ;
 
 static int recordSize(const string& fileName, int offset);
     int getPrimaryKey();
     string getSecondaryKey();
 
+    // FIXED: removed duplicate inline getMedicineID() and getQuantity() - already declared below
+
     int recordSize();
+void setSaleID(int id);
+int getSaleID();
+
+void setMedicineID(int id);
+int getMedicineID();
+
+void setMedicineName(string name);
+string getMedicineName();
+
+void setCustomerName(string name);
+string getCustomerName();
+
+void setQuantity(int q);
+int getQuantity();
+
+void setUnitPrice(double p);
+double getUnitPrice();
+
+void setTotalPrice(double p);
+double getTotalPrice();
+
+void setSaleDate(string date);
+string getSaleDate();
+
+
+
+    
 };
 
 

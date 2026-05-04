@@ -9,10 +9,12 @@ void AddToSecondaryIndex(char name[], int id, char fileChar)
         case 'S':
         {
             SecondaryIndex newEntry;
-            strcpy(newEntry.name, name);
-            newEntry.id = id;
+            strncpy(newEntry.name, name, 49);
+            newEntry.name[49] = '\0';
+            newEntry.id = id; 
             salesSecondaryIndex.push_back(newEntry);
             sort(salesSecondaryIndex.begin(), salesSecondaryIndex.end(), [](SecondaryIndex a, SecondaryIndex b) {
+                if (strcmp(a.name, b.name) == 0) return a.id < b.id;
                 return strcmp(a.name, b.name) < 0;
             });
         } break;
@@ -20,10 +22,12 @@ void AddToSecondaryIndex(char name[], int id, char fileChar)
         case 'C':
         {
             SecondaryIndex newEntry;
-            strcpy(newEntry.name, name);
-            newEntry.id = id;
+            strncpy(newEntry.name, name, 49);
+            newEntry.name[49] = '\0';
+            newEntry.id = id; 
             customerSecondaryIndex.push_back(newEntry);
             sort(customerSecondaryIndex.begin(), customerSecondaryIndex.end(), [](SecondaryIndex a, SecondaryIndex b) {
+                if (strcmp(a.name, b.name) == 0) return a.id < b.id;
                 return strcmp(a.name, b.name) < 0;
             });
         } break;
@@ -31,10 +35,12 @@ void AddToSecondaryIndex(char name[], int id, char fileChar)
         case 'M':
         {
             SecondaryIndex newEntry;
-            strcpy(newEntry.name, name);
-            newEntry.id = id;
+            strncpy(newEntry.name, name, 49);
+            newEntry.name[49] = '\0';
+            newEntry.id = id; 
             medicineSecondaryIndex.push_back(newEntry);
             sort(medicineSecondaryIndex.begin(), medicineSecondaryIndex.end(), [](SecondaryIndex a, SecondaryIndex b) {
+                if (strcmp(a.name, b.name) == 0) return a.id < b.id;
                 return strcmp(a.name, b.name) < 0;
             });
         } break;
