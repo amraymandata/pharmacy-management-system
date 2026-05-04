@@ -3,7 +3,6 @@
 #include <cstring> // FIXED: added for strcpy
 #include "../../include/pharmacySystem.h"
 
-// FIXED: removed wrong forward declarations - already in index.h with correct signatures
 template <typename T>
 void FileManager<T>::insertRecord(const T &record, fstream &file  , char fileChar)
 {
@@ -54,7 +53,7 @@ void FileManager<T>::insertRecord(const T &record, fstream &file  , char fileCha
         char mark;
         int next;
         int size;
-
+   
         if (!file.read(&mark, sizeof(mark)) ||
             !file.read((char *)&next, sizeof(next)) ||
             !file.read((char *)&size, sizeof(size)) ||

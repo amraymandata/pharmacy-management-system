@@ -20,8 +20,6 @@ void FileManager<T>::deleteByID(int ID, fstream &file, char fileChar)
         fileName = "data/medicine.dat";
     else if (fileChar == 'C')
         fileName = "data/customer.dat";
-    else if (fileChar == 'S')
-        fileName = "data/sales.dat";
     else
     {
         cout << "Invalid file type\n";
