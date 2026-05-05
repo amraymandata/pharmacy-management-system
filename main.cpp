@@ -1,6 +1,7 @@
 #include "include/pharmacySystem.h"
 #include <cstring>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <limits>
 #include <map>
@@ -9,6 +10,7 @@
 #include <vector>
 #include <ctime>
 using namespace std;
+
 int readMenuChoice(const string &prompt, int minimumValue, int maximumValue)
 {
     int choice;
@@ -20,37 +22,47 @@ int readMenuChoice(const string &prompt, int minimumValue, int maximumValue)
             {
                 return choice;
             }
-            cout << "Invalid input, please try again\n";
-            cout << "Enter number:\n";
+            cout << "  [!] Invalid input, please try again.\n";
+            cout << "  Enter number: ";
         }
         else
         {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Invalid input, please try again\n";
-            cout << "Enter number:\n";
+            cout << "  [!] Invalid input, please try again.\n";
+            cout << "  Enter number: ";
         }
     }
 }
+
 bool continueOperation()
 {
-    cout << "\n1. Continue\n";
-    cout << "0. Back\n";
+    cout << "\n  +------------------+\n";
+    cout << "  | 1. Continue      |\n";
+    cout << "  | 0. Back          |\n";
+    cout << "  +------------------+\n";
+    cout << "  Choice: ";
 
     return readMenuChoice("Choice: ", 0, 1) == 1;
 }
+
 bool tryAgain()
 {
-    cout << "\n1. Try again\n";
-    cout << "0. Back\n";
+    cout << "\n  +------------------+\n";
+    cout << "  | 1. Try again     |\n";
+    cout << "  | 0. Back          |\n";
+    cout << "  +------------------+\n";
+    cout << "  Choice: ";
 
     return readMenuChoice("Choice: ", 0, 1) == 1;
 }
+
 void copyNameToArray(const string &name, char nameArr[50])
 {
     strncpy(nameArr, name.c_str(), 49);
     nameArr[49] = '\0';
 }
+
 string getCurrentDate()
 {
     time_t now = time(0);
@@ -59,6 +71,7 @@ string getCurrentDate()
     sprintf(date, "%02d/%02d/%04d", ltm->tm_mday, ltm->tm_mon + 1, ltm->tm_year + 1900);
     return string(date);
 }
+
 bool isIDUnique(int id, char fileChar, FileManager<Medicine> &FMed, FileManager<Customer> &FCust)
 {
     int offset;
@@ -72,6 +85,7 @@ bool isIDUnique(int id, char fileChar, FileManager<Medicine> &FMed, FileManager<
         return false;
     }
 }
+
 template <typename T>
 void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
 {
@@ -89,14 +103,18 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
     }
     do
     {
-        cout << "\n--- " << title << " Management ---\n";
-        cout << "1. Add\n";
-        cout << "2. Search\n";
-        cout << "3. Delete\n";
-        cout << "4. Update\n";
-        cout << "5. Display All\n";
-        cout << "6. Display Top 5\n";
-        cout << "0. Back\n";
+        cout << "\n  +=================================+\n";
+        cout << "  |   " << left << setw(29) << (title + " Management") << "|\n";
+        cout << "  +=================================+\n";
+        cout << "  |  1. Add                         |\n";
+        cout << "  |  2. Search                      |\n";
+        cout << "  |  3. Delete                      |\n";
+        cout << "  |  4. Update                      |\n";
+        cout << "  |  5. Display All                 |\n";
+        cout << "  |  6. Display Top 5               |\n";
+        cout << "  |  0. Back                        |\n";
+        cout << "  +=================================+\n";
+        cout << "  Choice: ";
 
         choice = readMenuChoice("Choice: ", 0, 6);
 
@@ -106,19 +124,20 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
 
             while (condition)
             {
+                cout << "\n  --- Add " << title << " ---\n";
                 T record;
                 record.input();
                 int id = record.getPrimaryKey();
                 int offset;
                 if (fm.searchByID(id, offset, fileChar))
                 {
-                    cout << "ID already exists. Try again.\n";
+                    cout << "  [!] ID already exists. Try again.\n";
                     condition = tryAgain();
                     continue;
                 }
                 fm.insertRecord(record, file, fileChar);
-                cout << "Record added successfully.\n";
-                saveAllIndexes();  // Save indexes after adding new record
+                cout << "  [+] Record added successfully.\n";
+                saveAllIndexes();
 
                 condition = continueOperation();
             }
@@ -129,10 +148,14 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
 
             do
             {
-                cout << "\n--- " << title << " Search ---\n";
-                cout << "1. By ID\n";
-                cout << "2. By Name\n";
-                cout << "0. Back\n";
+                cout << "\n  +=================================+\n";
+                cout << "  |   " << left << setw(29) << (title + " Search") << "|\n";
+                cout << "  +=================================+\n";
+                cout << "  |  1. By ID                       |\n";
+                cout << "  |  2. By Name                     |\n";
+                cout << "  |  0. Back                        |\n";
+                cout << "  +=================================+\n";
+                cout << "  Choice: ";
 
                 sub = readMenuChoice("Choice: ", 0, 2);
 
@@ -145,7 +168,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                         int id;
                         int offset;
 
-                        cout << "Enter ID: ";
+                        cout << "  Enter ID: ";
                         cin >> id;
 
                         if (fm.searchByID(id, offset, fileChar))
@@ -155,13 +178,14 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
 
                             T record;
                             record.Read(file);
+                            cout << "\n";
                             record.display();
 
                             condition = continueOperation();
                         }
                         else
                         {
-                            cout << "Record not found\n";
+                            cout << "  [!] Record not found.\n";
                             condition = tryAgain();
                         }
                     }
@@ -173,7 +197,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                     while (condition)
                     {
                         string name;
-                        cout << "Enter Name: ";
+                        cout << "  Enter Name: ";
                         cin.ignore();
                         getline(cin, name);
                         vector<int> ids;
@@ -182,6 +206,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                         copyNameToArray(name, nameArr);
                         if (fm.searchByName(nameArr, ids, fileChar))
                         {
+                            cout << "\n";
                             for (int id : ids)
                             {
                                 int offset;
@@ -194,7 +219,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                                     T record;
                                     record.Read(file);
                                     record.display();
-                                    cout << "-----------------------\n";
+                                    cout << "  ---------------------------------\n";
 
                                     recordFound = true;
                                 }
@@ -203,7 +228,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                         }
                         else
                         {
-                            cout << "Record not found\n";
+                            cout << "  [!] Record not found.\n";
                             condition = tryAgain();
                         }
                     }
@@ -216,10 +241,14 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
 
             do
             {
-                cout << "\n--- " << title << " Delete ---\n";
-                cout << "1. By ID\n";
-                cout << "2. By Name\n";
-                cout << "0. Back\n";
+                cout << "\n  +=================================+\n";
+                cout << "  |   " << left << setw(29) << (title + " Delete") << "|\n";
+                cout << "  +=================================+\n";
+                cout << "  |  1. By ID                       |\n";
+                cout << "  |  2. By Name                     |\n";
+                cout << "  |  0. Back                        |\n";
+                cout << "  +=================================+\n";
+                cout << "  Choice: ";
 
                 sub = readMenuChoice("Choice: ", 0, 2);
 
@@ -230,17 +259,18 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                     {
                         int id;
                         int offset;
+                        cout << "  Enter ID: ";
                         cin >> id;
                         if (fm.searchByID(id, offset, fileChar))
                         {
                             fm.deleteByID(id, file, fileChar);
-                            cout << "Record deleted successfully.\n";
-                            saveAllIndexes();  // Save indexes after delete
+                            cout << "  [-] Record deleted successfully.\n";
+                            saveAllIndexes();
                             condition = continueOperation();
                         }
                         else
                         {
-                            cout << "Record not found\n";
+                            cout << "  [!] Record not found.\n";
                             condition = tryAgain();
                         }
                     }
@@ -251,6 +281,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                     while (condition)
                     {
                         string name;
+                        cout << "  Enter Name: ";
                         cin.ignore();
                         getline(cin, name);
                         vector<int> ids;
@@ -259,13 +290,13 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                         if (fm.searchByName(nameArr, ids, fileChar))
                         {
                             fm.deleteByName(nameArr, file, fileChar);
-                            cout << "Record deleted successfully.\n";
-                            saveAllIndexes();  // Save indexes after delete
+                            cout << "  [-] Record deleted successfully.\n";
+                            saveAllIndexes();
                             condition = continueOperation();
                         }
                         else
                         {
-                            cout << "Record not found\n";
+                            cout << "  [!] Record not found.\n";
                             condition = tryAgain();
                         }
                     }
@@ -278,10 +309,14 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
 
             do
             {
-                cout << "\n--- " << title << " Update ---\n";
-                cout << "1. By ID\n";
-                cout << "2. By Name\n";
-                cout << "0. Back\n";
+                cout << "\n  +=================================+\n";
+                cout << "  |   " << left << setw(29) << (title + " Update") << "|\n";
+                cout << "  +=================================+\n";
+                cout << "  |  1. By ID                       |\n";
+                cout << "  |  2. By Name                     |\n";
+                cout << "  |  0. Back                        |\n";
+                cout << "  +=================================+\n";
+                cout << "  Choice: ";
 
                 sub = readMenuChoice("Choice: ", 0, 2);
 
@@ -294,6 +329,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                         int id;
                         int offset;
 
+                        cout << "  Enter ID: ";
                         cin >> id;
 
                         if (fm.searchByID(id, offset, fileChar))
@@ -303,21 +339,21 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
 
                             T oldRecord;
                             oldRecord.Read(file);
-                            cout << "\nCurrent Record:\n";
+                            cout << "\n  Current Record:\n";
                             oldRecord.display();
 
-                            cout << "Enter updated record data:\n";
+                            cout << "  Enter updated record data:\n";
                             T record;
                             record.input();
 
                             fm.updateByID(id, record, file, fileChar);
-                            cout << "Record updated successfully.\n";
+                            cout << "  [~] Record updated successfully.\n";
 
                             condition = continueOperation();
                         }
                         else
                         {
-                            cout << "Record not found\n";
+                            cout << "  [!] Record not found.\n";
                             condition = tryAgain();
                         }
                     }
@@ -329,7 +365,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                     while (condition)
                     {
                         string name;
-                        cout << "Enter Name to update: ";
+                        cout << "  Enter Name to update: ";
                         cin.ignore();
                         getline(cin, name);
                         vector<int> ids;
@@ -340,7 +376,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
 
                         if (fm.searchByName(nameArr, ids, fileChar))
                         {
-                            cout << "\nCurrent Record(s):\n";
+                            cout << "\n  Current Record(s):\n";
 
                             for (int id : ids)
                             {
@@ -354,7 +390,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                                     T oldRecord;
                                     oldRecord.Read(file);
                                     oldRecord.display();
-                                    cout << "-----------------------\n";
+                                    cout << "  ---------------------------------\n";
 
                                     recordFound = true;
                                 }
@@ -363,16 +399,17 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
 
                         if (recordFound)
                         {
-                            cout << "Enter updated record data:\n";
+                            cout << "  Enter updated record data:\n";
                             T record;
                             record.input();
                             fm.updateByName(nameArr, record, file, fileChar);
-                            cout << "Record updated successfully.\n";                            saveAllIndexes();  // Save indexes after update                            saveAllIndexes();  // Save indexes after update
+                            cout << "  [~] Record updated successfully.\n";
+                            saveAllIndexes();
                             condition = continueOperation();
                         }
                         else
                         {
-                            cout << "Record not found\n";
+                            cout << "  [!] Record not found.\n";
                             condition = tryAgain();
                         }
                     }
@@ -384,7 +421,9 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
             bool condition = true;
             while (condition)
             {
-                cout << "\n--- Displaying All " << title << " Records ---\n";
+                cout << "\n  +=================================+\n";
+                cout << "  |   All " << left << setw(25) << (title + " Records") << "|\n";
+                cout << "  +=================================+\n";
                 vector<PrimaryIndex> *currentVector;
                 if (fileChar == 'M')
                 {
@@ -396,7 +435,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                 }
                 if (currentVector->empty())
                 {
-                    cout << "No records found in the system.\n";
+                    cout << "  No records found in the system.\n";
                 }
                 else
                 {
@@ -407,7 +446,6 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                             file.clear();
                             file.seekg(entry.offset, ios::beg);
 
-                            // Check if file is in good state
                             if (!file.good()) {
                                 continue;
                             }
@@ -415,16 +453,16 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                             T record;
                             record.Read(file);
                             record.display();
-                            cout << "-----------------------\n";
+                            cout << "  ---------------------------------\n";
                             successCount++;
                         } catch (const exception& e) {
-                            cerr << "Error reading record at offset " << entry.offset << ": " << e.what() << "\n";
                             continue;
                         }
                     }
                     if (successCount == 0 && !currentVector->empty()) {
-                        cout << "Warning: Index exists but no valid records could be read. The index may be corrupted.\n";
+                        cout << "  No valid records could be read.\n";
                     }
+                    cout << "\n  Total: " << successCount << " record(s)\n";
                 }
 
                 condition = continueOperation();
@@ -436,7 +474,9 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
 
             while (condition)
             {
-                cout << "\n--- Displaying Top 5 " << title << " Records ---\n";
+                cout << "\n  +=================================+\n";
+                cout << "  |   Top 5 " << left << setw(23) << (title + " Records") << "|\n";
+                cout << "  +=================================+\n";
 
                 file.clear();
                 file.seekg(sizeof(int), ios::beg);
@@ -444,57 +484,74 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                 int count = 0;
 
                 while (count < 5)
-{
-    if (!file.good()) break;
+                {
+                    if (!file.good()) break;
 
-    char ch;
+                    streampos currentPos = file.tellg();
+                    if (currentPos == streampos(-1)) break;
 
-    if (!file.read(&ch, sizeof(char)))
-        break;
+                    file.seekg(0, ios::end);
+                    streampos fileEnd = file.tellg();
+                    if (currentPos >= fileEnd) break;
+                    file.seekg(currentPos, ios::beg);
 
-    if (ch == '*')
-    {
-        int next = -1, size = 0;
+                    char ch;
 
-        if (!file.read((char*)&next, sizeof(int)) ||
-            !file.read((char*)&size, sizeof(int)))
-            break;
+                    if (!file.read(&ch, sizeof(char)))
+                        break;
 
-        int consumed = sizeof(char) + 2 * sizeof(int);
+                    if (ch == '*')
+                    {
+                        int next = -1, size = 0;
 
-        if (size <= consumed) break;
+                        if (!file.read((char*)&next, sizeof(int)) ||
+                            !file.read((char*)&size, sizeof(int)))
+                            break;
 
-        file.seekg(size - consumed, ios::cur);
-        continue;
-    }
+                        int consumed = sizeof(char) + 2 * sizeof(int);
 
-    if (ch == '#')
-    {
-        while (ch == '#' && file.read(&ch, sizeof(char)));
+                        if (size < consumed || size > 10000000) break;
 
-        if (!file) break;
+                        file.seekg(size - consumed, ios::cur);
+                        continue;
+                    }
 
-        file.seekg(-1, ios::cur);
-        continue;
-    }
+                    if (ch == '#')
+                    {
+                        while (file.read(&ch, sizeof(char)))
+                        {
+                            if (ch != '#')
+                            {
+                                file.seekg(-1, ios::cur);
+                                break;
+                            }
+                        }
 
-    file.seekg(-1, ios::cur);
+                        if (!file.good()) break;
+                        continue;
+                    }
 
-    try {
-        T record;
-        record.Read(file);
+                    file.seekg(-1, ios::cur);
 
-        if (!file) break;
+                    try {
+                        T record;
+                        record.Read(file);
 
-        record.display();
-        cout << "-----------------------\n";
-        count++;
-    } catch (const exception& e) {
-        cerr << "Error reading record: " << e.what() << "\n";
-        break;
-    }
-}
-                
+                        if (!file) break;
+
+                        record.display();
+                        cout << "  ---------------------------------\n";
+                        count++;
+                    } catch (const exception& e) {
+                        break;
+                    }
+                }
+
+                if (count == 0)
+                    cout << "  No records to display.\n";
+                else
+                    cout << "\n  Showing " << count << " record(s)\n";
+
                 condition = continueOperation();
             }
         }
@@ -528,10 +585,14 @@ int main()
     int mChoice;
     do
     {
-        cout << "\n--- Administration ---\n";
-        cout << "1. Medicines\n";
-        cout << "2. Customers\n";
-        cout << "0. Exit\n";
+        cout << "\n  +=================================+\n";
+        cout << "  |     Pharmacy Admin System       |\n";
+        cout << "  +=================================+\n";
+        cout << "  |  1. Medicines                   |\n";
+        cout << "  |  2. Customers                   |\n";
+        cout << "  |  0. Exit                        |\n";
+        cout << "  +=================================+\n";
+        cout << "  Choice: ";
         mChoice = readMenuChoice("Choice: ", 0, 2);
         if (mChoice == 1)
         {
@@ -542,8 +603,11 @@ int main()
             entityMenu<Customer>(custFile, 'C', FCust);
         }
     } while (mChoice != 0);
+
+    cout << "\n  Saving data...\n";
     medFile.close();
     custFile.close();
     saveAllIndexes();
+    cout << "  Goodbye!\n\n";
     return 0;
 }

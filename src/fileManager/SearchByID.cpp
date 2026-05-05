@@ -3,17 +3,13 @@
 #include "../../include/pharmacySystem.h"
 using namespace std;
 template <class T>
-bool FileManager<T>::searchByID(int id, int &offset , char fileChar)
+bool FileManager<T>::searchByID(int id, int &offset, char fileChar)
 {
-    offset= GetOffset(id,fileChar);
+    offset = GetOffset(id, fileChar);
 
-    if(offset ==-1) {
-        cerr << "DEBUG: Record with ID " << id << " not found in index\n";  // DEBUG
+    if (offset == -1) {
         return false;
     }
-    
-    cerr << "DEBUG: Found record with ID " << id << " at offset " << offset << endl;  // DEBUG
 
     return true;
-    
 }

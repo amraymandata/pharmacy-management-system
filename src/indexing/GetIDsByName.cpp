@@ -71,7 +71,6 @@ void GetIDsByName(char name[], vector<int>& ids, char fileChar)
         } break;
 
         default:
-            cout << "error!\n";
             break;
     }
 }

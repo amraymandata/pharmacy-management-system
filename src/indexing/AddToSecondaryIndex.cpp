@@ -9,7 +9,7 @@ void AddToSecondaryIndex(char name[], int id, char fileChar)
             SecondaryIndex newEntry;
             strncpy(newEntry.name, name, 49);
             newEntry.name[49] = '\0';
-            newEntry.id = id; 
+            newEntry.id = id;
             customerSecondaryIndex.push_back(newEntry);
             sort(customerSecondaryIndex.begin(), customerSecondaryIndex.end(), [](SecondaryIndex a, SecondaryIndex b) {
                 if (strcmp(a.name, b.name) == 0) return a.id < b.id;
@@ -22,7 +22,7 @@ void AddToSecondaryIndex(char name[], int id, char fileChar)
             SecondaryIndex newEntry;
             strncpy(newEntry.name, name, 49);
             newEntry.name[49] = '\0';
-            newEntry.id = id; 
+            newEntry.id = id;
             medicineSecondaryIndex.push_back(newEntry);
             sort(medicineSecondaryIndex.begin(), medicineSecondaryIndex.end(), [](SecondaryIndex a, SecondaryIndex b) {
                 if (strcmp(a.name, b.name) == 0) return a.id < b.id;
@@ -31,7 +31,6 @@ void AddToSecondaryIndex(char name[], int id, char fileChar)
         } break;
 
         default:
-            cout << "error!\n";
             break;
     }
 }

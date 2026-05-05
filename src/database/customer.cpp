@@ -1,8 +1,10 @@
 #include <iostream>
+#include <iomanip>
 #include "../../include/pharmacySystem.h"
 #include <fstream>
 #include <string>
 using namespace std;
+
 void writeString(ostream &out, const string &str)
 {
     int len = (int)str.size();
@@ -18,13 +20,12 @@ string readString(istream& in) {
     int len;
     in.read((char*)&len, sizeof(len));
 
-    // Safety check: prevent bad_alloc from corrupted data
     if (len < 0 || len > 1000000) {
         throw runtime_error("Invalid string length read from file");
     }
 
     char* content = new char[len + 1];
-     in.read(content, len);
+    in.read(content, len);
     content[len] = '\0';
 
     string str(content);
@@ -32,29 +33,32 @@ string readString(istream& in) {
     return str;
 }
 
-void Customer ::input()
+void Customer::input()
 {
-
-    cout << "Enter Customer ID: ";
+    cout << "  Enter Customer ID: ";
     cin >> CustomerID;
     cin.ignore();
-    cout << "Enter Customer Name: ";
+    cout << "  Enter Customer Name: ";
     getline(cin, CustomerName);
-    cout << "Enter Phone: ";
+    cout << "  Enter Phone: ";
     getline(cin, Phone);
-    cout << "Enter Address: ";
+    cout << "  Enter Address: ";
     getline(cin, Address);
-    cout << "Enter Balance: ";
+    cout << "  Enter Balance: ";
     cin >> Balance;
 }
 
-void Customer ::display() const
+void Customer::display() const
 {
-    cout << "ID: " << CustomerID << "\nName: " << CustomerName
-         << "\nPhone: " << Phone << "\nAddress: " << Address
-         << "\nBalance: " << Balance << "\n\n";
+    cout << "  " << left << setw(14) << "ID:" << CustomerID << "\n";
+    cout << "  " << left << setw(14) << "Name:" << CustomerName << "\n";
+    cout << "  " << left << setw(14) << "Phone:" << Phone << "\n";
+    cout << "  " << left << setw(14) << "Address:" << Address << "\n";
+    cout << "  " << left << setw(14) << "Balance:" << fixed << setprecision(2) << Balance << "\n";
+    cout << "\n";
 }
-void Customer ::Write(ostream &out) const
+
+void Customer::Write(ostream &out) const
 {
     out.write((char *)&CustomerID, sizeof(CustomerID));
     writeString(out, CustomerName);
@@ -63,7 +67,7 @@ void Customer ::Write(ostream &out) const
     out.write((char *)&Balance, sizeof(Balance));
 }
 
-void Customer ::Read(istream &in)
+void Customer::Read(istream &in)
 {
     in.read((char *)&CustomerID, sizeof(CustomerID));
     CustomerName = readString(in);
@@ -83,22 +87,18 @@ int Customer::recordSize(const string &fileName, int offset)
     in.seekg(sizeof(int), ios::cur);
     total += sizeof(int);
 
-    // CustomerName
     in.read((char *)&len, sizeof(int));
     in.seekg(len, ios::cur);
     total += sizeof(int) + len;
 
-    // Phone
     in.read((char *)&len, sizeof(int));
     in.seekg(len, ios::cur);
     total += sizeof(int) + len;
 
-    // Address
     in.read((char *)&len, sizeof(int));
     in.seekg(len, ios::cur);
     total += sizeof(int) + len;
 
-    // Balance
     in.seekg(sizeof(double), ios::cur);
     total += sizeof(double);
 
@@ -109,8 +109,10 @@ int Customer::recordSize() const
 {
     return sizeof(CustomerID) + sizeof(int) + CustomerName.size() + sizeof(int) + Phone.size() + sizeof(int) + Address.size() + sizeof(Balance);
 }
-int Customer ::getPrimaryKey() const { return CustomerID; }
-string Customer ::getSecondaryKey() const { return CustomerName; }
+
+int Customer::getPrimaryKey() const { return CustomerID; }
+string Customer::getSecondaryKey() const { return CustomerName; }
+
 void Customer::setCustomerID(int id)
 {
     CustomerID = id;

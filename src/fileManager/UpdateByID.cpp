@@ -1,6 +1,6 @@
 #include <iostream>
 #include <fstream>
-#include <cstring> // added for strncpy
+#include <cstring>
 #include "../../include/pharmacySystem.h"
 using namespace std;
 template <class T>
@@ -10,7 +10,7 @@ void FileManager<T>::updateByID(int id, const T &newObj, fstream &file, char fil
 
     if (offset == -1)
     {
-        cout << "ID not found\n";
+        cout << "  [!] ID not found.\n";
         return;
     }
     string fileName;
@@ -22,7 +22,6 @@ void FileManager<T>::updateByID(int id, const T &newObj, fstream &file, char fil
         fileName = "data/sales.dat";
     else
     {
-        cout << "Invalid file type\n";
         return;
     }
 
@@ -30,7 +29,6 @@ void FileManager<T>::updateByID(int id, const T &newObj, fstream &file, char fil
     int newSize = const_cast<T &>(newObj).recordSize();
     if (oldSize <= 0 || newSize <= 0)
     {
-        cout << "Invalid record size\n";
         return;
     }
 
@@ -57,7 +55,6 @@ void FileManager<T>::updateByID(int id, const T &newObj, fstream &file, char fil
         streampos offsetPosition = file.tellp();
         if (offsetPosition == streampos(-1))
         {
-            cout << "Invalid file position\n";
             return;
         }
 

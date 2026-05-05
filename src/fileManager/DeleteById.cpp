@@ -9,7 +9,7 @@ void FileManager<T>::deleteByID(int ID, fstream &file, char fileChar)
 
     if (offset == -1)
     {
-        cout << "ID not found\n";
+        cout << "  [!] ID not found.\n";
         return;
     }
 
@@ -21,7 +21,6 @@ void FileManager<T>::deleteByID(int ID, fstream &file, char fileChar)
         fileName = "data/customer.dat";
     else
     {
-        cout << "Invalid file type\n";
         return;
     }
 
@@ -30,7 +29,6 @@ void FileManager<T>::deleteByID(int ID, fstream &file, char fileChar)
     streampos fileEnd = file.tellg();
     if (fileEnd == streampos(-1) || offset < (int)sizeof(int) || static_cast<streamoff>(offset) >= fileEnd)
     {
-        cout << "Invalid file offset\n";
         return;
     }
 
@@ -39,14 +37,12 @@ void FileManager<T>::deleteByID(int ID, fstream &file, char fileChar)
     file.seekg(0, ios::beg);
     if (!file.read((char *)&header, sizeof(header)))
     {
-        cout << "Invalid file header\n";
         return;
     }
 
     int recSize = T::recordSize(fileName, offset);
     if (recSize <= 0)
     {
-        cout << "Invalid record size\n";
         return;
     }
 
