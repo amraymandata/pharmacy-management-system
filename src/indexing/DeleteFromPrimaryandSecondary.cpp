@@ -63,7 +63,6 @@ void DeleteFromPrimaryandSecondary(int id, char fileChar)
         } break;
 
         default:
-            cout << "error!\n";
             break;
     }
 }

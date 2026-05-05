@@ -7,7 +7,6 @@
 #include<algorithm>
 using namespace std;
 
-// FIXED: actual definitions of extern global vectors declared in index.h
 vector<PrimaryIndex> customerPrimaryIndex;
 vector<SecondaryIndex> customerSecondaryIndex;
 vector<PrimaryIndex> medicinePrimaryIndex;
@@ -30,8 +29,6 @@ void saveAllIndexes() {
 	ofstream outMedS("data/MedicineSecondary.dat", ios::binary | ios::trunc);
 	for (auto& si : medicineSecondaryIndex) outMedS.write((char*)&si, sizeof(si));
 	outMedS.close();
-
-	cout << "All are saved .\n";
 }
 
 void loadAllIndexes() {
@@ -100,6 +97,4 @@ void loadAllIndexes() {
 	}
 	inMedS.close();
 	sort(medicineSecondaryIndex.begin(), medicineSecondaryIndex.end());
-
-	cout << "All are loaded.\n";
 }

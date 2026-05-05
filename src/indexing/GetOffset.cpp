@@ -35,9 +35,8 @@ int GetOffset(int id, char fileChar)
         } break;
 
         default:
-            cout << "error!\n";
             break;
     }
 
-    return -1; // not found
+    return -1;
 }
