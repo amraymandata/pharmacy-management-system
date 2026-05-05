@@ -2,7 +2,6 @@
 #include <fstream>
 #include "../../include/pharmacySystem.h"
 using namespace std;
-// FIXED: removed wrong forward declaration 'int GetOffset(int id);' - already declared in index.h with correct signature
 template <class T>
 void FileManager<T>::deleteByID(int ID, fstream &file, char fileChar)
 {
