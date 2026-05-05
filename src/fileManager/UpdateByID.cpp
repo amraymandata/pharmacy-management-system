@@ -1,6 +1,6 @@
 #include <iostream>
 #include <fstream>
-#include <cstring> : added for strncpy
+#include <cstring> // added for strncpy
 #include "../../include/pharmacySystem.h"
 using namespace std;
 template <class T>

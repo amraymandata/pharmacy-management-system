@@ -14,9 +14,14 @@ void writeString(ostream &out, const string &str)
     }
 }
 
-string readString(ifstream& in) {
+string readString(istream& in) {
     int len;
     in.read((char*)&len, sizeof(len));
+
+    // Safety check: prevent bad_alloc from corrupted data
+    if (len < 0 || len > 1000000) {
+        throw runtime_error("Invalid string length read from file");
+    }
 
     char* content = new char[len + 1];
      in.read(content, len);
@@ -49,7 +54,7 @@ void Customer ::display() const
          << "\nPhone: " << Phone << "\nAddress: " << Address
          << "\nBalance: " << Balance << "\n\n";
 }
-void Customer ::Write(ostream &out)
+void Customer ::Write(ostream &out) const
 {
     out.write((char *)&CustomerID, sizeof(CustomerID));
     writeString(out, CustomerName);
@@ -100,12 +105,12 @@ int Customer::recordSize(const string &fileName, int offset)
     return total;
 }
 
-int Customer::recordSize()
+int Customer::recordSize() const
 {
     return sizeof(CustomerID) + sizeof(int) + CustomerName.size() + sizeof(int) + Phone.size() + sizeof(int) + Address.size() + sizeof(Balance);
 }
-int Customer ::getPrimaryKey() { return CustomerID; }
-string Customer ::getSecondaryKey() { return CustomerName; }
+int Customer ::getPrimaryKey() const { return CustomerID; }
+string Customer ::getSecondaryKey() const { return CustomerName; }
 void Customer::setCustomerID(int id)
 {
     CustomerID = id;

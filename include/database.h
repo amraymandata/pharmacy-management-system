@@ -26,13 +26,13 @@ public:
 
     void display() const;
 
-    void Write(ostream& out) ;
+    void Write(ostream& out) const;
 
     void Read(istream& in) ;
 
 static int recordSize(const string& fileName, int offset);
 
-  int recordSize();
+  int recordSize() const;
 
 void setMedicineID(int id);
 int getMedicineID() const;
@@ -52,9 +52,9 @@ int getQuantity() const;
 void setExpiryDate(string date);
 string getExpiryDate() const;
 
-    int getPrimaryKey() ;
+    int getPrimaryKey() const;
 
-    string getSecondaryKey() ;
+    string getSecondaryKey() const;
 
     // FIXED: removed duplicate inline getQuantity() and setQuantity() - already declared above
 };
@@ -72,15 +72,15 @@ public:
 
     void display() const;
 
-    void Write(ostream& out) ;
+    void Write(ostream& out) const;
 
     void Read(istream& in) ;
 
 static int recordSize(const string& fileName, int offset);   
 
-int recordSize();
-int getPrimaryKey(); 
-    string getSecondaryKey() ;
+int recordSize() const;
+int getPrimaryKey() const; 
+    string getSecondaryKey() const;
     void setCustomerID(int id);
 int getCustomerID() const;
 

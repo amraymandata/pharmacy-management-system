@@ -10,6 +10,7 @@ void FileManager<T>::insertRecord(const T &record, fstream &file, char fileChar)
     file.read((char *)&header, sizeof(header));
 
     int newSize = record.recordSize();
+    cerr << "DEBUG: insertRecord - recordSize = " << newSize << ", header = " << header << endl;  // DEBUG
 
     int prev = -1;
     int curr = header;
@@ -30,7 +31,7 @@ void FileManager<T>::insertRecord(const T &record, fstream &file, char fileChar)
         {
 
             file.seekp(curr, ios::beg);
-            record.write(file);
+            record.Write(file);
             int leftoverSize = size - newSize;
             if (leftoverSize > 0)
             {
@@ -67,7 +68,8 @@ void FileManager<T>::insertRecord(const T &record, fstream &file, char fileChar)
 
     file.seekp(0, ios::end);
     int offset = file.tellp();
-    record.write(file);
+    cerr << "DEBUG: Writing record at offset " << offset << endl;  // DEBUG
+    record.Write(file);
     int id = record.getPrimaryKey();
     string name = record.getSecondaryKey();
     char namearr[50];

@@ -118,6 +118,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                 }
                 fm.insertRecord(record, file, fileChar);
                 cout << "Record added successfully.\n";
+                saveAllIndexes();  // Save indexes after adding new record
 
                 condition = continueOperation();
             }
@@ -234,6 +235,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                         {
                             fm.deleteByID(id, file, fileChar);
                             cout << "Record deleted successfully.\n";
+                            saveAllIndexes();  // Save indexes after delete
                             condition = continueOperation();
                         }
                         else
@@ -258,6 +260,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                         {
                             fm.deleteByName(nameArr, file, fileChar);
                             cout << "Record deleted successfully.\n";
+                            saveAllIndexes();  // Save indexes after delete
                             condition = continueOperation();
                         }
                         else
@@ -364,7 +367,7 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                             T record;
                             record.input();
                             fm.updateByName(nameArr, record, file, fileChar);
-                            cout << "Record updated successfully.\n";
+                            cout << "Record updated successfully.\n";                            saveAllIndexes();  // Save indexes after update                            saveAllIndexes();  // Save indexes after update
                             condition = continueOperation();
                         }
                         else
@@ -397,15 +400,30 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                 }
                 else
                 {
+                    int successCount = 0;
                     for (const auto &entry : *currentVector)
                     {
-                        file.clear();
-                        file.seekg(entry.offset, ios::beg);
+                        try {
+                            file.clear();
+                            file.seekg(entry.offset, ios::beg);
 
-                        T record;
-                        record.Read(file);
-                        record.display();
-                        cout << "-----------------------\n";
+                            // Check if file is in good state
+                            if (!file.good()) {
+                                continue;
+                            }
+
+                            T record;
+                            record.Read(file);
+                            record.display();
+                            cout << "-----------------------\n";
+                            successCount++;
+                        } catch (const exception& e) {
+                            cerr << "Error reading record at offset " << entry.offset << ": " << e.what() << "\n";
+                            continue;
+                        }
+                    }
+                    if (successCount == 0 && !currentVector->empty()) {
+                        cout << "Warning: Index exists but no valid records could be read. The index may be corrupted.\n";
                     }
                 }
 
@@ -425,46 +443,62 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
 
                 int count = 0;
 
-                while (count < 5 && file.good())
-                {
-                    char ch;
+                while (count < 5)
+{
+    if (!file.good()) break;
 
-                    if (!file.read(&ch, sizeof(char)))
-                        break;
+    char ch;
 
-                    if (ch == '*')
-                    {
-                        int next, size;
+    if (!file.read(&ch, sizeof(char)))
+        break;
 
-                        file.read((char *)&next, sizeof(int));
-                        file.read((char *)&size, sizeof(int));
+    if (ch == '*')
+    {
+        int next = -1, size = 0;
 
-                        file.seekg(size - 9, ios::cur);
-                        continue;
-                    }
+        if (!file.read((char*)&next, sizeof(int)) ||
+            !file.read((char*)&size, sizeof(int)))
+            break;
 
-                    if (ch == '#')
-                    {
-                        while (ch == '#' && file.read(&ch, sizeof(char)))
-                            ;
+        int consumed = sizeof(char) + 2 * sizeof(int);
 
-                        if (!file)
-                            break;
+        if (size <= consumed) break;
 
-                        file.seekg(-1, ios::cur);
-                        continue;
-                    }
-                    file.seekg(-1, ios::cur);
-                    T record;
-                    record.Read(file);
-                    record.display();
+        file.seekg(size - consumed, ios::cur);
+        continue;
+    }
 
-                    cout << "-----------------------\n";
-                    count++;
-                }
+    if (ch == '#')
+    {
+        while (ch == '#' && file.read(&ch, sizeof(char)));
+
+        if (!file) break;
+
+        file.seekg(-1, ios::cur);
+        continue;
+    }
+
+    file.seekg(-1, ios::cur);
+
+    try {
+        T record;
+        record.Read(file);
+
+        if (!file) break;
+
+        record.display();
+        cout << "-----------------------\n";
+        count++;
+    } catch (const exception& e) {
+        cerr << "Error reading record: " << e.what() << "\n";
+        break;
+    }
+}
+                
+                condition = continueOperation();
             }
         }
-    }
+    } while (choice != 0);
 }
 
 int main()

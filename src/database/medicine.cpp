@@ -22,7 +22,7 @@ void Medicine:: input() {
             << "\nQuantity: " << Quantity << "\nExpiry: " << ExpiryDate << "\n\n";
     }
 
-    void Medicine:: Write(ostream& out) {
+    void Medicine:: Write(ostream& out) const {
         out.write((char*)&MedicineID, sizeof(MedicineID));
         writeString(out, MedicineName);
         writeString(out, Category);
@@ -79,12 +79,12 @@ int Medicine::recordSize(const string& fileName, int offset) {
 
     return total;
 }
-  int Medicine::recordSize() {
+  int Medicine::recordSize() const {
         return sizeof(MedicineID) + sizeof(int) + MedicineName.size() + sizeof(int) + Category.size() + sizeof(Price) + sizeof(Quantity) + sizeof(int) + ExpiryDate.size();
     }
 
-    int Medicine::getPrimaryKey() { return MedicineID; }
-    string Medicine:: getSecondaryKey() { return MedicineName; }
+    int Medicine::getPrimaryKey() const { return MedicineID; }
+    string Medicine:: getSecondaryKey() const { return MedicineName; }
     void Medicine::setMedicineID(int id) {
     MedicineID = id;
 }
