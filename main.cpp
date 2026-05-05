@@ -442,11 +442,13 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                     int successCount = 0;
                     for (const auto &entry : *currentVector)
                     {
-                        try {
+                        try
+                        {
                             file.clear();
                             file.seekg(entry.offset, ios::beg);
 
-                            if (!file.good()) {
+                            if (!file.good())
+                            {
                                 continue;
                             }
 
@@ -455,11 +457,14 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                             record.display();
                             cout << "  ---------------------------------\n";
                             successCount++;
-                        } catch (const exception& e) {
+                        }
+                        catch (const exception &e)
+                        {
                             continue;
                         }
                     }
-                    if (successCount == 0 && !currentVector->empty()) {
+                    if (successCount == 0 && !currentVector->empty())
+                    {
                         cout << "  No valid records could be read.\n";
                     }
                     cout << "\n  Total: " << successCount << " record(s)\n";
@@ -485,14 +490,17 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
 
                 while (count < 5)
                 {
-                    if (!file.good()) break;
+                    if (!file.good())
+                        break;
 
                     streampos currentPos = file.tellg();
-                    if (currentPos == streampos(-1)) break;
+                    if (currentPos == streampos(-1))
+                        break;
 
                     file.seekg(0, ios::end);
                     streampos fileEnd = file.tellg();
-                    if (currentPos >= fileEnd) break;
+                    if (currentPos >= fileEnd)
+                        break;
                     file.seekg(currentPos, ios::beg);
 
                     char ch;
@@ -504,13 +512,14 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                     {
                         int next = -1, size = 0;
 
-                        if (!file.read((char*)&next, sizeof(int)) ||
-                            !file.read((char*)&size, sizeof(int)))
+                        if (!file.read((char *)&next, sizeof(int)) ||
+                            !file.read((char *)&size, sizeof(int)))
                             break;
 
                         int consumed = sizeof(char) + 2 * sizeof(int);
 
-                        if (size < consumed || size > 10000000) break;
+                        if (size < consumed || size > 10000000)
+                            break;
 
                         file.seekg(size - consumed, ios::cur);
                         continue;
@@ -527,22 +536,27 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                             }
                         }
 
-                        if (!file.good()) break;
+                        if (!file.good())
+                            break;
                         continue;
                     }
 
                     file.seekg(-1, ios::cur);
 
-                    try {
+                    try
+                    {
                         T record;
                         record.Read(file);
 
-                        if (!file) break;
+                        if (!file)
+                            break;
 
                         record.display();
                         cout << "  ---------------------------------\n";
                         count++;
-                    } catch (const exception& e) {
+                    }
+                    catch (const exception &e)
+                    {
                         break;
                     }
                 }
