@@ -13,49 +13,16 @@ void writeString(ostream &out, const string &str)
     }
 }
 
-string readString(istream &in)
-{
-    const int maxStringLength = 10000;
-    int len = 0;
+string readString(ifstream& in) {
+    int len;
+    in.read((char*)&len, sizeof(len));
 
-    if (!in.read((char *)&len, sizeof(len))) {
-        in.setstate(ios::failbit);
-        return "";
-    }
+    char* content = new char[len + 1];
+     in.read(content, len);
+    content[len] = '\0';
 
-    // FIX: validate string length to prevent bad_alloc
-    if (len < 0 || len > maxStringLength) {
-        in.setstate(ios::failbit);
-        return "";
-    }
-
-    streampos currentPosition = in.tellg();
-    if (currentPosition == streampos(-1)) {
-        in.setstate(ios::failbit);
-        return "";
-    }
-
-    in.seekg(0, ios::end);
-    streampos endPosition = in.tellg();
-    if (endPosition == streampos(-1)) {
-        in.setstate(ios::failbit);
-        return "";
-    }
-
-    if (static_cast<streamoff>(len) > endPosition - currentPosition) {
-        in.setstate(ios::failbit);
-        return "";
-    }
-
-    in.seekg(currentPosition);
-
-    string str(len, '\0');
-
-    if (len > 0 && !in.read(&str[0], len)) {
-        in.setstate(ios::failbit);
-        return "";
-    }
-
+    string str(content);
+    delete[] content;
     return str;
 }
 
