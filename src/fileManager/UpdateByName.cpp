@@ -6,12 +6,8 @@ using namespace std;
 template <class T>
 void FileManager<T>::updateByName(char name[50], const T &newObj, fstream &file, char fileChar)
 {
-    vector<int> ids; 
+    vector<int> ids;
     GetIDsByName(name, ids, fileChar);
-    int count = ids.size() ;
-    for (int i = 0; i < count; i++)
-    {
-        updateByID(ids[i], newObj, file, fileChar);
-    }
-    
+    int count = ids.size();
+    updateByID(ids[0], newObj, file, fileChar);
 }
