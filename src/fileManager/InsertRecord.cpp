@@ -73,17 +73,52 @@ void FileManager<T>::insertRecord(const T &record, fstream &file  , char fileCha
         {
             file.clear();
             file.seekp(curr, ios::beg);
-            const_cast<T&>(record).Write(file); // FIXED: write -> Write, const_cast
-            if (prev == -1)
+            
+            // Clear the entire freed space with zeros to avoid data corruption
+            char padding[8192];
+            memset(padding, 0, sizeof(padding));
+            int remainingSize = size;
+            while (remainingSize > 0)
             {
-                file.seekp(0, ios::beg);
-                file.write((char *)&next, sizeof(next));
+                int chunkSize = min(remainingSize, (int)sizeof(padding));
+                file.write(padding, chunkSize);
+                remainingSize -= chunkSize;
+            }
+            
+            // Now write the new record at the beginning of the freed space
+            file.clear();
+            file.seekp(curr, ios::beg);
+            const_cast<T&>(record).Write(file); // FIXED: write -> Write, const_cast
+            
+            // If there's leftover space, add it to the free list (if size > newSize)
+            int leftoverSize = size - newSize;
+            if (leftoverSize > (int)(sizeof(char) + 2 * sizeof(int)))
+            {
+                // Create a new free block with the leftover space
+                int leftoverOffset = curr + newSize;
+                file.clear();
+                file.seekp(leftoverOffset, ios::beg);
+                
+                char deleteMark = '*';
+                file.write(&deleteMark, sizeof(char));
+                file.write((char *)&next, sizeof(int));
+                file.write((char *)&leftoverSize, sizeof(int));
             }
             else
             {
-                file.seekp(prev + 1, ios::beg);
-                file.write((char *)&next, sizeof(next));
+                // Update the free list to skip this block
+                if (prev == -1)
+                {
+                    file.seekp(0, ios::beg);
+                    file.write((char *)&next, sizeof(next));
+                }
+                else
+                {
+                    file.seekp(prev + 1, ios::beg);
+                    file.write((char *)&next, sizeof(next));
+                }
             }
+            
             int id = const_cast<T&>(record).getPrimaryKey(); // FIXED: const_cast
             string nameStr = const_cast<T&>(record).getSecondaryKey(); // FIXED: changed int to string
             char name[50]; // FIXED: proper char array conversion
