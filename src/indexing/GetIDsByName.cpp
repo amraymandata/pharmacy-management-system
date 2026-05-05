@@ -4,41 +4,6 @@ void GetIDsByName(char name[], vector<int>& ids, char fileChar)
 {
     switch(fileChar)
     {
-        case 'S':
-        {
-            int low = 0, high = (int)salesSecondaryIndex.size() - 1;
-            while(low <= high)
-            {
-                int mid = (low + high) / 2;
-                int cmp = strcmp(salesSecondaryIndex[mid].name, name);
-                if(cmp == 0)
-                {
-                    ids.push_back(salesSecondaryIndex[mid].id);
-
-                  
-                    int temp = mid - 1;
-                    while(temp >= 0 && strcmp(salesSecondaryIndex[temp].name, name) == 0)
-                    {
-                        ids.push_back(salesSecondaryIndex[temp].id);
-                        temp--;
-                    }
-
-                    
-                    temp = mid + 1;
-                    while(temp < (int)salesSecondaryIndex.size() && strcmp(salesSecondaryIndex[temp].name, name) == 0)
-                    {
-                        ids.push_back(salesSecondaryIndex[temp].id);
-                        temp++;
-                    }
-                    break;
-                }
-                else if(cmp < 0)
-                    low = mid + 1;
-                else
-                    high = mid - 1;
-            }
-        } break;
-
         case 'C':
         {
             int low = 0, high = (int)customerSecondaryIndex.size() - 1;
@@ -106,7 +71,6 @@ void GetIDsByName(char name[], vector<int>& ids, char fileChar)
         } break;
 
         default:
-            cout << "error!\n";
             break;
     }
 }

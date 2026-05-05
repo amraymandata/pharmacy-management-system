@@ -1,6 +1,6 @@
 #include <iostream>
 #include <fstream>
-#include <cstring> // FIXED: added for strncpy
+#include <cstring>
 #include "../../include/pharmacySystem.h"
 using namespace std;
 template <class T>
@@ -10,25 +10,23 @@ void FileManager<T>::updateByID(int id, const T &newObj, fstream &file, char fil
 
     if (offset == -1)
     {
-        cout << "ID not found\n";
+        cout << "  [!] ID not found.\n";
         return;
     }
-    // FIXED: match DeleteById.cpp pattern - determine fileName from fileChar
     string fileName;
-    if (fileChar == 'M') fileName = "data/medicine.dat";
-    else if (fileChar == 'C') fileName = "data/customer.dat";
-    else if (fileChar == 'S') fileName = "data/sales.dat";
+    if (fileChar == 'M')
+        fileName = "data/medicine.dat";
+    else if (fileChar == 'C')
+        fileName = "data/customer.dat";
     else
     {
-        cout << "Invalid file type\n";
         return;
     }
 
-    int oldSize = T::recordSize(fileName, offset); // FIXED: was getRecordSize (removed)
-    int newSize = const_cast<T&>(newObj).recordSize(); // FIXED: const_cast
+    int oldSize = T::recordSize(fileName, offset);
+    int newSize = const_cast<T &>(newObj).recordSize();
     if (oldSize <= 0 || newSize <= 0)
     {
-        cout << "Invalid record size\n";
         return;
     }
 
@@ -36,9 +34,9 @@ void FileManager<T>::updateByID(int id, const T &newObj, fstream &file, char fil
     {
         file.clear();
         file.seekp(offset, ios::beg);
-        const_cast<T&>(newObj).Write(file); // FIXED: write -> Write, const_cast
+        const_cast<T &>(newObj).Write(file);
 
-        string nameStr = const_cast<T&>(newObj).getSecondaryKey();
+        string nameStr = const_cast<T &>(newObj).getSecondaryKey();
         char name[50];
         strncpy(name, nameStr.c_str(), 49);
         name[49] = '\0';
@@ -55,17 +53,15 @@ void FileManager<T>::updateByID(int id, const T &newObj, fstream &file, char fil
         streampos offsetPosition = file.tellp();
         if (offsetPosition == streampos(-1))
         {
-            cout << "Invalid file position\n";
             return;
         }
 
-        // FIX: store the start offset before writing the updated record
         offset = (int)offsetPosition;
-        const_cast<T&>(newObj).Write(file); // FIXED: write -> Write, const_cast
-        string nameStr = const_cast<T&>(newObj).getSecondaryKey(); // FIXED: record -> newObj, proper type
-        char  name[50]; // FIXED: proper char array
-        strncpy(name, nameStr.c_str(), 49); // FIXED
-        name[49] = '\0'; // FIXED
+        const_cast<T &>(newObj).Write(file);
+        string nameStr = const_cast<T &>(newObj).getSecondaryKey();
+        char name[50];
+        strncpy(name, nameStr.c_str(), 49);
+        name[49] = '\0';
         AddToPrimaryIndex(id, offset, fileChar);
         AddToSecondaryIndex(name, id, fileChar);
     }

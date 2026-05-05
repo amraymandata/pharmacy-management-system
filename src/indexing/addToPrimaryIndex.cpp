@@ -1,22 +1,10 @@
 #include "../../include/index.h"
 
-
 void AddToPrimaryIndex(int id, int offset, char fileChar)
 {
     checkflag=true;
     switch(fileChar)
     {
-        case 'S':
-        {
-            PrimaryIndex newEntry;
-            newEntry.id = id;
-            newEntry.offset = offset;
-            salesPrimaryIndex.push_back(newEntry);
-            sort(salesPrimaryIndex.begin(), salesPrimaryIndex.end(), [](PrimaryIndex a, PrimaryIndex b) {
-                return a.id < b.id;
-            });
-        } break;
-
         case 'C':
         {
             PrimaryIndex newEntry;
@@ -40,7 +28,6 @@ void AddToPrimaryIndex(int id, int offset, char fileChar)
         } break;
 
         default:
-            cout << "error!\n";
             break;
-         }
+    }
 }
