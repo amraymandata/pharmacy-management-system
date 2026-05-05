@@ -2,7 +2,6 @@
 #include <fstream>
 #include "../../include/pharmacySystem.h"
 using namespace std;
-// FIXED: removed wrong forward declaration 'int GetOffset(int id);' - already declared in index.h with correct signature
 template <class T>
 void FileManager<T>::deleteByID(int ID, fstream &file, char fileChar)
 {
@@ -20,8 +19,6 @@ void FileManager<T>::deleteByID(int ID, fstream &file, char fileChar)
         fileName = "data/medicine.dat";
     else if (fileChar == 'C')
         fileName = "data/customer.dat";
-    else if (fileChar == 'S')
-        fileName = "data/sales.dat";
     else
     {
         cout << "Invalid file type\n";

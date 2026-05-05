@@ -8,7 +8,8 @@ void writeString(ostream &out, const string &str)
     int len = (int)str.size();
     out.write((char *)&len, sizeof(len));
 
-    if (len > 0) {
+    if (len > 0)
+    {
         out.write(str.data(), len);
     }
 }
@@ -18,31 +19,34 @@ string readString(istream &in)
     const int maxStringLength = 10000;
     int len = 0;
 
-    if (!in.read((char *)&len, sizeof(len))) {
+    if (!in.read((char *)&len, sizeof(len)))
+    {
         in.setstate(ios::failbit);
         return "";
     }
 
-    // FIX: validate string length to prevent bad_alloc
-    if (len < 0 || len > maxStringLength) {
+    if (len < 0 || len > maxStringLength)
+    {
         in.setstate(ios::failbit);
         return "";
     }
-
     streampos currentPosition = in.tellg();
-    if (currentPosition == streampos(-1)) {
+    if (currentPosition == streampos(-1))
+    {
         in.setstate(ios::failbit);
         return "";
     }
 
     in.seekg(0, ios::end);
     streampos endPosition = in.tellg();
-    if (endPosition == streampos(-1)) {
+    if (endPosition == streampos(-1))
+    {
         in.setstate(ios::failbit);
         return "";
     }
 
-    if (static_cast<streamoff>(len) > endPosition - currentPosition) {
+    if (static_cast<streamoff>(len) > endPosition - currentPosition)
+    {
         in.setstate(ios::failbit);
         return "";
     }
@@ -51,7 +55,8 @@ string readString(istream &in)
 
     string str(len, '\0');
 
-    if (len > 0 && !in.read(&str[0], len)) {
+    if (len > 0 && !in.read(&str[0], len))
+    {
         in.setstate(ios::failbit);
         return "";
     }
@@ -62,12 +67,17 @@ string readString(istream &in)
 void Customer ::input()
 {
 
-      cout << "Enter Customer ID: "; cin >> CustomerID;
-        cin.ignore();
-        cout << "Enter Customer Name: "; getline(cin, CustomerName);
-        cout << "Enter Phone: "; getline(cin, Phone);
-        cout << "Enter Address: "; getline(cin, Address);
-        cout << "Enter Balance: "; cin >> Balance;
+    cout << "Enter Customer ID: ";
+    cin >> CustomerID;
+    cin.ignore();
+    cout << "Enter Customer Name: ";
+    getline(cin, CustomerName);
+    cout << "Enter Phone: ";
+    getline(cin, Phone);
+    cout << "Enter Address: ";
+    getline(cin, Address);
+    cout << "Enter Balance: ";
+    cin >> Balance;
 }
 
 void Customer ::display() const
@@ -76,48 +86,47 @@ void Customer ::display() const
          << "\nPhone: " << Phone << "\nAddress: " << Address
          << "\nBalance: " << Balance << "\n\n";
 }
-
-    void Customer :: Write(ostream& out) {
-        out.write((char*)&CustomerID, sizeof(CustomerID));
-        writeString(out, CustomerName);
-        writeString(out, Phone);
-        writeString(out, Address);
-        out.write((char*)&Balance, sizeof(Balance));
-    }
-    
-void Customer ::Read(istream &in)
+void Customer ::Write(ostream &out)
 {
-  in.read((char*)&CustomerID, sizeof(CustomerID));
-        CustomerName = readString(in);
-        Phone = readString(in);
-        Address = readString(in);
-        in.read((char*)&Balance, sizeof(Balance));
+    out.write((char *)&CustomerID, sizeof(CustomerID));
+    writeString(out, CustomerName);
+    writeString(out, Phone);
+    writeString(out, Address);
+    out.write((char *)&Balance, sizeof(Balance));
 }
 
+void Customer ::Read(istream &in)
+{
+    in.read((char *)&CustomerID, sizeof(CustomerID));
+    CustomerName = readString(in);
+    Phone = readString(in);
+    Address = readString(in);
+    in.read((char *)&Balance, sizeof(Balance));
+}
 
-int Customer::recordSize(const string& fileName, int offset) {
+int Customer::recordSize(const string &fileName, int offset)
+{
     ifstream in(fileName, ios::binary);
 
     in.seekg(offset);
 
     int total = 0, len;
 
-    // CustomerID
     in.seekg(sizeof(int), ios::cur);
     total += sizeof(int);
 
     // CustomerName
-    in.read((char*)&len, sizeof(int));
+    in.read((char *)&len, sizeof(int));
     in.seekg(len, ios::cur);
     total += sizeof(int) + len;
 
     // Phone
-    in.read((char*)&len, sizeof(int));
+    in.read((char *)&len, sizeof(int));
     in.seekg(len, ios::cur);
     total += sizeof(int) + len;
 
     // Address
-    in.read((char*)&len, sizeof(int));
+    in.read((char *)&len, sizeof(int));
     in.seekg(len, ios::cur);
     total += sizeof(int) + len;
 
@@ -128,47 +137,58 @@ int Customer::recordSize(const string& fileName, int offset) {
     return total;
 }
 
-int Customer::recordSize() {
-        return sizeof(CustomerID) + sizeof(int) + CustomerName.size() + sizeof(int) + Phone.size() + sizeof(int) + Address.size() + sizeof(Balance);
-    }
-    int Customer :: getPrimaryKey() { return CustomerID; }
-    string Customer :: getSecondaryKey() { return CustomerName; }
-    void Customer::setCustomerID(int id) {
+int Customer::recordSize()
+{
+    return sizeof(CustomerID) + sizeof(int) + CustomerName.size() + sizeof(int) + Phone.size() + sizeof(int) + Address.size() + sizeof(Balance);
+}
+int Customer ::getPrimaryKey() { return CustomerID; }
+string Customer ::getSecondaryKey() { return CustomerName; }
+void Customer::setCustomerID(int id)
+{
     CustomerID = id;
 }
 
-int Customer::getCustomerID() const {
+int Customer::getCustomerID() const
+{
     return CustomerID;
 }
 
-void Customer::setCustomerName(string name) {
+void Customer::setCustomerName(string name)
+{
     CustomerName = name;
 }
 
-string Customer::getCustomerName() const {
+string Customer::getCustomerName() const
+{
     return CustomerName;
 }
 
-void Customer::setPhone(string phone) {
+void Customer::setPhone(string phone)
+{
     Phone = phone;
 }
 
-string Customer::getPhone() const {
+string Customer::getPhone() const
+{
     return Phone;
 }
 
-void Customer::setAddress(string address) {
+void Customer::setAddress(string address)
+{
     Address = address;
 }
 
-string Customer::getAddress() const {
+string Customer::getAddress() const
+{
     return Address;
 }
 
-void Customer::setBalance(double b) {
+void Customer::setBalance(double b)
+{
     Balance = b;
 }
 
-double Customer::getBalance() const {
+double Customer::getBalance() const
+{
     return Balance;
 }
