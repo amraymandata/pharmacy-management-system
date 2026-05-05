@@ -98,59 +98,7 @@ double getBalance() const;
 
 };
 
-class Sales {
-private:
-    int SaleID ;
-    int MedicineID ;
-    string MedicineName;
-    string CustomerName;
-    int Quantity ;
-    double UnitPrice ;
-    double TotalPrice ;
-    string SaleDate;
 
-public:
-    void input() ;
-    void display() const;
-    void Write(ostream& out);
-
-    void Read(istream& in) ;
-
-static int recordSize(const string& fileName, int offset);
-    int getPrimaryKey();
-    string getSecondaryKey();
-
-    // FIXED: removed duplicate inline getMedicineID() and getQuantity() - already declared below
-
-    int recordSize();
-void setSaleID(int id);
-int getSaleID() const;
-
-void setMedicineID(int id);
-int getMedicineID() const;
-
-void setMedicineName(string name);
-string getMedicineName() const;
-
-void setCustomerName(string name);
-string getCustomerName() const;
-
-void setQuantity(int q);
-int getQuantity() const;
-
-void setUnitPrice(double p);
-double getUnitPrice() const;
-
-void setTotalPrice(double p);
-double getTotalPrice() const;
-
-void setSaleDate(string date);
-string getSaleDate() const;
-
-
-
-    
-};
 
 
 #endif // DATABASE_H
