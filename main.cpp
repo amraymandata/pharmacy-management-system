@@ -1,4 +1,5 @@
 #include "include/pharmacySystem.h"
+#include "include/input_validation.h"
 #include <cstring>
 #include <fstream>
 #include <iomanip>
@@ -16,22 +17,14 @@ int readMenuChoice(const string &prompt, int minimumValue, int maximumValue)
     int choice;
     while (true)
     {
-        if (cin >> choice)
+        // FIXED: replaced unsafe cin with validated input
+        choice = getValidInt("");
+        if (choice >= minimumValue && choice <= maximumValue)
         {
-            if (choice >= minimumValue && choice <= maximumValue)
-            {
-                return choice;
-            }
-            cout << "  [!] Invalid input, please try again.\n";
-            cout << "  Enter number: ";
+            return choice;
         }
-        else
-        {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "  [!] Invalid input, please try again.\n";
-            cout << "  Enter number: ";
-        }
+        cout << "  [!] Invalid input, please try again.\n";
+        cout << "  Enter number: ";
     }
 }
 
@@ -168,8 +161,8 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                         int id;
                         int offset;
 
-                        cout << "  Enter ID: ";
-                        cin >> id;
+                        // FIXED: replaced unsafe cin with validated input
+                        id = getValidInt("  Enter ID: ");
 
                         if (fm.searchByID(id, offset, fileChar))
                         {
@@ -259,8 +252,8 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                     {
                         int id;
                         int offset;
-                        cout << "  Enter ID: ";
-                        cin >> id;
+                        // FIXED: replaced unsafe cin with validated input
+                        id = getValidInt("  Enter ID: ");
                         if (fm.searchByID(id, offset, fileChar))
                         {
                             fm.deleteByID(id, file, fileChar);
@@ -329,8 +322,8 @@ void entityMenu(fstream &file, char fileChar, FileManager<T> &fm)
                         int id;
                         int offset;
 
-                        cout << "  Enter ID: ";
-                        cin >> id;
+                        // FIXED: replaced unsafe cin with validated input
+                        id = getValidInt("  Enter ID: ");
 
                         if (fm.searchByID(id, offset, fileChar))
                         {

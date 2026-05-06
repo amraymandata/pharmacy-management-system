@@ -4,6 +4,7 @@
 #include <fstream>
 #include <string>
 using namespace std;
+#include "../../include/input_validation.h"
 
 void writeString(ostream &out, const string &str)
 {
@@ -36,7 +37,8 @@ string readString(istream& in) {
 void Customer::input()
 {
     cout << "  Enter Customer ID: ";
-    cin >> CustomerID;
+    // FIXED: replaced unsafe cin with validated input
+    CustomerID = getValidInt("  Enter Customer ID: ");
     cin.ignore();
     cout << "  Enter Customer Name: ";
     getline(cin, CustomerName);
@@ -45,7 +47,8 @@ void Customer::input()
     cout << "  Enter Address: ";
     getline(cin, Address);
     cout << "  Enter Balance: ";
-    cin >> Balance;
+    // FIXED: replaced unsafe cin with validated input
+    Balance = getValidFloat("  Enter Balance: ");
 }
 
 void Customer::display() const

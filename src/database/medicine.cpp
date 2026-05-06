@@ -4,15 +4,20 @@
 #include <fstream>
 #include <string>
 using namespace std;
+#include "../../include/input_validation.h"
 
 
 void Medicine::input() {
-    cout << "  Enter Medicine ID: "; cin >> MedicineID;
+    // FIXED: replaced unsafe cin with validated input
+    MedicineID = getValidInt("  Enter Medicine ID: ");
+    // preserve original behavior: caller used cin.ignore() after >>, so keep it
     cin.ignore();
     cout << "  Enter Medicine Name: "; getline(cin, MedicineName);
     cout << "  Enter Category: "; getline(cin, Category);
-    cout << "  Enter Price: "; cin >> Price;
-    cout << "  Enter Quantity: "; cin >> Quantity;
+    // FIXED: replaced unsafe cin with validated input
+    Price = getValidFloat("  Enter Price: ");
+    // FIXED: replaced unsafe cin with validated input
+    Quantity = getValidInt("  Enter Quantity: ");
     cin.ignore();
     cout << "  Enter Expiry Date: "; getline(cin, ExpiryDate);
 }
