@@ -18,8 +18,7 @@ void FileManager<T>::updateByID(int id, const T &newObj, fstream &file, char fil
         fileName = "data/medicine.dat";
     else if (fileChar == 'C')
         fileName = "data/customer.dat";
-    else if (fileChar == 'S')
-        fileName = "data/sales.dat";
+    
     else
     {
         return;
