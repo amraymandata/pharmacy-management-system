@@ -1,11 +1,12 @@
 #include "../../include/index.h"
 
-
 void AddToPrimaryIndex(int id, int offset, char fileChar)
 {
     switch(fileChar)
     {
-        case 'S':
+
+        
+    case 'S':
         {
             PrimaryIndex newEntry;
             newEntry.id = id;
@@ -39,7 +40,6 @@ void AddToPrimaryIndex(int id, int offset, char fileChar)
         } break;
 
         default:
-            cout << "error!\n";
             break;
-         }
+    }
 }

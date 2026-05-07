@@ -4,9 +4,10 @@ int GetOffset(int id, char fileChar)
 {
     switch(fileChar)
     {
+        
         case 'S':
         {
-            int low = 0, high = salesPrimaryIndex.size() - 1;
+            int low = 0, high = (int)salesPrimaryIndex.size() - 1;
             while(low <= high)
             {
                 int mid = (low + high) / 2;
@@ -21,7 +22,7 @@ int GetOffset(int id, char fileChar)
 
         case 'C':
         {
-            int low = 0, high = customerPrimaryIndex.size() - 1;
+            int low = 0, high = (int)customerPrimaryIndex.size() - 1;
             while(low <= high)
             {
                 int mid = (low + high) / 2;
@@ -36,7 +37,7 @@ int GetOffset(int id, char fileChar)
 
         case 'M':
         {
-            int low = 0, high = medicinePrimaryIndex.size() - 1;
+            int low = 0, high = (int)medicinePrimaryIndex.size() - 1;
             while(low <= high)
             {
                 int mid = (low + high) / 2;
@@ -50,9 +51,8 @@ int GetOffset(int id, char fileChar)
         } break;
 
         default:
-            cout << "error!\n";
             break;
     }
 
-    return -1; // not found
+    return -1;
 }

@@ -1,0 +1,3 @@
+C:\Qt\Tools\CMake_64\bin\cmake.exe -E rm -f CMakeFiles\pharmacy_management_system.dir/objects.a
+C:\Qt\Tools\mingw1310_64\bin\ar.exe qc CMakeFiles\pharmacy_management_system.dir/objects.a @CMakeFiles\pharmacy_management_system.dir\objects1.rsp
+C:\Qt\Tools\mingw1310_64\bin\g++.exe -g -Wl,--whole-archive CMakeFiles\pharmacy_management_system.dir/objects.a -Wl,--no-whole-archive -o pharmacy_management_system.exe -Wl,--out-implib,libpharmacy_management_system.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\pharmacy_management_system.dir\linkLibs.rsp

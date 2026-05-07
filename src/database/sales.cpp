@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include "../../include/pharmacySystem.h"
 #include <fstream>
@@ -17,7 +18,7 @@ using namespace std;
         cout << "Enter Sale Date: "; getline(cin, SaleDate);
     }
 
-    void Sales :: display() {
+    void Sales :: display() const {
         cout << "Sale ID: " << SaleID << "\nMedicine ID: " << MedicineID
             << "\nMedicine Name: " << MedicineName
             << "\nCustomer Name: " << CustomerName
@@ -26,8 +27,9 @@ using namespace std;
             << "\nTotal Price: " << TotalPrice
             << "\nDate: " << SaleDate << "\n\n";
     }
+    
 
-    void Sales :: Write(ofstream& out) {
+    void Sales :: Write(ostream& out) const {
         out.write((char*)&SaleID, sizeof(SaleID));
         out.write((char*)&MedicineID, sizeof(MedicineID));
         writeString(out, MedicineName);
@@ -38,7 +40,7 @@ using namespace std;
         writeString(out, SaleDate);
     }
 
-    void Sales :: Read(ifstream& in) {
+    void Sales :: Read(istream& in) {
         in.read((char*)&SaleID, sizeof(SaleID));
         in.read((char*)&MedicineID, sizeof(MedicineID));
         MedicineName = readString(in);
@@ -53,7 +55,6 @@ using namespace std;
 
 int Sales::recordSize(const string& fileName, int offset) {
     ifstream in(fileName, ios::binary);
-    if (!in) return -1;
 
     in.seekg(offset);
 
@@ -96,9 +97,73 @@ int Sales::recordSize(const string& fileName, int offset) {
 
     return total;
 }
- int Sales::recordSize() {
+ int Sales::recordSize() const {
         return sizeof(SaleID) + sizeof(MedicineID) + sizeof(int) + MedicineName.size() + sizeof(int) + CustomerName.size() + sizeof(Quantity) + sizeof(UnitPrice) + sizeof(TotalPrice) + sizeof(int) + SaleDate.size();
     }
-    int  Sales ::getPrimaryKey() { return SaleID; }
-    string  Sales :: getSecondaryKey() { return CustomerName; }
+     int  Sales ::getPrimaryKey() const { return SaleID; }
+     string  Sales :: getSecondaryKey() const { return CustomerName; }
 
+// FIXED: removed duplicate Sales::setQuantity (already defined below)
+void Sales::setSaleID(int id) {
+    SaleID = id;
+}
+
+int Sales::getSaleID() const {
+    return SaleID;
+}
+
+void Sales::setMedicineID(int id) {
+    MedicineID = id;
+}
+
+int Sales::getMedicineID() const {
+    return MedicineID;
+}
+
+void Sales::setMedicineName(string name) {
+    MedicineName = name;
+}
+
+string Sales::getMedicineName() const {
+    return MedicineName;
+}
+
+void Sales::setCustomerName(string name) {
+    CustomerName = name;
+}
+
+string Sales::getCustomerName() const {
+    return CustomerName;
+}
+
+void Sales::setQuantity(int q) {
+    Quantity = q;
+}
+
+int Sales::getQuantity() const {
+    return Quantity;
+}
+
+void Sales::setUnitPrice(double p) {
+    UnitPrice = p;
+}
+
+double Sales::getUnitPrice() const {
+    return UnitPrice;
+}
+
+void Sales::setTotalPrice(double p) {
+    TotalPrice = p;
+}
+
+double Sales::getTotalPrice() const {
+    return TotalPrice;
+}
+
+void Sales::setSaleDate(string date) {
+    SaleDate = date;
+}
+
+string Sales::getSaleDate() const {
+    return SaleDate;
+}

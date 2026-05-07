@@ -1,30 +1,68 @@
 #include <iostream>
 #include <fstream>
+#include <cstring>
 #include "../../include/pharmacySystem.h"
 using namespace std;
-int GetOffset(int id); //  دي المفروض انا مستنيها من احمد خالد ... انا عملتلها  تعريف بس
 template <class T>
-void FileManager<T>::updateByID(int id, const T &newObj, fstream &file , char fileChar)
+void FileManager<T>::updateByID(int id, const T &newObj, fstream &file, char fileChar)
 {
-    int offset = GetOffset(id ,fileChar);
+    int offset = GetOffset(id, fileChar);
 
     if (offset == -1)
     {
-        cout << "ID not found\n";
+        cout << "  [!] ID not found.\n";
         return;
     }
-    int oldSize = recordSize(file, offset);
-    int newSize = newObj.recordSize();
+    string fileName;
+    if (fileChar == 'M')
+        fileName = "data/medicine.dat";
+    else if (fileChar == 'C')
+        fileName = "data/customer.dat";
+    else
+    {
+        return;
+    }
+
+    int oldSize = T::recordSize(fileName, offset);
+    int newSize = const_cast<T &>(newObj).recordSize();
+    if (oldSize <= 0 || newSize <= 0)
+    {
+        return;
+    }
 
     if (newSize <= oldSize)
     {
+        file.clear();
         file.seekp(offset, ios::beg);
-        newObj.WriteRecord(file);
+        const_cast<T &>(newObj).Write(file);
+
+        string nameStr = const_cast<T &>(newObj).getSecondaryKey();
+        char name[50];
+        strncpy(name, nameStr.c_str(), 49);
+        name[49] = '\0';
+
+        DeleteFromPrimaryandSecondary(id, fileChar);
+        AddToPrimaryIndex(id, offset, fileChar);
+        AddToSecondaryIndex(name, id, fileChar);
     }
     else
     {
-        deleteByID(id, file , fileChar);
+        deleteByID(id, file, fileChar);
+        file.clear();
         file.seekp(0, ios::end);
-        newObj.WriteRecord(file);
+        streampos offsetPosition = file.tellp();
+        if (offsetPosition == streampos(-1))
+        {
+            return;
+        }
+
+        offset = (int)offsetPosition;
+        const_cast<T &>(newObj).Write(file);
+        string nameStr = const_cast<T &>(newObj).getSecondaryKey();
+        char name[50];
+        strncpy(name, nameStr.c_str(), 49);
+        name[49] = '\0';
+        AddToPrimaryIndex(id, offset, fileChar);
+        AddToSecondaryIndex(name, id, fileChar);
     }
 }

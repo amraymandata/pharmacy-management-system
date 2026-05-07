@@ -8,10 +8,11 @@ void DeleteFromPrimaryandSecondary(int id, char fileChar)
 {
     switch(fileChar)
     {
+
         case 'S':
         {
 
-            int low = 0, high = salesPrimaryIndex.size() - 1;
+            int low = 0, high = (int)salesPrimaryIndex.size() - 1;
             while(low <= high)
             {
                 int mid = (low + high) / 2;
@@ -27,7 +28,7 @@ void DeleteFromPrimaryandSecondary(int id, char fileChar)
             }
 
            
-            for(int i = 0; i < salesSecondaryIndex.size(); i++)
+            for(int i = 0; i < (int)salesSecondaryIndex.size(); i++)
             {
                 if(salesSecondaryIndex[i].id == id)
                 {
@@ -36,10 +37,9 @@ void DeleteFromPrimaryandSecondary(int id, char fileChar)
                 }
             }
         } break;
-
         case 'C':
         {
-            int low = 0, high = customerPrimaryIndex.size() - 1;
+            int low = 0, high = (int)customerPrimaryIndex.size() - 1;
             while(low <= high)
             {
                 int mid = (low + high) / 2;
@@ -54,7 +54,7 @@ void DeleteFromPrimaryandSecondary(int id, char fileChar)
                     high = mid - 1;
             }
 
-            for(int i = 0; i < customerSecondaryIndex.size(); i++)
+            for(int i = 0; i < (int)customerSecondaryIndex.size(); i++)
             {
                 if(customerSecondaryIndex[i].id == id)
                 {
@@ -66,7 +66,7 @@ void DeleteFromPrimaryandSecondary(int id, char fileChar)
 
         case 'M':
         {
-            int low = 0, high = medicinePrimaryIndex.size() - 1;
+            int low = 0, high = (int)medicinePrimaryIndex.size() - 1;
             while(low <= high)
             {
                 int mid = (low + high) / 2;
@@ -81,7 +81,7 @@ void DeleteFromPrimaryandSecondary(int id, char fileChar)
                     high = mid - 1;
             }
 
-            for(int i = 0; i < medicineSecondaryIndex.size(); i++)
+            for(int i = 0; i < (int)medicineSecondaryIndex.size(); i++)
             {
                 if(medicineSecondaryIndex[i].id == id)
                 {
@@ -92,7 +92,6 @@ void DeleteFromPrimaryandSecondary(int id, char fileChar)
         } break;
 
         default:
-            cout << "error!\n";
             break;
     }
 }

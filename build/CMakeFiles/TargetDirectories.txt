@@ -1,0 +1,5 @@
+D:/AmrAyman/pharmacy-management-system/build/CMakeFiles/pharmacy_management_system.dir
+D:/AmrAyman/pharmacy-management-system/build/CMakeFiles/edit_cache.dir
+D:/AmrAyman/pharmacy-management-system/build/CMakeFiles/rebuild_cache.dir
+D:/AmrAyman/pharmacy-management-system/build/CMakeFiles/pharmacy_management_system_autogen_timestamp_deps.dir
+D:/AmrAyman/pharmacy-management-system/build/CMakeFiles/pharmacy_management_system_autogen.dir

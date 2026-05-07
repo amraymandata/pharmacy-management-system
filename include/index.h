@@ -1,9 +1,5 @@
 #ifndef INDEX_H
 #define INDEX_H
-
-
-
-
 #include<iostream>
 #include<fstream>
 #include<string>
@@ -12,55 +8,41 @@
 #include<algorithm>
 using namespace std;
 
-    void DeleteFromPrimaryIndex(int ID , char fileChar  );
-    void DeleteFromSecondaryIndex(char name[] ,char fileChar) ;
-	void GetIDsByName(char name[], vector<int>& ids, char fileChar);
-	void AddToSecondaryIndex(char name[], int id, char fileChar);
-	void AddToPrimaryIndex(int id, int offset, char fileChar);
-	int GetOffset(int id, char fileChar);
-	
-
+void DeleteFromPrimaryandSecondary(int id, char fileChar);
+void DeleteFromSecondaryIndex(char name[], char fileChar);
+void GetIDsByName(char name[], vector<int>& ids, char fileChar);
+void AddToSecondaryIndex(char name[], int id, char fileChar);
+void AddToPrimaryIndex(int id, int offset, char fileChar);
+int GetOffset(int id, char fileChar);
 
 struct PrimaryIndex {
-	int id , offset;
+	int id, offset;
 	
-	bool operator <(const PrimaryIndex& pi){
+	bool operator <(const PrimaryIndex& pi) const {
 		return id < pi.id;
 	}
 };
 
-
-
 struct SecondaryIndex {
 	char name[50];
-	int id; 
+	int id;
 
-
-	bool operator <(const SecondaryIndex& si){
+	bool operator <(const SecondaryIndex& si) const {
 		if (strcmp(name, si.name) == 0)
 			return id < si.id;
 		return strcmp(name, si.name) < 0;
 	}
 };
 
+extern vector<PrimaryIndex> customerPrimaryIndex;
+extern vector<SecondaryIndex> customerSecondaryIndex;
+extern vector<PrimaryIndex> salesPrimaryIndex;
+extern vector<SecondaryIndex> salesSecondaryIndex;
 
-vector<PrimaryIndex> customerPrimaryIndex;
-vector<SecondaryIndex> customerSecondaryIndex;
-
-vector<PrimaryIndex> salesPrimaryIndex;
-vector<SecondaryIndex> salesSecondaryIndex;
-
-
-vector<PrimaryIndex> medicinePrimaryIndex;
-vector<SecondaryIndex> medicineSecondaryIndex;
-
-
+extern vector<PrimaryIndex> medicinePrimaryIndex;
+extern vector<SecondaryIndex> medicineSecondaryIndex;
 
 void saveAllIndexes();
-
-
-
-
 void loadAllIndexes();
 
-#endif INDEX_H
+#endif
