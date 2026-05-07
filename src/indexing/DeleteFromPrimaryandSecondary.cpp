@@ -8,6 +8,35 @@ void DeleteFromPrimaryandSecondary(int id, char fileChar)
 {
     switch(fileChar)
     {
+
+        case 'S':
+        {
+
+            int low = 0, high = (int)salesPrimaryIndex.size() - 1;
+            while(low <= high)
+            {
+                int mid = (low + high) / 2;
+                if(salesPrimaryIndex[mid].id == id)
+                {
+                    salesPrimaryIndex.erase(salesPrimaryIndex.begin() + mid);
+                    break;
+                }
+                else if(salesPrimaryIndex[mid].id < id)
+                    low = mid + 1;
+                else
+                    high = mid - 1;
+            }
+
+           
+            for(int i = 0; i < (int)salesSecondaryIndex.size(); i++)
+            {
+                if(salesSecondaryIndex[i].id == id)
+                {
+                    salesSecondaryIndex.erase(salesSecondaryIndex.begin() + i);
+                    break;
+                }
+            }
+        } break;
         case 'C':
         {
             int low = 0, high = (int)customerPrimaryIndex.size() - 1;

@@ -36,6 +36,8 @@ struct SecondaryIndex {
 
 extern vector<PrimaryIndex> customerPrimaryIndex;
 extern vector<SecondaryIndex> customerSecondaryIndex;
+extern vector<PrimaryIndex> salesPrimaryIndex;
+extern vector<SecondaryIndex> salesSecondaryIndex;
 
 extern vector<PrimaryIndex> medicinePrimaryIndex;
 extern vector<SecondaryIndex> medicineSecondaryIndex;

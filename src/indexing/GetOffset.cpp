@@ -4,6 +4,22 @@ int GetOffset(int id, char fileChar)
 {
     switch(fileChar)
     {
+        
+        case 'S':
+        {
+            int low = 0, high = (int)salesPrimaryIndex.size() - 1;
+            while(low <= high)
+            {
+                int mid = (low + high) / 2;
+                if(salesPrimaryIndex[mid].id == id)
+                    return salesPrimaryIndex[mid].offset;
+                else if(salesPrimaryIndex[mid].id < id)
+                    low = mid + 1;
+                else
+                    high = mid - 1;
+            }
+        } break;
+
         case 'C':
         {
             int low = 0, high = (int)customerPrimaryIndex.size() - 1;

@@ -4,6 +4,19 @@ void AddToSecondaryIndex(char name[], int id, char fileChar)
 {
     switch(fileChar)
     {
+        case 'S':
+        {
+            SecondaryIndex newEntry;
+            strncpy(newEntry.name, name, 49);
+            newEntry.name[49] = '\0';
+            newEntry.id = id; 
+            salesSecondaryIndex.push_back(newEntry);
+            sort(salesSecondaryIndex.begin(), salesSecondaryIndex.end(), [](SecondaryIndex a, SecondaryIndex b) {
+                if (strcmp(a.name, b.name) == 0) return a.id < b.id;
+                return strcmp(a.name, b.name) < 0;
+            });
+        } break;
+
         case 'C':
         {
             SecondaryIndex newEntry;
