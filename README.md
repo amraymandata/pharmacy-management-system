@@ -17,7 +17,7 @@ This project was developed as part of the **File Organization Course** and demon
 
 - **Amr Ayman**
 - **Amr Khaled**
-- **Fares Ragaa**
+- **Faris Ragai**
 - **Ziad Gomaa**
 - **Ahmed Khaled**
 
