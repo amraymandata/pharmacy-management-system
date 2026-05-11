@@ -4,12 +4,14 @@ A complete **File-Based Pharmacy Management System** built using **C++** and adv
 
 - Variable-Length Records
 - Primary & Secondary Indexing
+- Binary Search
 - CRUD Operations
 - Space Reclamation (Avail List / First-Fit)
 - Binary File Processing
 - Object-Oriented Programming (OOP)
 
-This project was developed as part of the **File Organization Course** and demonstrates efficient data storage and retrieval techniques using secondary storage.
+This project was developed as part of the **File Organization Course** and demonstrates efficient data storage and retrieval techniques using secondary storage.  
+The system focuses on implementing low-level file handling concepts manually without relying on databases.
 
 ---
 
@@ -82,31 +84,47 @@ This project was developed as part of the **File Organization Course** and demon
 # 🗂 File Organization Concepts Used
 
 ## 📁 Variable-Length Records
-Records are stored dynamically to minimize wasted space.
+Records are stored dynamically to reduce wasted storage space.
 
 ## 📌 Primary Index
-Fast access using:
+Implemented using:
 
 ```cpp
-map<int, int>
+vector<pair<int, int>>
 ```
 
-- Key → Record ID
-- Value → File Offset
+- First Value → Record ID
+- Second Value → File Offset
+
+The primary index is sorted by ID and searched using **Binary Search** for fast direct access.
+
+---
 
 ## 📌 Secondary Index
-Search using names with:
+Implemented using:
 
 ```cpp
-multimap<string, int>
+vector<pair<string, int>>
 ```
 
-Allows duplicate names and efficient searching.
+- First Value → Record Name
+- Second Value → Record ID
+
+The secondary index is sorted alphabetically and searched using **Binary Search**.
+
+---
+
+## 🔎 Binary Search
+Efficient searching is achieved using Binary Search on sorted index vectors.
+
+This significantly improves search performance compared to sequential access.
+
+---
 
 ## ♻️ Space Reclamation
 Uses:
 - Avail List
-- First-Fit Allocation
+- First-Fit Allocation Strategy
 
 Deleted records are reused efficiently instead of wasting file space.
 
@@ -171,12 +189,13 @@ pharmacy-management-system/
 - Binary Files
 - Seeking & Offsets
 - Variable-Length Records
-- Indexing
+- Primary & Secondary Indexing
+- Binary Search
 - Avail List
 - Space Reclamation
 - OOP in C++
 - Templates
-- Maps & Multimaps
+- STL Vectors & Pairs
 - Data Persistence
 
 ---
@@ -184,7 +203,7 @@ pharmacy-management-system/
 # 🚀 Technologies Used
 
 - **C++**
-- **STL (map / multimap)**
+- **STL (`vector`, `pair`)**
 - **Binary File Handling**
 - **Object-Oriented Programming**
 - **File Organization Techniques**
@@ -195,35 +214,37 @@ pharmacy-management-system/
 
 | Operation | Complexity |
 |---|---|
-| Search by ID | O(1) |
+| Search by ID | O(log n) |
 | Search by Name | O(log n) |
 | Insert | O(n) |
-| Delete by ID | O(1) |
-| Display Top 5 | O(1) |
+| Delete | O(n) |
+| Direct File Access | O(1) |
 
 ---
 
 # ✨ Highlights
 
 ✅ Efficient File-Based Storage  
-✅ Fast Searching using Indexing  
+✅ Fast Searching using Binary Search  
 ✅ Space Optimization using Avail List  
 ✅ Generic FileManager using Templates  
 ✅ Clean OOP Design  
 ✅ Fully Functional CRUD System  
 ✅ Supports Multiple Entities  
+✅ Manual Index Management  
 
 ---
 
 # 🎯 Conclusion
 
-This project demonstrates how advanced **File Organization** techniques can be applied to build a real-world **Pharmacy Management System** with efficient storage, indexing, and retrieval mechanisms.
+This project demonstrates how advanced **File Organization** concepts can be applied to build a real-world **Pharmacy Management System** using pure **C++** and low-level file processing techniques.
 
 The system combines:
-- **Data Structures**
+
 - **Binary File Processing**
 - **Indexing**
-- **OOP Design**
+- **Binary Search**
 - **Efficient Space Management**
+- **Object-Oriented Design**
 
-into one complete practical application. 🚀
+into one complete practical application focused on efficient secondary storage management. 🚀
